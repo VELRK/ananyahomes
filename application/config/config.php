@@ -531,3 +531,15 @@ $config['rewrite_short_tags'] = FALSE;
 | Array:		array('10.0.1.200', '192.168.5.0/24')
 */
 $config['proxy_ips'] = '';
+
+/*
+|--------------------------------------------------------------------------
+| Google Analytics 4 measurement ID
+|--------------------------------------------------------------------------
+|
+| Public pages include the GA4 gtag snippet only when this is a real
+| measurement ID such as G-XXXXXXXXXX. Leave it empty until the ID is
+| provided. An empty value renders no Analytics tag.
+|
+*/
+$config['ga4_measurement_id'] = '';

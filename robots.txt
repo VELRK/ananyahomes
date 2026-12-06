@@ -9,6 +9,13 @@ Disallow: /contact/save
 Disallow: /enquiry/save
 Disallow: /property/store
 Disallow: /property_search
+Disallow: /api
+Disallow: /api/
 Disallow: /api_mobile
+Disallow: /wp-
+Disallow: /wp-admin
+Disallow: /wp-login.php
+Disallow: /wp-content
+Disallow: /wp-includes
 
 Sitemap: https://ananyahomes.com/sitemap.xml

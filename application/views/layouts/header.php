@@ -9,14 +9,19 @@
     $seo_description = (isset($meta_description) && $meta_description !== '')
         ? $meta_description
         : 'Discover premium plots, villas, and investment properties in prime Coimbatore locations with Ananya Homes. Verified projects and expert guidance.';
-    $seo_path = isset($canonical_path) ? trim((string) $canonical_path, '/') : trim(uri_string(), '/');
+    $seo_path = isset($canonical_path) ? (string) $canonical_path : uri_string();
+    $seo_qpos = strpos($seo_path, '?');
+    if ($seo_qpos !== false) {
+        $seo_path = substr($seo_path, 0, $seo_qpos);
+    }
+    $seo_path = trim($seo_path, '/');
     $seo_canonical = 'https://ananyahomes.com/' . ($seo_path === '' ? '' : $seo_path);
     $seo_image = (isset($og_image) && $og_image !== '') ? $og_image : 'https://ananyahomes.com/assets/images/logo/1.png';
     $seo_type = (isset($og_type) && $og_type !== '') ? $og_type : 'website';
     $seo_robots = (isset($robots_meta) && $robots_meta !== '') ? $robots_meta : 'index, follow';
     $seo_jsonld = array(
         '@context' => 'https://schema.org',
-        '@type' => array('RealEstateAgent', 'LocalBusiness'),
+        '@type' => array('RealEstateAgent', 'LocalBusiness', 'Organization'),
         'name' => 'Ananya Homes',
         'url' => 'https://ananyahomes.com/',
         'image' => 'https://ananyahomes.com/assets/images/logo/1.png',
@@ -41,6 +46,7 @@
     <meta name="author" content="Ananya Homes">
     <meta name="robots" content="<?php echo htmlspecialchars($seo_robots, ENT_QUOTES, 'UTF-8'); ?>">
     <meta name="google-site-verification" content="Z1ijGTej4bS_p9mObCZprTA1inIoGcc8BhS38kSUbNU" />
+    <?php include __DIR__ . '/ga4.php'; ?>
     <link rel="canonical" href="<?php echo htmlspecialchars($seo_canonical, ENT_QUOTES, 'UTF-8'); ?>">
     <meta property="og:locale" content="en_IN">
     <meta property="og:site_name" content="Ananya Homes">

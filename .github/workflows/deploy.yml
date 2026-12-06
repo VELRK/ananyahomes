@@ -25,4 +25,6 @@ jobs:
           # hPanel file manager: /domains/ananyahomes.com/public_html
           TARGET: /home/u221026474/domains/ananyahomes.com/public_html/
           ARGS: "-rlgoDzvc -i"
+          # Root robots.txt and sitemap.xml are public and must be uploaded.
+          # Do not add them to EXCLUDE.
           EXCLUDE: "/.git/, /.github/, /tests/, /user_guide_src/"

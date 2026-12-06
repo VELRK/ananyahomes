@@ -27,22 +27,51 @@ if (empty($area_nav)) {
     </div>
 </div>
 <?php else: ?>
-<section class="area-links-block" style="padding: 10px 0 40px;">
+<section class="area-links-block">
     <div class="container">
-        <h2 style="font-size: 22px; margin-bottom: 12px;">Areas we cover</h2>
-        <p>Plots by area. These guides describe the locality. A project appears in a guide only when the property record is filed there, or when the guide says a listing is nearby and names the record's real location.</p>
-        <ul style="display: flex; flex-wrap: wrap; gap: 8px 16px; padding-left: 18px;">
-            <?php foreach ($area_nav as $area_key => $area_item): ?>
-                <?php if (empty($area_item['slug']) || empty($area_item['nav'])) { continue; } ?>
-                <li>
-                    <?php if ($areas_current_slug === $area_item['slug']): ?>
-                        <span aria-current="page"><?php echo htmlspecialchars($area_item['nav'], ENT_QUOTES, 'UTF-8'); ?></span>
-                    <?php else: ?>
-                        <a href="<?php echo base_url($area_item['slug']); ?>"><?php echo htmlspecialchars($area_item['nav'], ENT_QUOTES, 'UTF-8'); ?></a>
-                    <?php endif; ?>
-                </li>
-            <?php endforeach; ?>
-        </ul>
+        <div class="area-links-inner">
+            <h2>Areas we cover</h2>
+            <p>Choose a place. We will show you the projects we are publishing there, and help you compare.</p>
+            <ul class="area-chip-list">
+                <?php foreach ($area_nav as $area_key => $area_item): ?>
+                    <?php if (empty($area_item['slug']) || empty($area_item['nav'])) { continue; } ?>
+                    <li>
+                        <?php if ($areas_current_slug === $area_item['slug']): ?>
+                            <span class="area-chip is-current" aria-current="page"><?php echo htmlspecialchars($area_item['nav'], ENT_QUOTES, 'UTF-8'); ?></span>
+                        <?php else: ?>
+                            <a class="area-chip" href="<?php echo base_url($area_item['slug']); ?>"><?php echo htmlspecialchars($area_item['nav'], ENT_QUOTES, 'UTF-8'); ?></a>
+                        <?php endif; ?>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
     </div>
 </section>
+<style>
+.area-links-block { padding: 12px 0 56px; background: #fff; }
+.area-links-inner { max-width: 780px; margin: 0 auto; }
+.area-links-block h2 {
+    font-family: Montserrat, sans-serif;
+    font-size: 1.45rem;
+    color: #1a1a1a;
+    margin: 0 0 0.4rem;
+    text-transform: none;
+}
+.area-links-block p { color: #2c2c2c; font-size: 17px; line-height: 1.7; margin-bottom: 1rem; }
+.area-chip-list { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 0; }
+.area-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: #f6f3ee;
+    color: #1b5e45;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    border: 1px solid #e4ddd2;
+}
+a.area-chip:hover { background: #1b5e45; color: #fff; text-decoration: none; }
+.area-chip.is-current { background: #1b5e45; color: #fff; }
+</style>
 <?php endif; ?>

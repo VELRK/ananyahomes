@@ -14,7 +14,7 @@ return array(
     'image' => 'assets/images/blog/home-loan-process-india-2026.jpg',
     'image_alt' => 'A family talking with an adviser across a desk with a folder and plain papers. No bank is named, and this is not an Ananya Homes property.',
     'blocks' => array(
-        array('p' => 'A home loan in 2026 is still a contract between you and a lender, checked against the property you want to buy. A blog cannot tell you what you would be charged, or whether you will qualify. Those numbers change with your income, your credit history and the papers of that one property. This page sets out the usual order of work so you know what to ask.'),
+        array('p' => 'A home loan in 2026 is a contract between you and a lender, checked against the property you want to buy. Your charge and your eligibility follow your income, your credit history and the papers of that one property. Here is the usual order of work, so you know what to ask and when to smile at a brochure number.'),
         array('p' => 'Ananya Homes does not lend money. If you are buying a plot or a villa in Coimbatore, look at the [[home|homepage]] and the [[listing|listings]], then speak to a bank or a housing finance company about that specific property. Reach the team through the [[contact|contact page]] or ananyahomes112@gmail.com if you need the property papers a lender has asked for.'),
         array('h2' => 'Decide what the loan is for'),
         array('p' => 'Lenders do not treat every property the same way. A house you will live in, a house you will rent, a vacant plot, and construction on a plot you already own can each have different conditions. Say which one you want before you fill in a form, and ask the lender to name the product in writing.'),
@@ -30,7 +30,7 @@ return array(
             'If the lender agrees, you receive a sanction letter. Read the amount, the tenure, the rate, the fees and the special conditions.',
             'You sign the loan agreement, complete the property registration as agreed, and the lender disburses according to its schedule.',
         )),
-        array('p' => 'Do not copy a lending figure from a friend or from this article. The figure that applies to you is the one printed on your sanction letter, together with every fee listed beside it. Banks and housing finance companies do not always price a loan in the same way.'),
+        array('p' => 'The figure that applies to you is the one printed on your sanction letter, together with every fee listed beside it. A number from a friend is a story from their file. Banks and housing finance companies do not always price a loan in the same way.'),
         array('h2' => 'Papers people are usually asked for'),
         array('h3' => 'About you'),
         array('ul' => array(
@@ -50,7 +50,7 @@ return array(
         array('h2' => 'What to read on the sanction letter'),
         array('p' => 'Look for the sanctioned amount, how much of the price the lender will not fund, the tenure, whether the rate is fixed or floating, and the benchmark if it is floating. Look for processing fees, legal fees, technical fees, insurance the lender asks for, and any prepayment condition. Ask which amounts are refundable if the sale stops.'),
         array('p' => 'Ask when the money will actually be released. Some loans are disbursed in one payment after registration. Construction loans are often released in stages after inspections. A plot loan may be disbursed only after the lender is satisfied with the layout and the title. Match that timetable with the date on which the seller expects to be paid. Do not assume the seller will wait because the bank said it might.'),
-        array('p' => 'Interest you pay on a home loan, and principal you repay, may qualify for income-tax deductions under the Income-tax Act. The sections, the limits and the conditions change. This page will not quote a deduction amount. Before you treat a tax benefit as part of your budget, ask a tax adviser what the current year allows for your case.'),
+        array('p' => 'Interest you pay on a home loan, and principal you repay, may qualify for income-tax deductions under the Income-tax Act. The sections, the limits and the conditions change. Before you treat a tax benefit as part of your budget, ask a tax adviser what the current year allows for your case.'),
         array('h2' => 'After the loan is approved'),
         array('p' => 'Register the sale deed at the Sub-Registrar as your lawyer and the lender require. In Tamil Nadu the stamp duty and registration fee depend on the property and the parties. Guideline values are published by the state and differ by location. Get the figure for your deed from the Sub-Registrar office or your lawyer. Do not reuse a percentage you heard about another village.'),
         array('p' => 'Keep the sanction letter, the agreement and the registered deed together. After registration, confirm that the patta and the tax records are moving into your name. If the lender has a charge, understand what you must do before you sell.'),

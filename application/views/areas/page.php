@@ -4,9 +4,65 @@ $CI->load->library('area_pages');
 $linkify = function ($html) use ($CI) {
     return $CI->area_pages->linkify($html);
 };
+$hero_src = '';
+$hero_alt = '';
+if (!empty($local_listings)) {
+    $lead = $local_listings[0];
+    if (!empty($lead->main_image)) {
+        $hero_src = base_url($lead->main_image);
+        $hero_name = trim((string) (isset($lead->name) ? $lead->name : 'Project'));
+        $hero_place = trim((string) (isset($lead->location) ? $lead->location : ''));
+        $hero_alt = $hero_name . ($hero_place !== '' ? ' in ' . $hero_place : '');
+    }
+}
+if ($hero_src === '' && !empty($page['image'])) {
+    $hero_src = base_url($page['image']);
+    $hero_alt = isset($page['image_alt']) ? $page['image_alt'] : $page['h1'];
+}
 ?>
-<section class="breadcrumb-section p-0">
-    <img src="<?php echo base_url('assets/images/inner-background.jpg'); ?>" class="bg-img img-fluid" alt="Coimbatore area guide" width="1920" height="1082">
+<style>
+.area-guide { padding: 56px 0 16px; background: #fff; }
+.area-guide .area-read {
+    max-width: 780px;
+    margin: 0 auto;
+    color: #2c2c2c;
+    font-size: 17px;
+    line-height: 1.7;
+}
+.area-guide .area-read p { font-size: 17px; line-height: 1.7; color: #2c2c2c; margin: 0 0 1.05rem; }
+.area-guide .area-read h2 {
+    font-family: Montserrat, sans-serif;
+    font-size: 1.65rem;
+    font-weight: 650;
+    line-height: 1.3;
+    color: #1a1a1a;
+    margin: 2.4rem 0 0.85rem;
+    text-transform: none;
+    letter-spacing: -0.015em;
+}
+.area-guide .area-read h3 {
+    font-family: Montserrat, sans-serif;
+    font-size: 1.15rem;
+    font-weight: 650;
+    line-height: 1.4;
+    color: #1a1a1a;
+    margin: 1.5rem 0 0.45rem;
+    text-transform: none;
+}
+.area-guide .area-read a { color: #1b5e45; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.area-guide .area-read ul { margin: 0 0 1.2rem; padding-left: 1.2rem; }
+.area-guide .area-read li { margin: 0.35rem 0; }
+.area-hero { margin: 0 0 1.75rem; }
+.area-hero img { width: 100%; height: auto; max-height: 460px; object-fit: cover; border-radius: 14px; display: block; }
+.area-guide .area-cards { margin: 0.4rem 0 0.6rem; }
+@media (max-width: 767px) {
+    .area-guide { padding-top: 32px; }
+    .area-guide .area-read, .area-guide .area-read p { font-size: 16.5px; }
+    .area-guide .area-read h2 { font-size: 1.4rem; }
+}
+</style>
+<section class="breadcrumb-section p-0 area-banner">
+    <img src="<?php echo base_url('assets/images/areas/banner.webp'); ?>" class="bg-img img-fluid" alt="Open residential plots with internal roads and coconut palms" width="1600" height="900">
     <div class="container">
         <div class="breadcrumb-content">
             <div>
@@ -27,101 +83,108 @@ $linkify = function ($html) use ($CI) {
 <script type="application/ld+json"><?php echo $faq_jsonld; ?></script>
 <?php endif; ?>
 
-<article class="area-guide" style="padding: 40px 0 10px;">
+<article class="area-guide">
     <div class="container">
-        <?php if (empty($local_listings) && !empty($page['image'])): ?>
-            <figure style="margin: 0 0 24px;">
-                <img src="<?php echo base_url($page['image']); ?>" alt="<?php echo htmlspecialchars($page['image_alt'], ENT_QUOTES, 'UTF-8'); ?>" width="1200" height="675" style="width: 100%; height: auto; border-radius: 8px;" loading="lazy">
-            </figure>
-        <?php endif; ?>
+        <div class="area-read">
+            <?php if ($hero_src !== ''): ?>
+                <figure class="area-hero">
+                    <img src="<?php echo $hero_src; ?>" alt="<?php echo htmlspecialchars($hero_alt, ENT_QUOTES, 'UTF-8'); ?>" width="1600" height="900">
+                </figure>
+            <?php endif; ?>
 
-        <?php if (!empty($page['sections']) && is_array($page['sections'])): ?>
-            <?php foreach ($page['sections'] as $section): ?>
-                <?php if (!empty($section['h2'])): ?>
-                    <h2><?php echo htmlspecialchars($section['h2'], ENT_QUOTES, 'UTF-8'); ?></h2>
-                <?php endif; ?>
-                <?php if (!empty($section['paragraphs'])): ?>
-                    <?php foreach ($section['paragraphs'] as $paragraph): ?>
+            <?php if (!empty($page['sections']) && is_array($page['sections'])): ?>
+                <?php foreach ($page['sections'] as $section): ?>
+                    <?php if (!empty($section['h2'])): ?>
+                        <h2><?php echo htmlspecialchars($section['h2'], ENT_QUOTES, 'UTF-8'); ?></h2>
+                    <?php endif; ?>
+                    <?php if (!empty($section['paragraphs'])): ?>
+                        <?php foreach ($section['paragraphs'] as $paragraph): ?>
+                            <p><?php echo $linkify($paragraph); ?></p>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                    <?php if (!empty($section['subsections'])): ?>
+                        <?php foreach ($section['subsections'] as $sub): ?>
+                            <?php if (!empty($sub['h3'])): ?>
+                                <h3><?php echo htmlspecialchars($sub['h3'], ENT_QUOTES, 'UTF-8'); ?></h3>
+                            <?php endif; ?>
+                            <?php if (!empty($sub['paragraphs'])): ?>
+                                <?php foreach ($sub['paragraphs'] as $paragraph): ?>
+                                    <p><?php echo $linkify($paragraph); ?></p>
+                                <?php endforeach; ?>
+                            <?php endif; ?>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                <?php endforeach; ?>
+            <?php endif; ?>
+
+            <?php if (!empty($page['tamil_heading'])): ?>
+                <h2><?php echo htmlspecialchars($page['tamil_heading'], ENT_QUOTES, 'UTF-8'); ?></h2>
+                <?php if (!empty($page['tamil_paragraphs'])): ?>
+                    <?php foreach ($page['tamil_paragraphs'] as $paragraph): ?>
                         <p><?php echo $linkify($paragraph); ?></p>
                     <?php endforeach; ?>
                 <?php endif; ?>
-                <?php if (!empty($section['subsections'])): ?>
-                    <?php foreach ($section['subsections'] as $sub): ?>
-                        <?php if (!empty($sub['h3'])): ?>
-                            <h3><?php echo htmlspecialchars($sub['h3'], ENT_QUOTES, 'UTF-8'); ?></h3>
-                        <?php endif; ?>
-                        <?php if (!empty($sub['paragraphs'])): ?>
-                            <?php foreach ($sub['paragraphs'] as $paragraph): ?>
-                                <p><?php echo $linkify($paragraph); ?></p>
-                            <?php endforeach; ?>
-                        <?php endif; ?>
+            <?php endif; ?>
+
+            <h2><?php echo htmlspecialchars($page['inventory_heading'], ENT_QUOTES, 'UTF-8'); ?></h2>
+            <?php if (!empty($local_listings)): ?>
+                <?php if (!empty($page['inventory_intro'])): ?>
+                    <p><?php echo $linkify($page['inventory_intro']); ?></p>
+                <?php endif; ?>
+                <div class="area-cards">
+                    <?php $this->load->view('areas/cards', array('area_cards' => $local_listings)); ?>
+                </div>
+            <?php else: ?>
+                <?php if (!empty($page['empty_paragraphs'])): ?>
+                    <?php foreach ($page['empty_paragraphs'] as $paragraph): ?>
+                        <p><?php echo $linkify($paragraph); ?></p>
                     <?php endforeach; ?>
                 <?php endif; ?>
-            <?php endforeach; ?>
-        <?php endif; ?>
+            <?php endif; ?>
 
-        <?php if (!empty($page['tamil_heading'])): ?>
-            <h2><?php echo htmlspecialchars($page['tamil_heading'], ENT_QUOTES, 'UTF-8'); ?></h2>
-            <?php if (!empty($page['tamil_paragraphs'])): ?>
-                <?php foreach ($page['tamil_paragraphs'] as $paragraph): ?>
-                    <p><?php echo $linkify($paragraph); ?></p>
+            <?php if (!empty($related_listings) && !empty($page['related_heading'])): ?>
+                <h2><?php echo htmlspecialchars($page['related_heading'], ENT_QUOTES, 'UTF-8'); ?></h2>
+                <?php if (!empty($page['related_note'])): ?>
+                    <p><?php echo $linkify($page['related_note']); ?></p>
+                <?php endif; ?>
+                <div class="area-cards">
+                    <?php $this->load->view('areas/cards', array('area_cards' => $related_listings)); ?>
+                </div>
+            <?php endif; ?>
+
+            <?php if (!empty($page['faqs'])): ?>
+                <h2>Questions to ask us</h2>
+                <?php foreach ($page['faqs'] as $faq): ?>
+                    <h3><?php echo htmlspecialchars($faq['q'], ENT_QUOTES, 'UTF-8'); ?></h3>
+                    <p><?php echo htmlspecialchars($faq['a'], ENT_QUOTES, 'UTF-8'); ?></p>
                 <?php endforeach; ?>
             <?php endif; ?>
-        <?php endif; ?>
 
-        <h2><?php echo htmlspecialchars($page['inventory_heading'], ENT_QUOTES, 'UTF-8'); ?></h2>
-        <?php if (!empty($local_listings)): ?>
-            <p><?php echo $linkify($page['inventory_intro']); ?></p>
-            <?php $this->load->view('areas/cards', array('area_cards' => $local_listings)); ?>
-        <?php else: ?>
-            <?php if (!empty($page['empty_paragraphs'])): ?>
-                <?php foreach ($page['empty_paragraphs'] as $paragraph): ?>
-                    <p><?php echo $linkify($paragraph); ?></p>
-                <?php endforeach; ?>
+            <?php if (!empty($siblings)): ?>
+                <h2>You may also like</h2>
+                <ul>
+                    <?php foreach ($siblings as $sibling): ?>
+                        <li><a href="<?php echo base_url($sibling['slug']); ?>"><?php echo htmlspecialchars($sibling['nav'], ENT_QUOTES, 'UTF-8'); ?></a></li>
+                    <?php endforeach; ?>
+                </ul>
             <?php endif; ?>
-        <?php endif; ?>
 
-        <?php if (!empty($related_listings) && !empty($page['related_heading'])): ?>
-            <h2><?php echo htmlspecialchars($page['related_heading'], ENT_QUOTES, 'UTF-8'); ?></h2>
-            <?php if (!empty($page['related_note'])): ?>
-                <p><?php echo $linkify($page['related_note']); ?></p>
+            <h2>Talk to Ananya Homes</h2>
+            <p>
+                Visit us at Dheeran Arcade, Sathy Road, Ganesapuram, or write to ananyahomes112@gmail.com.
+                Start from the <a href="<?php echo base_url(); ?>">home page</a>,
+                <a href="<?php echo base_url('listing'); ?>">see our live projects</a>,
+                <a href="<?php echo base_url('contact'); ?>">talk to us</a>,
+                or read the <a href="<?php echo base_url('blog'); ?>">blog</a>.
+            </p>
+            <?php if (!empty($blog_links)): ?>
+                <ul>
+                    <?php foreach ($blog_links as $blog_link): ?>
+                        <li><a href="<?php echo base_url('blog/' . $blog_link['id']); ?>"><?php echo htmlspecialchars($blog_link['name'], ENT_QUOTES, 'UTF-8'); ?></a></li>
+                    <?php endforeach; ?>
+                </ul>
             <?php endif; ?>
-            <?php $this->load->view('areas/cards', array('area_cards' => $related_listings)); ?>
-        <?php endif; ?>
-
-        <?php if (!empty($page['faqs'])): ?>
-            <h2>Questions buyers ask</h2>
-            <?php foreach ($page['faqs'] as $faq): ?>
-                <h3><?php echo htmlspecialchars($faq['q'], ENT_QUOTES, 'UTF-8'); ?></h3>
-                <p><?php echo htmlspecialchars($faq['a'], ENT_QUOTES, 'UTF-8'); ?></p>
-            <?php endforeach; ?>
-        <?php endif; ?>
-
-        <?php if (!empty($siblings)): ?>
-            <h2>Related area guides</h2>
-            <ul>
-                <?php foreach ($siblings as $sibling): ?>
-                    <li><a href="<?php echo base_url($sibling['slug']); ?>"><?php echo htmlspecialchars($sibling['h1'], ENT_QUOTES, 'UTF-8'); ?></a></li>
-                <?php endforeach; ?>
-            </ul>
-        <?php endif; ?>
-
-        <h2>More from Ananya Homes</h2>
-        <p>
-            <a href="<?php echo base_url(); ?>">Home</a>,
-            <a href="<?php echo base_url('listing'); ?>">the property listing</a>,
-            <a href="<?php echo base_url('contact'); ?>">contact</a>
-            and the <a href="<?php echo base_url('blog'); ?>">blog</a>.
-            Email ananyahomes112@gmail.com.
-            The office address is on the contact page: Dheeran Arcade, Sathy Road, Ganesapuram, Coimbatore 641107.
-        </p>
-        <?php if (!empty($blog_links)): ?>
-            <ul>
-                <?php foreach ($blog_links as $blog_link): ?>
-                    <li><a href="<?php echo base_url('blog/' . $blog_link['id']); ?>"><?php echo htmlspecialchars($blog_link['name'], ENT_QUOTES, 'UTF-8'); ?></a></li>
-                <?php endforeach; ?>
-            </ul>
-        <?php endif; ?>
+        </div>
     </div>
 </article>
 

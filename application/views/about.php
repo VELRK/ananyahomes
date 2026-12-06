@@ -340,7 +340,7 @@
             justify-content: center;
             flex: 0 0 72px;
             margin-right: 16px;
-            font-family: Montserrat, sans-serif;
+            font-family: Montserrat, "Noto Sans Tamil", sans-serif;
             font-weight: 700;
             font-size: 20px;
             letter-spacing: 0.04em;

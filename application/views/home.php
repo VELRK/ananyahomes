@@ -884,7 +884,7 @@ header.header-1 .sidebar-bar {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-family: Montserrat, sans-serif;
+            font-family: Montserrat, "Noto Sans Tamil", sans-serif;
             font-weight: 700;
             font-size: 22px;
             letter-spacing: 0.04em;

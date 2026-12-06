@@ -51,7 +51,7 @@ if (empty($area_nav)) {
 .area-links-block { padding: 12px 0 56px; background: #fff; }
 .area-links-inner { max-width: 780px; margin: 0 auto; }
 .area-links-block h2 {
-    font-family: Montserrat, sans-serif;
+    font-family: Montserrat, "Noto Sans Tamil", sans-serif;
     font-size: 1.45rem;
     color: #1a1a1a;
     margin: 0 0 0.4rem;

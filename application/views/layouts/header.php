@@ -141,7 +141,7 @@
     <link href="https://fonts.googleapis.com/css?family=Montserrat:400,400i,500,500i,600,600i,700,700i,800,800i&amp;display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Roboto:400,400i,500,500i,700,700i&amp;display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Rubik:400,400i,500,500i,700,700i&amp;display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Noto+Sans+Tamil:400,600,700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&amp;display=swap" rel="stylesheet">
 
     <!-- range slider css -->
     <link rel="stylesheet" type="text/css" href="<?php echo base_url('assets/css/jquery-ui.css'); ?>">
@@ -151,7 +151,7 @@
 
     <!-- Template css -->
     <link rel="stylesheet" type="text/css" href="<?php echo base_url('assets/css/bootstrap.css'); ?>">
-    <link rel="stylesheet" type="text/css" href="<?php echo base_url('assets/css/color1.css?v=3'); ?>">
+    <link rel="stylesheet" type="text/css" href="<?php echo base_url('assets/css/color1.css?v=4'); ?>">
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -161,7 +161,7 @@
         .breadcrumb-section .breadcrumb-content div h1,
         .breadcrumb-section .breadcrumb-content div .breadcrumb-heading {
             color: #ffffff;
-            font-family: Montserrat, sans-serif;
+            font-family: Montserrat, "Noto Sans Tamil", sans-serif;
             font-size: calc(18px + (36 - 18) * ((100vw - 320px) / (1920 - 320)));
             font-weight: 700;
             letter-spacing: 0.001em;
@@ -170,6 +170,17 @@
             display: inline-block;
             margin-top: 0;
             margin-bottom: 0.5rem;
+        }
+        .blog-sidebar h5,
+        .blog-sidebar a,
+        .filter-cards .advance-card .recent-property .media-body h5,
+        .filter-cards .advance-card .recent-property .media-body a,
+        .blog-box h6,
+        .blog-box a,
+        .breadcrumb-item,
+        .breadcrumb-heading,
+        [lang="ta"] {
+            font-family: Montserrat, Roboto, "Noto Sans Tamil", sans-serif;
         }
         .blog-single-detail .blog-title h1 {
             margin-bottom: calc(7px + (15 - 7) * ((100vw - 320px) / (1920 - 320)));

@@ -36,7 +36,7 @@ if ($hero_src === '' && !empty($page['image'])) {
     margin: 0 0 1.05rem;
 }
 .area-guide .area-read h2 {
-    font-family: Montserrat, sans-serif;
+    font-family: Montserrat, "Noto Sans Tamil", sans-serif;
     font-size: 1.65rem;
     font-weight: 650;
     line-height: 1.3;
@@ -46,7 +46,7 @@ if ($hero_src === '' && !empty($page['image'])) {
     letter-spacing: -0.015em;
 }
 .area-guide .area-read h3 {
-    font-family: Montserrat, sans-serif;
+    font-family: Montserrat, "Noto Sans Tamil", sans-serif;
     font-size: 1.15rem;
     font-weight: 650;
     line-height: 1.4;

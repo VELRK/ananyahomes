@@ -7,6 +7,10 @@ $files = array(
     'home_loan.php',
     'dtcp.php',
     'why_invest.php',
+    'plot_prices.php',
+    'low_budget.php',
+    'plot_loan.php',
+    'book_plot.php',
 );
 $posts = array();
 foreach ($files as $file) {

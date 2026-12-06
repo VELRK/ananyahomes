@@ -1038,6 +1038,21 @@ header.header-1 .sidebar-bar {
 
 
 
+    <section class="small-section">
+        <div class="container">
+            <div class="title-2">
+                <h2>Questions before you visit</h2>
+            </div>
+            <h3>Where is Ananya Homes?</h3>
+            <p class="font-roboto">The office is at No. 1/359D, Dheeran Arcade, Sathy Road (opposite LGB), Ganesapuram, Coimbatore 641107. The map in the footer opens the same place.</p>
+            <h3>Which numbers can I call?</h3>
+            <p class="font-roboto">Call +91 93634 29797 or +91 99443 36364. Both numbers are also on the contact page and in the footer.</p>
+            <h3>Where do I see the plots that are published now?</h3>
+            <p class="font-roboto">Open the listings page for the current projects, then the area pages for Kovilpalayam, Kariyampalayam and Kurumbapalayam if you want the locality notes beside them.</p>
+            <p class="font-roboto">Start with the <a href="<?php echo base_url('listing'); ?>">Coimbatore listings</a>, then <a href="<?php echo base_url('plots-in-kovilpalayam'); ?>">plots in Kovilpalayam</a>, <a href="<?php echo base_url('plots-in-kariyampalayam'); ?>">plots in Kariyampalayam</a> and <a href="<?php echo base_url('plots-in-kurumbapalayam'); ?>">plots in Kurumbapalayam</a>. The guides on <a href="<?php echo base_url('blog/plot-prices-in-coimbatore'); ?>">how plot prices vary by area</a> and <a href="<?php echo base_url('blog/steps-to-book-a-plot-in-coimbatore'); ?>">the steps to book a plot</a> stay general.</p>
+        </div>
+    </section>
+
     <!--our new offer section start -->
     <section class="offer-section banner-section layout1-bg slick-between ">
         <div class="container">

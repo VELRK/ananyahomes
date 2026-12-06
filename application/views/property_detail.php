@@ -304,7 +304,33 @@
                                         <textarea placeholder="Message" class="form-control" name="message" rows="3" required></textarea>
                                     </div>
                                     <button type="submit" class="btn btn-gradient color-2 btn-block btn-pill">Submit Enquiry</button>
-                                    <p class="mt-3 mb-0 font-roboto"><a href="<?php echo base_url('listing'); ?>">Back to listings</a><br><a href="<?php echo base_url('contact'); ?>">Contact Ananya Homes</a><br><a href="<?php echo base_url('blog'); ?>">Read the blog</a></p>
+                                    <p class="mt-3 mb-0 font-roboto"><a href="<?php echo base_url('listing'); ?>">Back to the Coimbatore listings</a><br><a href="<?php echo base_url('contact'); ?>">Contact Ananya Homes</a><br><a href="<?php echo base_url('blog/steps-to-book-a-plot-in-coimbatore'); ?>">Read the steps to book a plot</a></p>
+                                    <?php
+                                    $area_guides = array(
+                                        'kovilpalayam' => array('plots-in-kovilpalayam', 'Kovilpalayam plot guide'),
+                                        'kariyampalayam' => array('plots-in-kariyampalayam', 'Kariyampalayam plot guide'),
+                                        'kurumbapalayam' => array('plots-in-kurumbapalayam', 'Kurumbapalayam plot guide'),
+                                        'saravanampatti' => array('plots-in-saravanampatti', 'Saravanampatti plot guide'),
+                                        'kalapatti' => array('plots-in-kalapatti', 'Kalapatti plot guide'),
+                                        'vadavalli' => array('plots-in-vadavalli', 'Vadavalli plot guide'),
+                                        'kovaipudur' => array('plots-in-kovaipudur', 'Kovaipudur plot guide'),
+                                        'thudiyalur' => array('plots-in-thudiyalur', 'Thudiyalur plot guide'),
+                                        'sulur' => array('plots-in-sulur', 'Sulur plot guide'),
+                                        'karamadai' => array('plots-in-karamadai', 'Karamadai plot guide'),
+                                        'periyanaickenpalayam' => array('plots-in-periyanaickenpalayam', 'Periyanaickenpalayam plot guide'),
+                                    );
+                                    $area_key = strtolower(trim((string) (isset($property->location) ? $property->location : '')));
+                                    if (isset($area_guides[$area_key])):
+                                    ?>
+                                    <p class="mt-2 mb-0 font-roboto"><a href="<?php echo base_url($area_guides[$area_key][0]); ?>"><?php echo htmlspecialchars($area_guides[$area_key][1]); ?></a></p>
+                                    <?php endif; ?>
+                                    <?php if (!empty($property_faqs)): ?>
+                                    <h2 class="mt-4">Questions about this listing</h2>
+                                    <?php foreach ($property_faqs as $property_faq): ?>
+                                    <h3><?php echo htmlspecialchars($property_faq['q']); ?></h3>
+                                    <p class="font-roboto"><?php echo htmlspecialchars($property_faq['a']); ?></p>
+                                    <?php endforeach; ?>
+                                    <?php endif; ?>
                                 </form>
                             </div>
                         </div>

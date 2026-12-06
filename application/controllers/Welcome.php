@@ -29,6 +29,7 @@ class Welcome extends CI_Controller {
 		$data['canonical_path'] = '';
 		$data['og_type'] = 'website';
 		$data['breadcrumbs'] = $this->breadcrumb_trail(array());
+		$data['faq_jsonld'] = $this->faq_jsonld($this->home_faqs());
 		$data['banners'] = $this->Banner_model->get_active();
 		$data['cities_with_counts'] = $this->Property_model->get_cities_with_property_count(6);
 		$data['locations_with_counts'] = $this->Location_model->get_locations_with_property_count(6);
@@ -78,6 +79,8 @@ class Welcome extends CI_Controller {
 		$data['cities'] = $this->City_model->get_all('active');
 		$data['locations'] = $this->Location_model->get_all('active');
 		$data['properties'] = $this->Property_model->get_all('active');
+		$data['faq_jsonld'] = $this->faq_jsonld($this->listing_faqs());
+		$data['preload_image'] = 'https://ananyahomes.com/assets/images/areas/banner.webp?v=2';
 		
 		$this->load->view('layouts/header', $data);
 		$this->load->view('listing', $data);
@@ -163,6 +166,9 @@ class Welcome extends CI_Controller {
 		$data['html_lang'] = (!empty($blog->lang) && $blog->lang === 'ta') ? 'ta' : 'en';
 		$data['og_locale'] = !empty($blog->og_locale) ? $blog->og_locale : 'en_IN';
 		$data['extra_jsonld'] = $this->blog_posting_jsonld($blog);
+		if (!empty($blog->faqs)) {
+			$data['faq_jsonld'] = $this->faq_jsonld($blog->faqs);
+		}
 		$data['blog'] = $blog;
 		$data['recent_blogs'] = $recent_blogs;
 
@@ -243,7 +249,7 @@ class Welcome extends CI_Controller {
 
 	public function privacy_policy()
 	{
-		$data['title'] = 'Privacy Policy | Ananya Homes';
+		$data['title'] = 'Ananya Homes Privacy Policy, Coimbatore';
 		$data['meta_description'] = 'How Ananya Homes collects, uses, and protects personal information shared through the website, including contact and enquiry forms.';
 		$data['canonical_path'] = 'privacy-policy';
 		$data['og_type'] = 'website';
@@ -279,6 +285,9 @@ class Welcome extends CI_Controller {
 			array('name' => $property->name, 'url' => 'https://ananyahomes.com/property/' . $property->id),
 		));
 		$data['og_image'] = !empty($property->main_image) ? $this->absolute_site_url($property->main_image) : 'https://ananyahomes.com/assets/images/logo/1.png';
+		$data['property_faqs'] = $this->property_faqs($property);
+		$data['faq_jsonld'] = $this->faq_jsonld($data['property_faqs']);
+		$data['extra_jsonld'] = $this->property_listing_jsonld($property);
 		$data['property'] = $property;
 		
 		// Parse gallery images
@@ -298,6 +307,127 @@ class Welcome extends CI_Controller {
 		$this->load->view('layouts/header', $data);
 		$this->load->view('property_detail', $data);
 		$this->load->view('layouts/footer');
+	}
+
+	private function faq_jsonld($faqs)
+	{
+		$main = array();
+		foreach ((array) $faqs as $faq) {
+			if (empty($faq['q']) || empty($faq['a'])) {
+				continue;
+			}
+			$main[] = array(
+				'@type' => 'Question',
+				'name' => $faq['q'],
+				'acceptedAnswer' => array(
+					'@type' => 'Answer',
+					'text' => $faq['a'],
+				),
+			);
+		}
+		if (!$main) {
+			return null;
+		}
+		return array(
+			'@context' => 'https://schema.org',
+			'@type' => 'FAQPage',
+			'mainEntity' => $main,
+		);
+	}
+
+	private function home_faqs()
+	{
+		return array(
+			array(
+				'q' => 'Where is Ananya Homes?',
+				'a' => 'The office is at No. 1/359D, Dheeran Arcade, Sathy Road (opposite LGB), Ganesapuram, Coimbatore 641107. The map in the footer opens the same place.',
+			),
+			array(
+				'q' => 'Which numbers can I call?',
+				'a' => 'Call +91 93634 29797 or +91 99443 36364. Both numbers are also on the contact page and in the footer.',
+			),
+			array(
+				'q' => 'Where do I see the plots that are published now?',
+				'a' => 'Open the listings page for the current projects, then the area pages for Kovilpalayam, Kariyampalayam and Kurumbapalayam if you want the locality notes beside them.',
+			),
+		);
+	}
+
+	private function listing_faqs()
+	{
+		return array(
+			array(
+				'q' => 'Are these plots for sale in Coimbatore?',
+				'a' => 'Yes. This page lists the plots and villas Ananya Homes is publishing now, including land for sale in Coimbatore and villa plots in Coimbatore.',
+			),
+			array(
+				'q' => 'Does this page quote a price for every area?',
+				'a' => 'No. A figure on a project card belongs to that listing. Call +91 93634 29797 or +91 99443 36364 and ask for the current price of the plot you are looking at.',
+			),
+			array(
+				'q' => 'What should I ask before I pay a token?',
+				'a' => 'Ask for the papers of that plot: the layout plan, patta and chitta, and the encumbrance certificate your lawyer wants. If the seller says the layout is approved, ask to see that approval for this layout, not a neighbouring one.',
+			),
+		);
+	}
+
+	private function property_faqs($property)
+	{
+		$name = trim((string) $property->name);
+		$locality = trim((string) (isset($property->location) ? $property->location : ''));
+		$city = trim((string) (isset($property->city) ? $property->city : ''));
+		$where = $locality;
+		if ($city !== '' && strcasecmp($city, $locality) !== 0) {
+			$where = trim($where . ', ' . $city, ' ,');
+		}
+		$place = $where !== '' ? $name . ' is listed in ' . $where . '.' : $name . ' is one of the listings on this site.';
+		return array(
+			array(
+				'q' => 'Where is ' . $name . '?',
+				'a' => $place . ' Use the location details and the map on this page when you plan a visit.',
+			),
+			array(
+				'q' => 'How do I ask about this listing?',
+				'a' => 'Use the enquiry form on this page, or call +91 93634 29797 or +91 99443 36364. Ask for the papers of this plot or villa before you pay a token.',
+			),
+			array(
+				'q' => 'Is a figure on this page a promise?',
+				'a' => 'Any price shown here is the figure this listing publishes today. Call before you decide, because a listing can change. This page does not set a rate for every part of Coimbatore.',
+			),
+		);
+	}
+
+	private function property_listing_jsonld($property)
+	{
+		$url = 'https://ananyahomes.com/property/' . $property->id;
+		$node = array(
+			'@context' => 'https://schema.org',
+			'@type' => 'RealEstateListing',
+			'name' => $property->name,
+			'url' => $url,
+			'image' => !empty($property->main_image) ? $this->absolute_site_url($property->main_image) : 'https://ananyahomes.com/assets/images/logo/1.png',
+		);
+		$locality = trim((string) (isset($property->location) ? $property->location : ''));
+		$city = trim((string) (isset($property->city) ? $property->city : ''));
+		if ($locality !== '' || $city !== '') {
+			$node['address'] = array(
+				'@type' => 'PostalAddress',
+				'addressLocality' => $city !== '' ? $city : $locality,
+				'addressCountry' => 'IN',
+			);
+			if ($locality !== '' && strcasecmp($locality, $city) !== 0) {
+				$node['address']['streetAddress'] = $locality;
+			}
+		}
+		if (isset($property->price) && is_numeric($property->price) && (float) $property->price > 0) {
+			$node['offers'] = array(
+				'@type' => 'Offer',
+				'price' => (string) (0 + $property->price),
+				'priceCurrency' => 'INR',
+				'url' => $url,
+			);
+		}
+		return $node;
 	}
 
 	private function breadcrumb_trail($items)

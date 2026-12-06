@@ -130,6 +130,7 @@ class Blog_catalog {
         $row->date_modified = '2026-12-06';
         $row->updated_label = 'Updated 6 December 2026';
         $row->content_source = 'catalog';
+        $row->faqs = !empty($definition['faqs']) ? $definition['faqs'] : array();
         return $row;
     }
 
@@ -154,6 +155,7 @@ class Blog_catalog {
         $post->date_modified = $definition['date'];
         $post->updated_label = '';
         $post->content_source = 'catalog';
+        $post->faqs = !empty($definition['faqs']) ? $definition['faqs'] : array();
         return $post;
     }
 
@@ -178,6 +180,16 @@ class Blog_catalog {
                 $html .= '</ul>' . $close;
             } elseif (!empty($block['note'])) {
                 $html .= $open . '<p class="blog-note">' . self::inline($block['note']) . '</p>' . $close;
+            }
+        }
+        if (!empty($definition['faqs']) && is_array($definition['faqs'])) {
+            $html .= '<h2>Questions people ask</h2>';
+            foreach ($definition['faqs'] as $faq) {
+                if (empty($faq['q']) || empty($faq['a'])) {
+                    continue;
+                }
+                $html .= '<h3>' . self::inline($faq['q']) . '</h3>';
+                $html .= '<p>' . self::inline($faq['a']) . '</p>';
             }
         }
         $html .= self::area_links_block();
@@ -219,7 +231,7 @@ class Blog_catalog {
     {
         $safe = htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
         return preg_replace_callback(
-            '/\[\[(home|listing|contact|post:[A-Za-z0-9-]+|area:[a-z0-9-]+)\|([^\]]+)\]\]/',
+            '/\[\[(home|listing|contact|post:[A-Za-z0-9-]+|area:[a-z0-9-]+|property:[0-9]+)\|([^\]]+)\]\]/',
             array('Blog_catalog', 'replace_link'),
             $safe
         );
@@ -244,6 +256,9 @@ class Blog_catalog {
         }
         if (strpos($target, 'post:') === 0) {
             return 'https://ananyahomes.com/blog/' . substr($target, 5);
+        }
+        if (strpos($target, 'property:') === 0) {
+            return 'https://ananyahomes.com/property/' . substr($target, 9);
         }
         if (strpos($target, 'area:') === 0) {
             $slug = substr($target, 5);

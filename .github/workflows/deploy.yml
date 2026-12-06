@@ -1,0 +1,28 @@
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Upload to public_html
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Upload to Hostinger
+        uses: easingthemes/ssh-deploy@v5.1.0
+        with:
+          SSH_PRIVATE_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+          REMOTE_HOST: 185.224.137.104
+          REMOTE_USER: u221026474
+          REMOTE_PORT: 65002
+          SOURCE: "./"
+          # hPanel file manager: /domains/ananyahomes.com/public_html
+          TARGET: /home/u221026474/domains/ananyahomes.com/public_html/
+          ARGS: "-rlgoDzvc -i"
+          EXCLUDE: "/.git/, /.github/, /application/config/database.php, /tests/, /user_guide_src/"

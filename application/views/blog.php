@@ -53,7 +53,9 @@
                                     $description = strip_tags($blog->description);
                                     $description = substr($description, 0, 150);
                                 }
-                                if (strlen($description) > 150) {
+                                if (function_exists('mb_strlen') && mb_strlen($description, 'UTF-8') > 150) {
+                                    $description = mb_substr($description, 0, 150, 'UTF-8') . '...';
+                                } elseif (strlen($description) > 150) {
                                     $description = substr($description, 0, 150) . '...';
                                 }
                                 ?>
@@ -62,7 +64,7 @@
                                         <div class="blog-image">
                                             <div>
                                                 <a href="<?php echo base_url('blog/' . $blog->id); ?>">
-                                                    <img src="<?php echo $blog_image; ?>" class="bg-img img-fluid" alt="<?php echo htmlspecialchars($blog->name); ?>">
+                                                    <img src="<?php echo $blog_image; ?>" class="bg-img img-fluid" alt="<?php echo htmlspecialchars(!empty($blog->image_alt) ? $blog->image_alt : $blog->name); ?>">
                                                 </a>
                                             </div>
                                             <div class="blog-label">

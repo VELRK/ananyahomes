@@ -49,5 +49,34 @@ class Blog_model extends CI_Model {
         }
         return $this->db->count_all_results('blogs');
     }
+
+    /**
+     * Database posts plus the file-backed articles, for public pages only.
+     * Admin and the mobile API keep using get_all() and get_by_id().
+     */
+    public function get_published($status = 'active')
+    {
+        $this->load_catalog();
+        return Blog_catalog::merge($this->get_all($status), $status);
+    }
+
+    public function get_public_by_id($id)
+    {
+        $this->load_catalog();
+        return Blog_catalog::present($this->get_by_id($id));
+    }
+
+    public function get_by_slug($slug)
+    {
+        $this->load_catalog();
+        return Blog_catalog::find_slug($slug);
+    }
+
+    private function load_catalog()
+    {
+        if (!class_exists('Blog_catalog', false)) {
+            require_once APPPATH . 'libraries/Blog_catalog.php';
+        }
+    }
 }
 

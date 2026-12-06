@@ -83,7 +83,7 @@
                                     // Load Blog model and get last 2 blogs
                                     $CI =& get_instance();
                                     $CI->load->model('Blog_model');
-                                    $all_blogs = $CI->Blog_model->get_all('active');
+                                    $all_blogs = $CI->Blog_model->get_published('active');
                                     $footer_blogs = array_slice($all_blogs, 0, 2);
                                     
                                     if (!empty($footer_blogs)):
@@ -106,9 +106,13 @@
                                             // Get short description
                                             $description = '';
                                             if (!empty($blog->short_notes)) {
-                                                $description = substr($blog->short_notes, 0, 80);
+                                                $description = $blog->short_notes;
                                             } elseif (!empty($blog->description)) {
                                                 $description = strip_tags($blog->description);
+                                            }
+                                            if (function_exists('mb_strlen') && mb_strlen($description, 'UTF-8') > 80) {
+                                                $description = mb_substr($description, 0, 80, 'UTF-8');
+                                            } elseif (strlen($description) > 80) {
                                                 $description = substr($description, 0, 80);
                                             }
                                            
@@ -116,7 +120,7 @@
                                     <div class="media">
                                         <a href="<?php echo base_url('blog/' . $blog->id); ?>">
                                             <div class="img-overlay">
-                                                <img src="<?php echo $blog_image; ?>" alt="<?php echo htmlspecialchars($blog->name); ?>" style="width: 100px; height: 100px; object-fit: cover; border-radius: 5px;">
+                                                <img src="<?php echo $blog_image; ?>" alt="<?php echo htmlspecialchars(!empty($blog->image_alt) ? $blog->image_alt : $blog->name); ?>" style="width: 100px; height: 100px; object-fit: cover; border-radius: 5px;">
                                             </div>
                                         </a>
                                         <div class="media-body">

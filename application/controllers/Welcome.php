@@ -54,7 +54,7 @@ class Welcome extends CI_Controller {
 			array('name' => 'About Us', 'url' => 'https://ananyahomes.com/about'),
 		));
 		// Get latest 3 blogs
-		$all_blogs = $this->Blog_model->get_all('active');
+		$all_blogs = $this->Blog_model->get_published('active');
 		$data['latest_blogs'] = array_slice($all_blogs, 0, 3);
 		$this->load->view('layouts/header', $data);
 		$this->load->view('about', $data);
@@ -94,7 +94,7 @@ class Welcome extends CI_Controller {
 		$data['breadcrumbs'] = $this->breadcrumb_trail(array(
 			array('name' => 'Blog', 'url' => 'https://ananyahomes.com/blog'),
 		));
-		$data['blogs'] = $this->Blog_model->get_all('active');
+		$data['blogs'] = $this->Blog_model->get_published('active');
 		$this->load->view('layouts/header', $data);
 		$this->load->view('blog', $data);
 		$this->load->view('layouts/footer');
@@ -103,31 +103,56 @@ class Welcome extends CI_Controller {
 	public function blog_detail($id)
 	{
 		$this->load->model('Blog_model');
-		
-		$blog = $this->Blog_model->get_by_id($id);
-		
-		if (!$blog || $blog->status != 'active') {
+		$blog = $this->Blog_model->get_public_by_id($id);
+		if (!$blog || (isset($blog->status) && $blog->status != 'active')) {
 			show_404();
 			return;
 		}
-		
-		// Get recent blogs for sidebar (excluding current blog)
-		$all_blogs = $this->Blog_model->get_all('active');
+		$this->render_blog($blog);
+	}
+
+	public function blog_slug($slug)
+	{
+		$this->load->model('Blog_model');
+		if (!preg_match('/^[a-z0-9-]{3,80}$/', (string) $slug)) {
+			show_404();
+			return;
+		}
+		$blog = $this->Blog_model->get_by_slug($slug);
+		if (!$blog || (isset($blog->status) && $blog->status != 'active')) {
+			show_404();
+			return;
+		}
+		$this->render_blog($blog);
+	}
+
+	private function render_blog($blog)
+	{
+		$all_blogs = $this->Blog_model->get_published('active');
 		$recent_blogs = array();
 		foreach ($all_blogs as $b) {
-			if ($b->id != $id) {
-				$recent_blogs[] = $b;
-				if (count($recent_blogs) >= 3) {
-					break;
-				}
+			if ((string) $b->id === (string) $blog->id) {
+				continue;
+			}
+			$recent_blogs[] = $b;
+			if (count($recent_blogs) >= 3) {
+				break;
 			}
 		}
-		
-		$data['title'] = $this->seo_title($blog->name);
-		$data['meta_description'] = $this->seo_description(
-			!empty($blog->short_notes) ? $blog->short_notes : (isset($blog->description) ? $blog->description : ''),
-			$blog->name . ' on the Ananya Homes blog.'
-		);
+
+		if (!empty($blog->meta_title)) {
+			$data['title'] = $blog->meta_title;
+		} else {
+			$data['title'] = $this->seo_title($blog->name);
+		}
+		if (!empty($blog->meta_description)) {
+			$data['meta_description'] = $blog->meta_description;
+		} else {
+			$data['meta_description'] = $this->seo_description(
+				!empty($blog->short_notes) ? $blog->short_notes : (isset($blog->description) ? $blog->description : ''),
+				$blog->name . ' on the Ananya Homes blog.'
+			);
+		}
 		$data['canonical_path'] = 'blog/' . $blog->id;
 		$data['og_type'] = 'article';
 		$data['breadcrumbs'] = $this->breadcrumb_trail(array(
@@ -135,12 +160,57 @@ class Welcome extends CI_Controller {
 			array('name' => $blog->name, 'url' => 'https://ananyahomes.com/blog/' . $blog->id),
 		));
 		$data['og_image'] = $this->blog_share_image($blog);
+		$data['html_lang'] = (!empty($blog->lang) && $blog->lang === 'ta') ? 'ta' : 'en';
+		$data['og_locale'] = !empty($blog->og_locale) ? $blog->og_locale : 'en_IN';
+		$data['extra_jsonld'] = $this->blog_posting_jsonld($blog);
 		$data['blog'] = $blog;
 		$data['recent_blogs'] = $recent_blogs;
-		
+
 		$this->load->view('layouts/header', $data);
 		$this->load->view('blog_detail', $data);
 		$this->load->view('layouts/footer');
+	}
+
+	private function blog_posting_jsonld($blog)
+	{
+		$url = 'https://ananyahomes.com/blog/' . $blog->id;
+		$published = !empty($blog->date) ? date('Y-m-d', strtotime($blog->date)) : date('Y-m-d');
+		$modified = !empty($blog->date_modified) ? date('Y-m-d', strtotime($blog->date_modified)) : $published;
+		if (!empty($blog->meta_description)) {
+			$description = $blog->meta_description;
+		} elseif (!empty($blog->short_notes)) {
+			$description = $this->seo_description($blog->short_notes, $blog->name);
+		} else {
+			$description = $blog->name;
+		}
+		return array(
+			'@context' => 'https://schema.org',
+			'@type' => 'BlogPosting',
+			'headline' => $blog->name,
+			'description' => $description,
+			'image' => $this->blog_share_image($blog),
+			'datePublished' => $published,
+			'dateModified' => $modified,
+			'inLanguage' => (!empty($blog->lang) && $blog->lang === 'ta') ? 'ta' : 'en',
+			'author' => array(
+				'@type' => 'Organization',
+				'name' => 'Ananya Homes',
+				'url' => 'https://ananyahomes.com/',
+			),
+			'publisher' => array(
+				'@type' => 'Organization',
+				'name' => 'Ananya Homes',
+				'url' => 'https://ananyahomes.com/',
+				'logo' => array(
+					'@type' => 'ImageObject',
+					'url' => 'https://ananyahomes.com/assets/images/logo/1.png',
+				),
+			),
+			'mainEntityOfPage' => array(
+				'@type' => 'WebPage',
+				'@id' => $url,
+			),
+		);
 	}
 
 	public function contact()

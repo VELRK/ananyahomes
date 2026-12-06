@@ -34,17 +34,24 @@
                         }
                     }
                     ?>
+                    <?php $blog_alt = !empty($blog->image_alt) ? $blog->image_alt : $blog->name; ?>
                     <div class="blog-detail-image">
-                        <img src="<?php echo $blog_image; ?>" class="bg-img img-fluid" alt="<?php echo htmlspecialchars($blog->name); ?>">
+                        <img src="<?php echo $blog_image; ?>" class="bg-img img-fluid" alt="<?php echo htmlspecialchars($blog_alt); ?>">
                     </div>
                     <div class="blog-title">
                         <ul class="post-detail">
                             <li><?php echo $blog->date ? date('d F Y', strtotime($blog->date)) : date('d F Y', strtotime($blog->created_at)); ?></li>
                             <li>Posted By : <?php echo htmlspecialchars($blog->author ?: 'Admin'); ?></li>
+                            <?php if (!empty($blog->updated_label)): ?>
+                            <li><?php echo htmlspecialchars($blog->updated_label); ?></li>
+                            <?php endif; ?>
                         </ul>
                         <h1><?php echo htmlspecialchars($blog->name); ?></h1>
                     </div>
-                    <div class="details-property">
+                    <div class="details-property"<?php echo (!empty($blog->lang) && $blog->lang === 'ta') ? ' lang="ta"' : ''; ?>>
+                        <?php if (!empty($blog->trusted_html) && !empty($blog->content_source) && $blog->content_source === 'catalog'): ?>
+                            <?php echo $blog->trusted_html; ?>
+                        <?php else: ?>
                         <?php if (!empty($blog->short_notes)): ?>
                         <p class="lead mb-4"><?php echo nl2br(htmlspecialchars($blog->short_notes)); ?></p>
                         <?php endif; ?>
@@ -65,6 +72,7 @@
                             echo '<p>' . nl2br(htmlspecialchars($description)) . '</p>';
                         }
                         ?>
+                        <?php endif; ?>
                     </div>
                     
                     <?php 
@@ -80,7 +88,7 @@
                                 <?php if (!empty($gallery_img)): ?>
                                 <div class="col-md-4">
                                     <div style="width: 100%; height: 250px; overflow: hidden; border-radius: 8px;">
-                                        <img src="<?php echo base_url($gallery_img); ?>" class="img-fluid" alt="<?php echo htmlspecialchars($blog->name); ?>" style="width: 100%; height: 100%; object-fit: cover;">
+                                        <img src="<?php echo base_url($gallery_img); ?>" class="img-fluid" alt="<?php echo htmlspecialchars(!empty($blog->image_alt) ? $blog->image_alt : $blog->name); ?>" style="width: 100%; height: 100%; object-fit: cover;">
                                     </div>
                                 </div>
                                 <?php endif; ?>
@@ -97,15 +105,14 @@
                     <div class="filter-cards">
                         
                         <div class="advance-card">
-                            <h6>Category</h6>
+                            <h6>Guides</h6>
                             <div class="category-property">
                                 <ul>
-                                    <li><a href="<?php echo base_url('listing?category=sale'); ?>"><i class="fas fa-arrow-right me-2"></i>Apartment <span class="float-end">(15)</span></a></li>
-                                    <li><a href="<?php echo base_url('listing?category=rent'); ?>"><i class="fas fa-arrow-right me-2"></i>Villa <span class="float-end">(10)</span></a></li>
-                                    <li><a href="<?php echo base_url('listing?category=sale'); ?>"><i class="fas fa-arrow-right me-2"></i>Family House <span class="float-end">(8)</span></a></li>
-                                    <li><a href="<?php echo base_url('listing?category=rent'); ?>"><i class="fas fa-arrow-right me-2"></i>Town House <span class="float-end">(5)</span></a></li>
-                                    <li><a href="<?php echo base_url('listing?category=sale'); ?>"><i class="fas fa-arrow-right me-2"></i>Offices <span class="float-end">(12)</span></a></li>
-                                    <li><a href="<?php echo base_url('listing?category=rent'); ?>"><i class="fas fa-arrow-right me-2"></i>Duplexes <span class="float-end">(3)</span></a></li>
+                                    <li><a href="<?php echo base_url('listing'); ?>"><i class="fas fa-arrow-right me-2"></i>Plots and villas</a></li>
+                                    <li><a href="<?php echo base_url('blog/how-to-buy-a-plot-in-coimbatore'); ?>"><i class="fas fa-arrow-right me-2"></i>Buying a plot</a></li>
+                                    <li><a href="<?php echo base_url('blog/dtcp-approved-vs-non-approved-plots'); ?>"><i class="fas fa-arrow-right me-2"></i>DTCP approval</a></li>
+                                    <li><a href="<?php echo base_url('blog/home-loan-process-in-india-2026'); ?>"><i class="fas fa-arrow-right me-2"></i>Home loans</a></li>
+                                    <li><a href="<?php echo base_url('contact'); ?>"><i class="fas fa-arrow-right me-2"></i>Contact Ananya Homes</a></li>
                                 </ul>
                             </div>
                         </div>
@@ -128,7 +135,15 @@
                                             <div class="media">
                                                 <img src="<?php echo $recent_image; ?>" class="img-fluid" alt="<?php echo htmlspecialchars($recent_blog->name); ?>">
                                                 <div class="media-body">
-                                                    <a href="<?php echo base_url('blog/' . $recent_blog->id); ?>"><h5><?php echo htmlspecialchars(strlen($recent_blog->name) > 30 ? substr($recent_blog->name, 0, 30) . '...' : $recent_blog->name); ?></h5></a>
+                                                    <a href="<?php echo base_url('blog/' . $recent_blog->id); ?>"><h5><?php
+                                                        $recent_name = $recent_blog->name;
+                                                        if (function_exists('mb_strlen') && mb_strlen($recent_name, 'UTF-8') > 48) {
+                                                            $recent_name = mb_substr($recent_name, 0, 48, 'UTF-8') . '...';
+                                                        } elseif (strlen($recent_name) > 48) {
+                                                            $recent_name = substr($recent_name, 0, 48) . '...';
+                                                        }
+                                                        echo htmlspecialchars($recent_name);
+                                                    ?></h5></a>
                                                     <span><?php echo $recent_blog->date ? date('M d, Y', strtotime($recent_blog->date)) : date('M d, Y', strtotime($recent_blog->created_at)); ?></span>
                                                 </div>
                                             </div>

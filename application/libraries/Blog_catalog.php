@@ -1,0 +1,218 @@
+<?php
+defined('BASEPATH') OR exit('No direct script access allowed');
+
+/**
+ * Public blog copy that ships with the site.
+ *
+ * New articles are merged into the public listing. The five existing
+ * database posts keep their ids, dates, authors, images and URLs; the
+ * public pages overlay the copy stored here. Admin CRUD is unchanged.
+ */
+class Blog_catalog {
+
+    public static function definitions()
+    {
+        static $definitions = null;
+        if ($definitions === null) {
+            $definitions = array_merge(
+                require APPPATH . 'data/seo_posts_new.php',
+                require APPPATH . 'data/seo_posts_existing.php'
+            );
+        }
+        return $definitions;
+    }
+
+    public static function merge($rows, $status = 'active')
+    {
+        $overrides = array();
+        $static = array();
+        foreach (self::definitions() as $definition) {
+            if (!empty($definition['override_id'])) {
+                $overrides[(string) $definition['override_id']] = $definition;
+            } else {
+                $static[] = $definition;
+            }
+        }
+
+        $merged = array();
+        foreach ($rows as $row) {
+            $id = (string) $row->id;
+            if (isset($overrides[$id])) {
+                $merged[] = self::apply_override($row, $overrides[$id]);
+            } else {
+                $merged[] = $row;
+            }
+        }
+
+        if ($status === null || $status === 'active') {
+            foreach ($static as $definition) {
+                $merged[] = self::make_static($definition);
+            }
+        }
+
+        usort($merged, array('Blog_catalog', 'compare_posts'));
+        return $merged;
+    }
+
+    public static function present($row)
+    {
+        if (!$row) {
+            return $row;
+        }
+        foreach (self::definitions() as $definition) {
+            if (!empty($definition['override_id']) && (string) $definition['override_id'] === (string) $row->id) {
+                return self::apply_override($row, $definition);
+            }
+        }
+        return $row;
+    }
+
+    public static function find_slug($slug)
+    {
+        foreach (self::definitions() as $definition) {
+            if (empty($definition['override_id']) && $definition['slug'] === $slug) {
+                return self::make_static($definition);
+            }
+        }
+        return null;
+    }
+
+    public static function plain_text($definition)
+    {
+        $parts = array();
+        foreach ($definition['blocks'] as $block) {
+            foreach (array('h2', 'h3', 'p', 'note') as $key) {
+                if (!empty($block[$key])) {
+                    $parts[] = $block[$key];
+                }
+            }
+            if (!empty($block['ul']) && is_array($block['ul'])) {
+                foreach ($block['ul'] as $item) {
+                    $parts[] = $item;
+                }
+            }
+        }
+        $text = implode(' ', $parts);
+        $text = preg_replace('/\[\[[^|\]]+\|([^\]]+)\]\]/', '$1', $text);
+        return trim(preg_replace('/\s+/', ' ', $text));
+    }
+
+    public static function word_count($definition)
+    {
+        $text = self::plain_text($definition);
+        if ($text === '') {
+            return 0;
+        }
+        return count(preg_split('/\s+/u', $text));
+    }
+
+    private static function compare_posts($a, $b)
+    {
+        $a_date = strtotime(!empty($a->date) ? $a->date : (!empty($a->created_at) ? $a->created_at : '1970-01-01'));
+        $b_date = strtotime(!empty($b->date) ? $b->date : (!empty($b->created_at) ? $b->created_at : '1970-01-01'));
+        if ($a_date === $b_date) {
+            return strcmp((string) $b->id, (string) $a->id);
+        }
+        return ($a_date < $b_date) ? 1 : -1;
+    }
+
+    private static function apply_override($row, $definition)
+    {
+        $row->name = $definition['name'];
+        $row->short_notes = $definition['short_notes'];
+        $row->description = self::plain_text($definition);
+        $row->trusted_html = self::render($definition);
+        $row->meta_title = $definition['meta_title'];
+        $row->meta_description = $definition['meta_description'];
+        $row->lang = $definition['lang'];
+        $row->og_locale = $definition['og_locale'];
+        $row->image_alt = $definition['image_alt'];
+        $row->date_modified = '2026-12-06';
+        $row->updated_label = 'Updated 6 December 2026';
+        $row->content_source = 'catalog';
+        return $row;
+    }
+
+    private static function make_static($definition)
+    {
+        $post = new stdClass();
+        $post->id = $definition['slug'];
+        $post->name = $definition['name'];
+        $post->short_notes = $definition['short_notes'];
+        $post->description = self::plain_text($definition);
+        $post->author = 'Ananya Homes';
+        $post->date = $definition['date'];
+        $post->created_at = $definition['date'] . ' 09:00:00';
+        $post->status = 'active';
+        $post->gallery = json_encode(array($definition['image']));
+        $post->trusted_html = self::render($definition);
+        $post->meta_title = $definition['meta_title'];
+        $post->meta_description = $definition['meta_description'];
+        $post->lang = $definition['lang'];
+        $post->og_locale = $definition['og_locale'];
+        $post->image_alt = $definition['image_alt'];
+        $post->date_modified = $definition['date'];
+        $post->updated_label = '';
+        $post->content_source = 'catalog';
+        return $post;
+    }
+
+    private static function render($definition)
+    {
+        $html = '';
+        foreach ($definition['blocks'] as $block) {
+            $lang = !empty($block['lang']) ? $block['lang'] : '';
+            $open = ($lang !== '') ? '<div lang="' . htmlspecialchars($lang, ENT_QUOTES, 'UTF-8') . '">' : '';
+            $close = ($lang !== '') ? '</div>' : '';
+            if (!empty($block['h2'])) {
+                $html .= $open . '<h2>' . self::inline($block['h2']) . '</h2>' . $close;
+            } elseif (!empty($block['h3'])) {
+                $html .= $open . '<h3>' . self::inline($block['h3']) . '</h3>' . $close;
+            } elseif (!empty($block['p'])) {
+                $html .= $open . '<p>' . self::inline($block['p']) . '</p>' . $close;
+            } elseif (!empty($block['ul'])) {
+                $html .= $open . '<ul>';
+                foreach ($block['ul'] as $item) {
+                    $html .= '<li>' . self::inline($item) . '</li>';
+                }
+                $html .= '</ul>' . $close;
+            } elseif (!empty($block['note'])) {
+                $html .= $open . '<p class="blog-note">' . self::inline($block['note']) . '</p>' . $close;
+            }
+        }
+        return $html;
+    }
+
+    private static function inline($text)
+    {
+        $safe = htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
+        return preg_replace_callback(
+            '/\[\[(home|listing|contact|post:[A-Za-z0-9-]+)\|([^\]]+)\]\]/',
+            array('Blog_catalog', 'replace_link'),
+            $safe
+        );
+    }
+
+    private static function replace_link($matches)
+    {
+        $href = self::href($matches[1]);
+        return '<a href="' . htmlspecialchars($href, ENT_QUOTES, 'UTF-8') . '">' . $matches[2] . '</a>';
+    }
+
+    private static function href($target)
+    {
+        if ($target === 'home') {
+            return 'https://ananyahomes.com/';
+        }
+        if ($target === 'listing') {
+            return 'https://ananyahomes.com/listing';
+        }
+        if ($target === 'contact') {
+            return 'https://ananyahomes.com/contact';
+        }
+        if (strpos($target, 'post:') === 0) {
+            return 'https://ananyahomes.com/blog/' . substr($target, 5);
+        }
+        return 'https://ananyahomes.com/blog';
+    }
+}

@@ -1,0 +1,41 @@
+<?php
+defined('BASEPATH') OR exit('No direct script access allowed');
+
+return array(
+    'slug' => '',
+    'override_id' => 15,
+    'name' => 'Why Coimbatore Attracts Modern Homebuyers',
+    'meta_title' => 'Why Homebuyers Choose Coimbatore | Ananya Homes',
+    'meta_description' => 'Why modern homebuyers shortlist Coimbatore, and how to compare commute, approvals and the home itself.',
+    'short_notes' => 'Why modern homebuyers shortlist Coimbatore, and how to compare commute, approvals and the home itself.',
+    'lang' => 'en',
+    'og_locale' => 'en_IN',
+    'image_alt' => 'Photo published with this article for homebuyers. It is not labelled as a specific development.',
+    'blocks' => array(
+        array('p' => 'Homebuyers who call themselves modern are usually asking for a practical week. They want a house they can maintain, a road they can use twice a day, and papers they can show a bank. Coimbatore comes up because it is a working city where that combination is still something people try to assemble. This page is about how to test the idea. It is not a claim that the city is cheaper than a metro, and it does not quote a price.'),
+        array('p' => 'Ananya Homes shows plots and villas from Coimbatore. The [[home|homepage]] and the [[listing|listings]] are the place to see them. The [[contact|contact page]] and ananyahomes112@gmail.com are for questions about a listed property. If you are still deciding whether the city fits at all, read [[post:11|why Coimbatore suits many buyers]] first. If you already want a larger house, read [[post:14|what to check before you pay for a luxury home]].'),
+        array('h2' => 'A week, not a skyline'),
+        array('p' => 'Start with the week you would live. Where is work. Where is school. Where do your parents need to go. Which hospital would you actually enter. Coimbatore has colleges, hospitals and an airport at Peelamedu. Those facts help only when they sit on your routes. Drive the routes on a weekday morning and again after office hours. A neighbourhood that feels close on a Sunday can feel far on a Monday.'),
+        array('p' => 'Buyers often shortlist Saravanampatti and the north if work is on that side, Kalapatti or the Avinashi Road side if the airport or the east matters, Vadavalli or Kovaipudur if they want a more residential west, Thudiyalur if Mettupalayam Road is the commute, and Sulur if they accept a longer drive for a more open site. The older centre, including Race Course and R.S. Puram, stays on the list for people who want to be in the middle of existing streets. How to compare those names is in the [[post:best-areas-to-buy-plots-in-coimbatore|area guide]]. None of them wins by default.'),
+        array('h2' => 'The home itself'),
+        array('p' => 'A modern house, in the conversations buyers actually have, is less about a gadget and more about light, storage, a place for a vehicle, and a room that can change use when parents visit. Ask which walls are fixed. Ask where the washing and the water tank sit. Stand in the kitchen at the hot part of the day. If the house is only a plan, ask which drawing the local body has seen.'),
+        array('p' => 'Shared facilities should be visited, not imagined. A park that is a fenced empty plot is not yet a park. A gate is not security until you know who is paid to watch it and what you pay them. The [[post:13|note on how people want to live]] goes further into water, air and shared grounds. Use it when the brochure is doing too much of the talking.'),
+        array('h2' => 'Approvals and a loan'),
+        array('p' => 'Homebuyers who need a loan should ask the lender what it will accept before they fall in love with a plan. A finished house, a villa in a layout, and a vacant plot are not the same application. Some lenders want an approved layout before they will discuss a plot. Get that in writing. The steps, with no lending figure attached, are in [[post:home-loan-process-in-india-2026|the 2026 home-loan process]].'),
+        array('p' => 'In Tamil Nadu the layout question is often a DTCP question. Approval is a sanctioned plan you can match to the ground. It is not a phrase. Building permission for the house is a further step with the local body. Title still means patta, chitta, parent deeds and an encumbrance certificate read by a lawyer. If the sale is a project, ask for the TNRERA number. All of this is set out in [[post:dtcp-approved-vs-non-approved-plots|DTCP approved plots versus other plots]] and, in Tamil, in [[post:how-to-buy-a-plot-in-coimbatore|the plot-buying guide]].'),
+        array('h2' => 'How to spend a weekend of visits'),
+        array('ul' => array(
+            'Pick two areas that match the week you wrote down. Leave the other names for later.',
+            'See two homes or plots in each area. Photograph the approach road, not only the hall.',
+            'Visit one of them after dusk. Note lights, noise and whether you would walk the lane.',
+            'Ask how water arrives and what a new electricity connection requires.',
+            'Take the papers home. Do not decide in the site office.',
+            'Send the file to a lawyer before the token is more than a small, receipted, refundable sum.',
+        )),
+        array('p' => 'If rain is in the forecast, use it. A lane that holds water is part of the house you are buying. Neighbours will often say how the street behaved in the last monsoon. That is local knowledge you should still check against your own eyes.'),
+        array('h2' => 'What Ananya Homes can and cannot do'),
+        array('p' => 'The company can show you the plots and villas it lists, and it can explain the papers it holds for those properties. It cannot decide your commute, and it should not be the only reader of a title. When you are ready to look at current options, open the [[listing|listings]]. When you have a question about one of them, use the [[contact|contact page]]. If the question is whether to buy at all, the [[post:why-invest-in-coimbatore-real-estate|investment note]] separates living in a house from holding a plot.'),
+        array('p' => 'Stamp duty, registration and any tax deduction on a loan are set elsewhere and they change. Ask the Sub-Registrar, your lawyer and, for tax, a tax adviser. This page will not invent those figures, and it will not tell you that Coimbatore will outperform another city. It will tell you to test the week, the house and the file.'),
+        array('note' => 'General guidance for homebuyers looking at Coimbatore. It is not legal, tax or lending advice. Confirm the property papers and any loan with a professional before you commit money.'),
+    ),
+);

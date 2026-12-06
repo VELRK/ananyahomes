@@ -1,5 +1,9 @@
+<?php
+    $html_lang = (isset($html_lang) && $html_lang === 'ta') ? 'ta' : 'en';
+    $seo_locale = (isset($og_locale) && $og_locale !== '') ? $og_locale : ($html_lang === 'ta' ? 'ta_IN' : 'en_IN');
+?>
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="<?php echo $html_lang; ?>" dir="ltr">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -64,7 +68,7 @@
     <meta name="google-site-verification" content="Z1ijGTej4bS_p9mObCZprTA1inIoGcc8BhS38kSUbNU" />
     <?php include __DIR__ . '/ga4.php'; ?>
     <link rel="canonical" href="<?php echo htmlspecialchars($seo_canonical, ENT_QUOTES, 'UTF-8'); ?>">
-    <meta property="og:locale" content="en_IN">
+    <meta property="og:locale" content="<?php echo htmlspecialchars($seo_locale, ENT_QUOTES, 'UTF-8'); ?>">
     <meta property="og:site_name" content="Ananya Homes">
     <meta property="og:type" content="<?php echo htmlspecialchars($seo_type, ENT_QUOTES, 'UTF-8'); ?>">
     <meta property="og:title" content="<?php echo htmlspecialchars($seo_title, ENT_QUOTES, 'UTF-8'); ?>">
@@ -99,6 +103,9 @@
     ?>
     <script type="application/ld+json"><?php echo json_encode($breadcrumb_jsonld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE); ?></script>
     <?php endif; endif; ?>
+    <?php if (!empty($extra_jsonld) && is_array($extra_jsonld)): ?>
+    <script type="application/ld+json"><?php echo json_encode($extra_jsonld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG); ?></script>
+    <?php endif; ?>
     <link rel="icon" href="<?php echo base_url('assets/images/favicon.png'); ?>" type="image/x-icon" />
     <title><?php echo htmlspecialchars($seo_title, ENT_QUOTES, 'UTF-8'); ?></title>
 
@@ -108,6 +115,7 @@
     <link href="https://fonts.googleapis.com/css?family=Montserrat:400,400i,500,500i,600,600i,700,700i,800,800i&amp;display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Roboto:400,400i,500,500i,700,700i&amp;display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Rubik:400,400i,500,500i,700,700i&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Noto+Sans+Tamil:400,600,700&amp;display=swap" rel="stylesheet">
 
     <!-- range slider css -->
     <link rel="stylesheet" type="text/css" href="<?php echo base_url('assets/css/jquery-ui.css'); ?>">
@@ -140,12 +148,41 @@
         .blog-single-detail .blog-title h1 {
             margin-bottom: calc(7px + (15 - 7) * ((100vw - 320px) / (1920 - 320)));
             margin-top: 15px;
-            text-transform: capitalize;
+            text-transform: none;
             font-weight: 600;
             font-size: 24px;
             letter-spacing: 0.03em;
             line-height: 1.2;
-            font-family: Montserrat, sans-serif;
+            font-family: Montserrat, "Noto Sans Tamil", sans-serif;
+        }
+        .blog-single-detail .details-property h2,
+        .blog-single-detail .details-property h3 {
+            font-family: Montserrat, "Noto Sans Tamil", sans-serif;
+            font-weight: 600;
+            line-height: 1.35;
+            letter-spacing: 0;
+            text-transform: none;
+        }
+        .blog-single-detail .details-property h2 {
+            font-size: 22px;
+            margin: 1.6rem 0 0.6rem;
+        }
+        .blog-single-detail .details-property h3 {
+            font-size: 18px;
+            margin: 1.2rem 0 0.45rem;
+        }
+        .blog-single-detail .details-property p,
+        .blog-single-detail .details-property li {
+            font-family: Roboto, "Noto Sans Tamil", sans-serif;
+        }
+        .blog-single-detail .details-property ul {
+            margin: 0 0 1rem 1.2rem;
+        }
+        .blog-single-detail .details-property .blog-note {
+            margin-top: 1.25rem;
+            padding: 0.9rem 1rem;
+            background: #f6f6f6;
+            border-left: 3px solid #2c2c2c;
         }
     </style>
 
@@ -160,7 +197,7 @@
             </div>
             <div class="col-12">
                 <div>
-                    <h3 class="mb-0"></h3>
+                    <div class="mb-0"></div>
                 </div>
             </div>
         </div>

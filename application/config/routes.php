@@ -58,6 +58,7 @@ $route['about'] = 'Welcome/about';
 $route['listing'] = 'Welcome/listing';
 $route['blog'] = 'Welcome/blog';
 $route['blog/(:num)'] = 'Welcome/blog_detail/$1';
+$route['blog/(:any)'] = 'Welcome/blog_slug/$1';
 $route['contact'] = 'Welcome/contact';
 $route['terms-conditions'] = 'Welcome/terms_conditions';
 $route['privacy-policy'] = 'Welcome/privacy_policy';

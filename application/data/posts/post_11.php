@@ -1,0 +1,41 @@
+<?php
+defined('BASEPATH') OR exit('No direct script access allowed');
+
+return array(
+    'slug' => '',
+    'override_id' => 11,
+    'name' => 'Why Coimbatore Suits Many Property Buyers',
+    'meta_title' => 'Coimbatore Property for Buyers | Ananya Homes',
+    'meta_description' => 'Why buyers shortlist Coimbatore, which checks matter, and how to compare a home or plot without relying on slogans.',
+    'short_notes' => 'Why buyers shortlist Coimbatore, which checks matter, and how to compare a home or plot without relying on slogans.',
+    'lang' => 'en',
+    'og_locale' => 'en_IN',
+    'image_alt' => 'Photo published with this Coimbatore property article. It is not labelled as a specific development.',
+    'blocks' => array(
+        array('p' => 'Coimbatore keeps appearing on buyer shortlists for a plain reason. It is a large working city in western Tamil Nadu where people can still picture a house with a gate, not only a flat beside a highway. Industry, colleges, hospitals and the airport at Peelamedu give the city a daily rhythm. That is not the same as a claim that it is the best city in India, or that prices are a bargain next to a metro. Those lines cannot be checked. A commute, a street and a set of papers can.'),
+        array('p' => 'Ananya Homes is based here and shows plots and villas on the [[home|homepage]] and the [[listing|listings]]. This article is about the city. The separate page on [[post:why-invest-in-coimbatore-real-estate|why someone might invest in Coimbatore property]] is about the decision to commit money. Read both if you are choosing between living here and holding a plot from somewhere else. Questions go through the [[contact|contact page]] or ananyahomes112@gmail.com.'),
+        array('h2' => 'What people are usually comparing'),
+        array('p' => 'Most buyers who say they are looking at Coimbatore are comparing it with a bigger city they already know, or with their home town. They want to know whether work, school and a hospital can sit in one week without a flight. The honest way to answer that is personal. Write the trips you would make. Drive them. Coimbatore is inland, near the foothills, and many residents describe the climate as easier than the hotter coastal cities. Spend a season here before you treat that description as your own.'),
+        array('p' => 'The city is not one market. Race Course and R.S. Puram are older central neighbourhoods. Avinashi Road is the eastern corridor toward the airport. Saravanampatti and Thudiyalur sit north. Kalapatti is near the airport. Vadavalli and Kovaipudur are on the western and south-western residential side. Sulur is further east and more spread out. None of these names is a price band. The [[post:best-areas-to-buy-plots-in-coimbatore|area guide]] explains how to compare them without a ranking.'),
+        array('h2' => 'Daily life, not a slogan'),
+        array('p' => 'A useful city for a homebuyer is one where ordinary errands are possible. You should be able to point to a school you would actually apply to, a clinic you would actually visit, and a shop you would use on a weeknight. Famous institutions in the city do not help if they are an hour from the plot in the traffic you will face. Visit them. Do not collect names from a brochure and stop there.'),
+        array('p' => 'Ask about water and power on the street you would live on, not for the city as a whole. Some houses have a local-body connection. Some depend on a borewell or a tanker. The answer changes inside one layout. The same is true of flooding in a heavy rain. Neighbours will usually tell you how the street behaved last monsoon. That conversation is worth more than a paragraph that calls the infrastructure strong.'),
+        array('h2' => 'A home and a plot are different purchases'),
+        array('p' => 'Buyers in Coimbatore look at independent houses, villas in layouts, apartments, and vacant plots. A plot is not a cheaper house. It is land plus the later cost of design, local-body permission, construction and years of looking after an empty site. A villa is a building plus whatever shared upkeep the layout has. Choose the type before you compare locations. The [[post:14|note on luxury homes in Coimbatore]] is for people who have already decided they want a larger house and want to know what to inspect. The [[post:15|note on modern homebuyers]] is about the weekly life those buyers are trying to protect.'),
+        array('p' => 'If you expect to borrow, ask a lender early whether it will consider that kind of property in that kind of layout. A refusal at the end is expensive. The [[post:home-loan-process-in-india-2026|2026 home-loan process]] lists the questions and refuses to quote a rate, because only the sanction letter has your rate.'),
+        array('h2' => 'Papers do not change because the city is pleasant'),
+        array('p' => 'A pleasant street can still have a broken title. In Tamil Nadu you still read patta and chitta, the parent deeds, the tax receipts and an encumbrance certificate. If the seller says the layout is DTCP approved, you still match the plan to the ground. If the layout is sold as a project, you still ask for a TNRERA number and look it up. The [[post:dtcp-approved-vs-non-approved-plots|DTCP comparison]] and the [[post:how-to-buy-a-plot-in-coimbatore|Tamil buying guide]] go through those steps. A city guide cannot replace them.'),
+        array('p' => 'Registration, stamp duty and guideline value are state matters and they differ by property. Get the figure for your deed. Do not reuse a percentage a relative paid in another taluk.'),
+        array('h2' => 'A checklist before you call Coimbatore your choice'),
+        array('ul' => array(
+            'You have driven the weekly trips at the hour you would really travel.',
+            'You have named the school, clinic and shop you would use, and you have seen them.',
+            'You know whether you want a plot, a villa or a finished house.',
+            'You have two areas, not six, and two properties in each.',
+            'A lawyer has a copy of the title papers before your token is large.',
+            'You have not accepted a sentence about future price as a reason to sign.',
+        )),
+        array('p' => 'When those points are true, look at what is on the market through the [[listing|property listings]] and write to Ananya Homes from the [[contact|contact page]] about a property you have seen there. The company can walk you through its own files. It should not be the only person who reads a title, and it does not publish a city-wide price or a growth figure on this page.'),
+        array('note' => 'General information only. It is not a valuation of Coimbatore and not legal advice. Confirm title, approval and any loan with a professional before you pay.'),
+    ),
+);

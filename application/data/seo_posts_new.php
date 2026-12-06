@@ -1,0 +1,15 @@
+<?php
+defined('BASEPATH') OR exit('No direct script access allowed');
+
+$files = array(
+    'how_to_buy.php',
+    'best_areas.php',
+    'home_loan.php',
+    'dtcp.php',
+    'why_invest.php',
+);
+$posts = array();
+foreach ($files as $file) {
+    $posts[] = require __DIR__ . '/posts/' . $file;
+}
+return $posts;

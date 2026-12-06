@@ -1,0 +1,41 @@
+<?php
+defined('BASEPATH') OR exit('No direct script access allowed');
+
+return array(
+    'slug' => '',
+    'override_id' => 14,
+    'name' => 'Luxury Living in Coimbatore: What to Check First',
+    'meta_title' => 'Luxury Homes in Coimbatore | Ananya Homes',
+    'meta_description' => 'What to inspect before you pay a premium for a villa or gated home in Coimbatore, from layout approval to upkeep.',
+    'short_notes' => 'What to inspect before you pay a premium for a villa or gated home in Coimbatore, from layout approval to upkeep.',
+    'lang' => 'en',
+    'og_locale' => 'en_IN',
+    'image_alt' => 'Photo published with this article on Coimbatore homes. It is not labelled as a specific development.',
+    'blocks' => array(
+        array('p' => 'Luxury, in a Coimbatore house search, usually means a larger independent home or villa, a quieter street, and a few shared facilities. It does not have a legal definition, and it does not tell you that the title is sound. This page is a checklist for someone who has decided to look at the upper end of what is being shown, and who wants to know what to inspect before the word premium does the deciding.'),
+        array('p' => 'Ananya Homes lists plots and villas in Coimbatore. Browse the [[home|homepage]] and the [[listing|listings]], then use the [[contact|contact page]] or ananyahomes112@gmail.com for a property that is actually on the site. For a wider view of how people choose the city, read [[post:15|why homebuyers look at Coimbatore]] and [[post:11|what makes the city practical for buyers]].'),
+        array('h2' => 'What people are paying extra for'),
+        array('p' => 'Separate the house from the label. A larger plot, a wider frontage, a room that can be a study, a covered car park, and a kitchen that is not an afterthought are things you can measure. A clubhouse, a pool or a landscaped path are things you can see, or not see. If they are still a picture, ask when they will exist, who will own the land under them, and what happens to your money if they are delayed. Get the answer in the agreement.'),
+        array('p' => 'Finish matters, and so does what you cannot see. Ask about the waterproofing, the plumbing lines, the electrical load, and whether the windows actually cross-ventilate. A stone elevation does not keep the monsoon out. If the house is already built, visit in the afternoon and after a rain. If it is not built, ask which drawings are frozen and which permission those drawings have.'),
+        array('h2' => 'Where buyers go to look'),
+        array('p' => 'In Coimbatore the search for a larger home often includes the older central streets such as Race Course and R.S. Puram, the Avinashi Road side, and residential areas toward Saravanampatti, Kalapatti, Vadavalli and Kovaipudur. These are places people name. They are not a league table, and this page will not say which one costs more. Two villas on the same road can be different products. Use the [[post:best-areas-to-buy-plots-in-coimbatore|area guide]] to decide which names fit your week, then judge each house on its own file.'),
+        array('p' => 'A gated entrance is a gate. It is useful if the road inside is real, the lights work, and you know who pays the guard. It is not useful if the approach to the gate itself floods, or if the layout plan and the ground do not match. Walk past the reception to the plot or the house you would actually own.'),
+        array('h2' => 'The papers are the same papers'),
+        array('p' => 'A higher price does not retire patta, chitta, parent deeds or the encumbrance certificate. In Tamil Nadu those records are how you and your lawyer see who owns the land and what has been registered against it. The encumbrance certificate is a list of registered documents for a period. It is not, by itself, a clean-title certificate. Your lawyer chooses the period and reads the chain.'),
+        array('p' => 'If the villa sits in a layout described as DTCP approved, ask for the approval and the sanctioned plan, then match the road width and the plot corners. Layout approval is not the building permission. The local body still has a say on the house. Read [[post:dtcp-approved-vs-non-approved-plots|the DTCP comparison]] before you treat a sales line as permission. If the homes are a project, ask for the TNRERA number and read it on the authority website. Exemptions exist. Confirm them. Do not skip this because the finishes look expensive.'),
+        array('h2' => 'Borrowing against a larger home'),
+        array('p' => 'Lenders look at your income and at the property. A villa in an approved layout is not automatically accepted, and a loan for a plot under a future villa is a different product. Ask what the lender needs before you promise the seller a date. The [[post:home-loan-process-in-india-2026|2026 home-loan steps]] explain the sanction letter. They do not publish what a lender would charge. Stamp duty and registration in Tamil Nadu depend on the property and the guideline value. Ask your lawyer for the figure on this deed.'),
+        array('h2' => 'Upkeep after the visit'),
+        array('p' => 'A larger house costs more to look after. Ask what the layout collects every month, what it covers, and what it does not cover. Ask what happens if a neighbour does not pay. Ask who insures the shared building, if there is one. For an independent house on its own plot, ask who watches it if you travel, and how water and generator fuel are handled. These are ordinary questions. A luxury label does not answer them.'),
+        array('ul' => array(
+            'Measure the rooms you care about. Do not rely on a furnished model alone.',
+            'Read the specification, and see which brands or standards are written, not spoken.',
+            'Match the layout plan to the ground, including the open space.',
+            'Have a lawyer read the title before the token is more than a receipted holding sum.',
+            'Write the upkeep amount and the possession condition into the agreement.',
+            'Keep a copy of every plan the local body has actually approved.'),
+        ),
+        array('p' => 'If you want to see villas and plots Ananya Homes is showing, start with the [[listing|listings]] and then [[contact|write with the property name]]. The Tamil steps for buying the land under a future house are in [[post:how-to-buy-a-plot-in-coimbatore|Coimbatore-ல plot வாங்குறது எப்படி]]. A beautiful street in Saravanampatti or anywhere else is still a file. The [[post:18|Saravanampatti guide]] is one example of how to read a single area without turning it into a promise.'),
+        array('note' => 'This is general guidance for inspecting a higher-spec home in Coimbatore. It is not a price list and not legal advice. Have a lawyer and, if you borrow, a lender confirm the file before you pay.'),
+    ),
+);

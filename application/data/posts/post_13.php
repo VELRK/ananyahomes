@@ -1,0 +1,41 @@
+<?php
+defined('BASEPATH') OR exit('No direct script access allowed');
+
+return array(
+    'slug' => '',
+    'override_id' => 13,
+    'name' => 'The Future of Residential Living in South India',
+    'meta_title' => 'Future of Homes in South India | Ananya Homes',
+    'meta_description' => 'What South Indian homebuyers are asking for now: space, daily convenience and documents you can verify. A Coimbatore-focused guide.',
+    'short_notes' => 'What South Indian homebuyers are asking for now: space, daily convenience and documents you can verify. A Coimbatore-focused guide.',
+    'lang' => 'en',
+    'og_locale' => 'en_IN',
+    'image_alt' => 'Photo published with this article on residential living. It is not labelled as a specific development.',
+    'blocks' => array(
+        array('p' => 'Talk about the future of housing in South India often slides into a forecast. This page will not do that. It describes what buyers already ask for when they look at a house or a plot, and what those requests mean in a city such as Coimbatore. Preferences are not statistics. You can hear them in a site visit. You cannot turn them into a growth rate.'),
+        array('p' => 'Ananya Homes works in Coimbatore on residential plots and villas. See the [[home|homepage]] and the [[listing|listings]], and use the [[contact|contact page]] or ananyahomes112@gmail.com if a listed property raises a question. For the city itself, read [[post:11|why many buyers look at Coimbatore]]. For a larger house in particular, read [[post:14|what to check in a luxury home]].'),
+        array('h2' => 'What buyers mean when they say they want a better house'),
+        array('p' => 'The request is usually concrete. A room for parents. A place to park without blocking the lane. A kitchen that gets air. A terrace that is not overlooked from the next roof. In a layout, a road wide enough for two cars to pass, and a gate that closes. These are design questions. They are also the reason some buyers in Tamil Nadu, Karnataka and Kerala look at a villa or an independent house when their parents lived in a narrower plot.'),
+        array('p' => 'Shared grounds come with that choice. A park, a play space or a small hall can be a real benefit if it exists and if someone is paid to look after it. On a drawing it is only a green patch. Ask who owns that land, who maintains it, and what you will pay toward it. If the answer is a verbal promise, it is not yet a facility.'),
+        array('h2' => 'Water, power and air'),
+        array('p' => 'Buyers have become more direct about water. They ask whether the house has a local-body connection, a borewell, a tanker arrangement, and a way to store what arrives. They ask about rainwater harvesting because local rules often require it, and because a storage pit that exists is more useful than a line on a plan. Confirm the rule with the local body. Do not assume a blog knows the current condition for your ward.'),
+        array('p' => 'Power is a similar conversation. Where is the connection, what is the sanctioned load for the house you want to build, and who applies. Ventilation is the third. A house that depends entirely on mechanical cooling is a different monthly cost from a house with windows on two sides. Stand in the rooms at the hottest part of the afternoon before you decide the plan is modern.'),
+        array('h2' => 'The plan on paper and the plan the town allows'),
+        array('p' => 'A future house is only as buildable as its permissions. In Tamil Nadu a layout may be DTCP approved, and the house inside it may still need a separate permission from the corporation, municipality or panchayat. Setbacks and height limits are local. Read [[post:dtcp-approved-vs-non-approved-plots|DTCP approved plots and plots without that approval]] before you treat a pretty elevation as something you are allowed to build.'),
+        array('p' => 'If the homes are being sold as a project, ask for the Tamil Nadu RERA registration number and read the filing on the TNRERA website. Registration is not a review of whether you will like the kitchen. It is a public file you can check. Thresholds and exemptions exist. Confirm them with the authority or your lawyer rather than with the salesperson alone.'),
+        array('h2' => 'What this looks like in Coimbatore'),
+        array('p' => 'Coimbatore buyers often have room to ask for a gate and a car park in a way that is harder in the core of a larger metro. That is a description of the kind of stock people look at, not a price comparison. The streets they shortlist include the older centre, the Avinashi Road side, Saravanampatti, Kalapatti, Vadavalli, Kovaipudur, Thudiyalur and Sulur. How to compare those names is in the [[post:best-areas-to-buy-plots-in-coimbatore|area guide]]. How a household decides the city fits is in [[post:15|why homebuyers look at Coimbatore]].'),
+        array('p' => 'The airport at Peelamedu, the colleges and the hospitals matter only if they sit on your week. A house that is quiet because it is far from all three is a choice, not automatically a better future. Drive the week you would live before you call the layout well connected.'),
+        array('h2' => 'What to ask before you reserve'),
+        array('ul' => array(
+            'Which rooms get light and air, and which face a blank wall you have not been shown.',
+            'What the approach road is today, not what the master plan hopes it will be.',
+            'How water arrives, and what you pay if the tanker is the real source.',
+            'What permission the layout has, and what permission the house still needs.',
+            'What the patta, chitta, parent deeds and encumbrance certificate say. A lawyer should read them. The [[post:how-to-buy-a-plot-in-coimbatore|Tamil plot guide]] lists them in order.',
+            'If you will borrow, whether a lender will consider this property. See the [[post:home-loan-process-in-india-2026|2026 loan steps]]. No rate is quoted there.',
+        )),
+        array('p' => 'South Indian cities will keep adding houses. Which of them is worth your money is a file-by-file question. Use the [[listing|listings]] to see current Coimbatore options from Ananya Homes, then [[contact|write to the team]] about one property, not about the future of the region. The company can explain its own stock. It cannot promise how a neighbourhood will look in ten years.'),
+        array('note' => 'General guidance, not a forecast and not legal advice. Verify permissions, title and any loan with the right professional before you reserve a home.'),
+    ),
+);

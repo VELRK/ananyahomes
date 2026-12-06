@@ -180,14 +180,46 @@ class Blog_catalog {
                 $html .= $open . '<p class="blog-note">' . self::inline($block['note']) . '</p>' . $close;
             }
         }
+        $html .= self::area_links_block();
         return $html;
+    }
+
+    private static function area_links_block()
+    {
+        $html = '<h2>Explore plots by area</h2>';
+        $html .= '<p>Locality pages for Coimbatore. Each page says whether Ananya Homes has a published listing there.</p><ul>';
+        foreach (self::area_pages() as $slug => $label) {
+            $html .= '<li><a href="https://ananyahomes.com/' . htmlspecialchars($slug, ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars($label, ENT_QUOTES, 'UTF-8') . '</a></li>';
+        }
+        $html .= '</ul>';
+        return $html;
+    }
+
+    private static function area_pages()
+    {
+        return array(
+            'plots-in-kovilpalayam' => 'Kovilpalayam',
+            'plots-in-kariyampalayam' => 'Kariyampalayam',
+            'plots-in-kurumbapalayam' => 'Kurumbapalayam',
+            'gated-community-plots-coimbatore' => 'Gated community plots',
+            'plots-in-saravanampatti' => 'Saravanampatti',
+            'plots-sathy-road-coimbatore' => 'Sathy Road',
+            'plots-in-kalapatti' => 'Kalapatti',
+            'plots-avinashi-road-coimbatore' => 'Avinashi Road',
+            'plots-in-vadavalli' => 'Vadavalli',
+            'plots-in-kovaipudur' => 'Kovaipudur',
+            'plots-in-thudiyalur' => 'Thudiyalur',
+            'plots-in-sulur' => 'Sulur',
+            'plots-in-karamadai' => 'Karamadai',
+            'plots-in-periyanaickenpalayam' => 'Periyanaickenpalayam',
+        );
     }
 
     private static function inline($text)
     {
         $safe = htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
         return preg_replace_callback(
-            '/\[\[(home|listing|contact|post:[A-Za-z0-9-]+)\|([^\]]+)\]\]/',
+            '/\[\[(home|listing|contact|post:[A-Za-z0-9-]+|area:[a-z0-9-]+)\|([^\]]+)\]\]/',
             array('Blog_catalog', 'replace_link'),
             $safe
         );
@@ -212,6 +244,13 @@ class Blog_catalog {
         }
         if (strpos($target, 'post:') === 0) {
             return 'https://ananyahomes.com/blog/' . substr($target, 5);
+        }
+        if (strpos($target, 'area:') === 0) {
+            $slug = substr($target, 5);
+            $pages = self::area_pages();
+            if (isset($pages[$slug])) {
+                return 'https://ananyahomes.com/' . $slug;
+            }
         }
         return 'https://ananyahomes.com/blog';
     }

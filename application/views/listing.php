@@ -759,6 +759,7 @@
         </div>
     </section>
     <!-- property grid end -->
+<?php $this->load->view('areas/links', array('areas_links_context' => 'page')); ?>
 
 <script>
 // Wait for jQuery to be loaded

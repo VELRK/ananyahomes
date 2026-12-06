@@ -103,3 +103,19 @@ $route['property/store'] = 'Property/store';
 $route['contact/save'] = 'Contact/save';
 $route['enquiry/save'] = 'Enquiry/save';
 $route['property_search/filter'] = 'Property_search/filter';
+
+// Area guides. Explicit slugs so translate_uri_dashes stays off.
+$route['plots-in-kovilpalayam'] = 'areas/page/kovilpalayam';
+$route['plots-in-kariyampalayam'] = 'areas/page/kariyampalayam';
+$route['plots-in-kurumbapalayam'] = 'areas/page/kurumbapalayam';
+$route['gated-community-plots-coimbatore'] = 'areas/page/gated';
+$route['plots-in-saravanampatti'] = 'areas/page/saravanampatti';
+$route['plots-in-kalapatti'] = 'areas/page/kalapatti';
+$route['plots-in-vadavalli'] = 'areas/page/vadavalli';
+$route['plots-in-kovaipudur'] = 'areas/page/kovaipudur';
+$route['plots-in-thudiyalur'] = 'areas/page/thudiyalur';
+$route['plots-sathy-road-coimbatore'] = 'areas/page/sathy-road';
+$route['plots-avinashi-road-coimbatore'] = 'areas/page/avinashi-road';
+$route['plots-in-sulur'] = 'areas/page/sulur';
+$route['plots-in-karamadai'] = 'areas/page/karamadai';
+$route['plots-in-periyanaickenpalayam'] = 'areas/page/periyanaickenpalayam';

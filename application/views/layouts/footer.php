@@ -151,6 +151,7 @@
                         </div>
                     </div>
                 </div>
+                <?php $this->load->view('areas/links', array('areas_links_context' => 'footer')); ?>
             </div>
         </div>
         <div class="sub-footer">

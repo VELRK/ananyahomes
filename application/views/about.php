@@ -330,6 +330,26 @@
 
 
 
+    <style>
+        .about-people .client-initial {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 72px;
+            margin-right: 16px;
+            font-family: Montserrat, sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            letter-spacing: 0.04em;
+            line-height: 1;
+            color: var(--ink, #fff);
+            background: var(--badge, #055f5c);
+            box-shadow: 0 0 0 4px #fff, 0 8px 18px rgba(5, 30, 28, 0.18);
+        }
+    </style>
     <!-- testimonial section start -->
     <section class="bg-light about-people">
         <div class="container">
@@ -351,7 +371,7 @@
                                         <p>Working with Ananya Homes has been an excellent experience from start to finish. Their team made everything clear and simple, and they supported us at every step. We felt confident in our decision — especially with the project quality, layout planning, and attention to detail.</p>
                                     </div>
                                     <div class="media">
-                                        <img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy">
+                                        <span class="client-initial" style="--badge:#055f5c;--ink:#ffffff;" aria-hidden="true">RA</span>
                                         <div class="media-body">
                                             <h3>R. Anand Kumar</h3>
                                             <span>Plot Buyer</span>
@@ -367,7 +387,7 @@
                                         <p>I'm truly impressed with the service from Ananya Homes. They guided us with complete transparency, kept us updated, and made the whole process stress-free. The location and planning of the plotted development were better than we expected.</p>
                                     </div>
                                     <div class="media">
-                                        <img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy">
+                                        <span class="client-initial" style="--badge:#0c7c74;--ink:#ffffff;" aria-hidden="true">SK</span>
                                         <div class="media-body">
                                             <h3>S. Kavitha</h3>
                                             <span>Home Builder</span>
@@ -383,7 +403,7 @@
                                         <p>Ananya Homes made buying land a smooth and trustworthy experience. They helped us choose the right plot, explained approvals clearly, and ensured nothing was left unclear. I highly recommend them for anyone looking to invest or build.</p>
                                     </div>
                                     <div class="media">
-                                        <img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy">
+                                        <span class="client-initial" style="--badge:#f0b429;--ink:#1c2d3a;" aria-hidden="true">KN</span>
                                         <div class="media-body">
                                             <h3>K. Naveen</h3>
                                             <span>Investor</span>
@@ -399,7 +419,7 @@
                                         <p>From the first enquiry to the final booking, Ananya Homes was professional and responsive. Their team answered all our questions, arranged site visits, and made sure we felt secure about our purchase. We're very satisfied with the service.</p>
                                     </div>
                                     <div class="media">
-                                        <img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy">
+                                        <span class="client-initial" style="--badge:#14685f;--ink:#ffffff;" aria-hidden="true">MA</span>
                                         <div class="media-body">
                                             <h3>M. Anitha</h3>
                                             <span>Plot Owner</span>
@@ -415,7 +435,7 @@
                                         <p>Thank you, Ananya Homes, for providing such friendly and reliable support. Their team genuinely listened to our needs and helped us find the perfect location. The development quality and neighbourhood surroundings exceeded our expectations.</p>
                                     </div>
                                     <div class="media">
-                                        <img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy">
+                                        <span class="client-initial" style="--badge:#c9862a;--ink:#1c2d3a;" aria-hidden="true">PS</span>
                                         <div class="media-body">
                                             <h3>P. Sathish</h3>
                                             <span>Plot Buyer</span>

@@ -870,6 +870,79 @@ header.header-1 .sidebar-bar {
 
   
 
+    <style>
+        .testimonial-bg .client-slider {
+            padding: 20px 42px 34px;
+            margin-top: 62px;
+            width: min(740px, 94%);
+        }
+        .testimonial-bg .client-initial,
+        .about-people .client-initial {
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Montserrat, sans-serif;
+            font-weight: 700;
+            font-size: 22px;
+            letter-spacing: 0.04em;
+            line-height: 1;
+            color: var(--ink, #fff);
+            background: var(--badge, #055f5c);
+            box-shadow: 0 0 0 4px #fff, 0 10px 22px rgba(5, 30, 28, 0.22);
+            position: relative;
+            z-index: 2;
+        }
+        .testimonial-bg .client-initial {
+            margin: -58px auto 4px;
+        }
+        .testimonial-bg .client-slider p {
+            margin-top: 14px !important;
+            margin-bottom: 8px;
+            line-height: 1.7 !important;
+            font-size: 16.5px !important;
+            color: #f7faf9 !important;
+        }
+        .testimonial-bg .client-slider h6 {
+            letter-spacing: 0.22em !important;
+            margin: 16px 0 10px !important;
+            font-size: 13px !important;
+            color: #f3e2b8 !important;
+        }
+        .testimonial-bg .client-slider .client-rating {
+            padding-bottom: 12px;
+        }
+        .about-people .client-initial {
+            width: 72px;
+            height: 72px;
+            margin-right: 16px;
+            flex: 0 0 72px;
+        }
+        @media (max-width: 767px) {
+            .testimonial-bg .client-slider {
+                width: 100%;
+                padding: 8px 18px 26px;
+                margin-top: 48px;
+            }
+            .testimonial-bg .client-initial {
+                width: 72px;
+                height: 72px;
+                margin-top: -48px;
+                font-size: 20px;
+            }
+            .testimonial-bg .client-slider h6 {
+                letter-spacing: 0.12em !important;
+                font-size: 12px !important;
+            }
+            .testimonial-bg .client-slider p {
+                font-size: 15.5px !important;
+                line-height: 1.65 !important;
+                margin-top: 8px !important;
+            }
+        }
+    </style>
     <!-- testimonial section start -->
     <section class="testimonial-bg">
         <div class="container">
@@ -883,16 +956,7 @@ header.header-1 .sidebar-bar {
                     <div class="testimonial-2 arrow-light">
                         <div>
                             <div class="client-slider light-bg">
-                                <ul class="user-list">
-                                    <li><img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy"></li>
-                                    <li>
-                                        <img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy">
-                                        <div class="heart-bg">
-                                        </div>
-                                        <img src="<?php echo base_url('assets/images/testimonial/heart.png'); ?>" alt="" class="heart-icon" width="23" height="20">
-                                    </li>
-                                    <li><img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy"></li>
-                                </ul>
+                                <span class="client-initial" style="--badge:#055f5c;--ink:#ffffff;" aria-hidden="true">RA</span>
                                 <p>Working with Ananya Homes has been an excellent experience from start to finish. Their team made everything clear and simple, and they supported us at every step. We felt confident in our decision — especially with the project quality, layout planning, and attention to detail.</p>
                                 <h6>Plot Buyer</h6>
                                 <ul class="client-rating">
@@ -907,16 +971,7 @@ header.header-1 .sidebar-bar {
                         </div>
                         <div>
                             <div class="client-slider light-bg">
-                                <ul class="user-list">
-                                    <li><img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy"></li>
-                                    <li>
-                                        <img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy">
-                                        <div class="heart-bg">
-                                        </div>
-                                        <img src="<?php echo base_url('assets/images/testimonial/heart.png'); ?>" alt="" class="heart-icon" width="23" height="20">
-                                    </li>
-                                    <li><img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy"></li>
-                                </ul>
+                                <span class="client-initial" style="--badge:#0c7c74;--ink:#ffffff;" aria-hidden="true">SK</span>
                                 <p>I'm truly impressed with the service from Ananya Homes. They guided us with complete transparency, kept us updated, and made the whole process stress-free. The location and planning of the plotted development were better than we expected.</p>
                                 <h6>Home Builder</h6>
                                 <ul class="client-rating">
@@ -931,16 +986,7 @@ header.header-1 .sidebar-bar {
                         </div>
                         <div>
                             <div class="client-slider light-bg">
-                                <ul class="user-list">
-                                    <li><img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy"></li>
-                                    <li>
-                                        <img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy">
-                                        <div class="heart-bg">
-                                        </div>
-                                        <img src="<?php echo base_url('assets/images/testimonial/heart.png'); ?>" alt="" class="heart-icon" width="23" height="20">
-                                    </li>
-                                    <li><img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy"></li>
-                                </ul>
+                                <span class="client-initial" style="--badge:#f0b429;--ink:#1c2d3a;" aria-hidden="true">KN</span>
                                 <p>Ananya Homes made buying land a smooth and trustworthy experience. They helped us choose the right plot, explained approvals clearly, and ensured nothing was left unclear. I highly recommend them for anyone looking to invest or build.</p>
                                 <h6>Investor</h6>
                                 <ul class="client-rating">
@@ -955,16 +1001,7 @@ header.header-1 .sidebar-bar {
                         </div>
                         <div>
                             <div class="client-slider light-bg">
-                                <ul class="user-list">
-                                    <li><img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy"></li>
-                                    <li>
-                                        <img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy">
-                                        <div class="heart-bg">
-                                        </div>
-                                        <img src="<?php echo base_url('assets/images/testimonial/heart.png'); ?>" alt="" class="heart-icon" width="23" height="20">
-                                    </li>
-                                    <li><img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy"></li>
-                                </ul>
+                                <span class="client-initial" style="--badge:#14685f;--ink:#ffffff;" aria-hidden="true">MA</span>
                                 <p>From the first enquiry to the final booking, Ananya Homes was professional and responsive. Their team answered all our questions, arranged site visits, and made sure we felt secure about our purchase. We're very satisfied with the service.</p>
                                 <h6>Plot Owner</h6>
                                 <ul class="client-rating">
@@ -979,16 +1016,7 @@ header.header-1 .sidebar-bar {
                         </div>
                         <div>
                             <div class="client-slider light-bg">
-                                <ul class="user-list">
-                                    <li><img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy"></li>
-                                    <li>
-                                        <img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy">
-                                        <div class="heart-bg">
-                                        </div>
-                                        <img src="<?php echo base_url('assets/images/testimonial/heart.png'); ?>" alt="" class="heart-icon" width="23" height="20">
-                                    </li>
-                                    <li><img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy"></li>
-                                </ul>
+                                <span class="client-initial" style="--badge:#c9862a;--ink:#1c2d3a;" aria-hidden="true">PS</span>
                                 <p>Thank you, Ananya Homes, for providing such friendly and reliable support. Their team genuinely listened to our needs and helped us find the perfect location. The development quality and neighbourhood surroundings exceeded our expectations.</p>
                                 <h6>Plot Buyer</h6>
                                 <ul class="client-rating">

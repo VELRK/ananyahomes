@@ -57,7 +57,7 @@ if (empty($area_nav)) {
     margin: 0 0 0.4rem;
     text-transform: none;
 }
-.area-links-block p { color: #2c2c2c; font-size: 17px; line-height: 1.7; margin-bottom: 1rem; }
+.area-links-block p { color: #2c2c2c !important; font-size: 17px !important; line-height: 1.7 !important; margin-bottom: 1rem; }
 .area-chip-list { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 0; }
 .area-chip {
     display: inline-flex;

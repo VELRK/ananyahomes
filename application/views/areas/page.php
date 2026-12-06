@@ -29,15 +29,20 @@ if ($hero_src === '' && !empty($page['image'])) {
     font-size: 17px;
     line-height: 1.7;
 }
-.area-guide .area-read p { font-size: 17px; line-height: 1.7; color: #2c2c2c; margin: 0 0 1.05rem; }
+.area-guide .area-read p {
+    font-size: 17px !important;
+    line-height: 1.7 !important;
+    color: #2c2c2c !important;
+    margin: 0 0 1.05rem;
+}
 .area-guide .area-read h2 {
     font-family: Montserrat, sans-serif;
     font-size: 1.65rem;
     font-weight: 650;
     line-height: 1.3;
-    color: #1a1a1a;
+    color: #1a1a1a !important;
     margin: 2.4rem 0 0.85rem;
-    text-transform: none;
+    text-transform: none !important;
     letter-spacing: -0.015em;
 }
 .area-guide .area-read h3 {

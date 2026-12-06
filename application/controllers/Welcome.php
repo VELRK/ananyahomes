@@ -358,15 +358,15 @@ class Welcome extends CI_Controller {
 		return array(
 			array(
 				'q' => 'Are these plots for sale in Coimbatore?',
-				'a' => 'Yes. This page lists the plots and villas Ananya Homes is publishing now, including land for sale in Coimbatore and villa plots in Coimbatore.',
+				'a' => 'Yes. These are the plots and villas we are showing now, including land for sale in Coimbatore and villa plots in Coimbatore. Come and walk them with us.',
 			),
 			array(
-				'q' => 'Does this page quote a price for every area?',
-				'a' => 'No. A figure on a project card belongs to that listing. Call +91 93634 29797 or +91 99443 36364 and ask for the current price of the plot you are looking at.',
+				'q' => 'How do I get today\'s price?',
+				'a' => 'Call +91 93634 29797 or +91 99443 36364 and tell us which layout you like. We will share today\'s price for that plot.',
 			),
 			array(
 				'q' => 'What should I ask before I pay a token?',
-				'a' => 'Ask for the papers of that plot: the layout plan, patta and chitta, and the encumbrance certificate your lawyer wants. If the seller says the layout is approved, ask to see that approval for this layout, not a neighbouring one.',
+				'a' => 'Ask us for the layout plan, the patta and chitta, and the encumbrance certificate your lawyer wants to see. If a layout is approved, we will show you the approval for that layout.',
 			),
 		);
 	}
@@ -391,8 +391,8 @@ class Welcome extends CI_Controller {
 				'a' => 'Use the enquiry form on this page, or call +91 93634 29797 or +91 99443 36364. Ask for the papers of this plot or villa before you pay a token.',
 			),
 			array(
-				'q' => 'Is a figure on this page a promise?',
-				'a' => 'Any price shown here is the figure this listing publishes today. Call before you decide, because a listing can change. This page does not set a rate for every part of Coimbatore.',
+				'q' => 'How do I confirm today\'s price?',
+				'a' => 'Call us on +91 93634 29797 or +91 99443 36364 and we will confirm today\'s price for this listing before you decide.',
 			),
 		);
 	}

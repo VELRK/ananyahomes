@@ -537,16 +537,16 @@
     <!-- property grid start -->
     <section class="property-section">
         <div class="container">
-            <p class="font-roboto pt-4 mb-2">Ananya Homes has plots for sale in Coimbatore, including land for sale in Coimbatore and villa plots in Coimbatore. The listings below are the projects currently published on this site. Read <a href="<?php echo base_url('blog/plot-prices-in-coimbatore'); ?>">how prices vary by area</a> and <a href="<?php echo base_url('blog/low-budget-plots-in-coimbatore'); ?>">what a lower budget usually changes</a> before you compare cards.</p>
+            <p class="font-roboto pt-4 mb-2">Looking for a plot in Coimbatore? These are the layouts we are showing now, including land for sale in Coimbatore and villa plots in Coimbatore. Come and walk them with us, or call +91 93634 29797 or +91 99443 36364 and we will tell you today's price on the one you like. If you want a little context first, read <a href="<?php echo base_url('blog/plot-prices-in-coimbatore'); ?>">how prices vary by area</a> and <a href="<?php echo base_url('blog/low-budget-plots-in-coimbatore'); ?>">what a smaller budget usually changes</a>.</p>
             <h2 lang="ta" class="font-roboto" style="font-size: 1.35rem; margin-top: 0.5rem;">கோயம்புத்தூரில் மனைகள் விற்பனைக்கு</h2>
-            <p lang="ta" class="font-roboto">கோயம்புத்தூரில் மனை வாங்க நினைத்தால், இங்கே வெளியிடப்பட்ட திட்டங்களைப் பாருங்கள். விலையையும் ஆவணத்தையும் அறிய +91 93634 29797 அல்லது +91 99443 36364 எண்ணில் அழையுங்கள். <a href="<?php echo base_url('plots-in-kovilpalayam'); ?>">கோவில்பாளையம்</a>, <a href="<?php echo base_url('plots-in-kariyampalayam'); ?>">காரியம்பாளையம்</a>, <a href="<?php echo base_url('plots-in-kurumbapalayam'); ?>">குரும்பப்பாளையம்</a> பக்கங்களில் அந்த இடங்களைப் பற்றி எழுதியிருக்கிறோம்.</p>
-            <h2>Questions about this list</h2>
+            <p lang="ta" class="font-roboto">கோயம்புத்தூரில் மனை தேடுகிறீர்களா? இங்கே எங்கள் திட்டங்கள் இருக்கின்றன. இன்றைய விலையை அறிய +91 93634 29797 அல்லது +91 99443 36364 எண்ணில் அழையுங்கள், அல்லது நேரில் வாருங்கள். <a href="<?php echo base_url('plots-in-kovilpalayam'); ?>">கோவில்பாளையம்</a>, <a href="<?php echo base_url('plots-in-kariyampalayam'); ?>">காரியம்பாளையம்</a>, <a href="<?php echo base_url('plots-in-kurumbapalayam'); ?>">குரும்பப்பாளையம்</a> பக்கங்களையும் பாருங்கள்.</p>
+            <h2>Before you visit</h2>
             <h3>Are these plots for sale in Coimbatore?</h3>
-            <p class="font-roboto">Yes. This page lists the plots and villas Ananya Homes is publishing now, including land for sale in Coimbatore and villa plots in Coimbatore.</p>
-            <h3>Does this page quote a price for every area?</h3>
-            <p class="font-roboto">No. A figure on a project card belongs to that listing. Call +91 93634 29797 or +91 99443 36364 and ask for the current price of the plot you are looking at.</p>
+            <p class="font-roboto">Yes. These are the plots and villas we are showing now, including land for sale in Coimbatore and villa plots in Coimbatore. Come and walk them with us.</p>
+            <h3>How do I get today's price?</h3>
+            <p class="font-roboto">Call +91 93634 29797 or +91 99443 36364 and tell us which layout you like. We will share today's price for that plot.</p>
             <h3>What should I ask before I pay a token?</h3>
-            <p class="font-roboto">Ask for the papers of that plot: the layout plan, patta and chitta, and the encumbrance certificate your lawyer wants. If the seller says the layout is approved, ask to see that approval for this layout, not a neighbouring one.</p>
+            <p class="font-roboto">Ask us for the layout plan, the patta and chitta, and the encumbrance certificate your lawyer wants to see. If a layout is approved, we will show you the approval for that layout.</p>
             <div class="row ratio_55">
                 <div class="col-12 property-grid-3">
                     <div class="filter-panel tab-top-panel">

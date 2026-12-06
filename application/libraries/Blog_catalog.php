@@ -91,6 +91,11 @@ class Blog_catalog {
                     $parts[] = $item;
                 }
             }
+            if (!empty($block['ol']) && is_array($block['ol'])) {
+                foreach ($block['ol'] as $item) {
+                    $parts[] = $item;
+                }
+            }
         }
         $text = implode(' ', $parts);
         $text = preg_replace('/\[\[[^|\]]+\|([^\]]+)\]\]/', '$1', $text);
@@ -161,7 +166,11 @@ class Blog_catalog {
 
     private static function render($definition)
     {
-        $html = '';
+        $html = '<style>'
+            . '.details-property ul.blog-points{list-style:disc outside;padding-left:1.35rem;margin:0.2rem 0 1.15rem;}'
+            . '.details-property ol.blog-steps{list-style:decimal outside;padding-left:1.5rem;margin:0.2rem 0 1.15rem;}'
+            . '.details-property ul.blog-points li,.details-property ol.blog-steps li{display:list-item;margin:0.45rem 0;font-size:15px;line-height:1.65;color:#1c2d3a;}'
+            . '</style>';
         foreach ($definition['blocks'] as $block) {
             $lang = !empty($block['lang']) ? $block['lang'] : '';
             $open = ($lang !== '') ? '<div lang="' . htmlspecialchars($lang, ENT_QUOTES, 'UTF-8') . '">' : '';
@@ -173,17 +182,23 @@ class Blog_catalog {
             } elseif (!empty($block['p'])) {
                 $html .= $open . '<p>' . self::inline($block['p']) . '</p>' . $close;
             } elseif (!empty($block['ul'])) {
-                $html .= $open . '<ul>';
+                $html .= $open . '<ul class="blog-points">';
                 foreach ($block['ul'] as $item) {
                     $html .= '<li>' . self::inline($item) . '</li>';
                 }
                 $html .= '</ul>' . $close;
+            } elseif (!empty($block['ol'])) {
+                $html .= $open . '<ol class="blog-steps">';
+                foreach ($block['ol'] as $item) {
+                    $html .= '<li>' . self::inline($item) . '</li>';
+                }
+                $html .= '</ol>' . $close;
             } elseif (!empty($block['note'])) {
                 $html .= $open . '<p class="blog-note">' . self::inline($block['note']) . '</p>' . $close;
             }
         }
         if (!empty($definition['faqs']) && is_array($definition['faqs'])) {
-            $html .= '<h2>Questions people ask</h2>';
+            $html .= '<h2>Questions we are happy to answer</h2>';
             foreach ($definition['faqs'] as $faq) {
                 if (empty($faq['q']) || empty($faq['a'])) {
                     continue;

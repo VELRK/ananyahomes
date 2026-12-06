@@ -1,6 +1,6 @@
 <!-- breadcrumb start -->
 <section class="breadcrumb-section p-0">
-    <img src="<?php echo base_url('assets/images/inner-background.jpg'); ?>" class="bg-img img-fluid" alt="<?php echo htmlspecialchars($property->name); ?>" width="1920" height="1082">
+    <img src="<?php echo base_url('assets/images/areas/banner.webp'); ?>?v=2" class="bg-img img-fluid" alt="Open residential plots with internal roads and coconut palms" width="1280" height="720">
     <div class="container">
         <div class="breadcrumb-content">
             <div>

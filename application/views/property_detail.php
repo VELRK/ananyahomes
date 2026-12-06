@@ -46,7 +46,7 @@
                 <div class="col-md-6 p-0">
                     <a href="<?php echo $first_image; ?>">
                         <div style="width: 100%; height: 400px; overflow: hidden;">
-                            <img src="<?php echo $first_image; ?>" class="bg-img" alt="<?php echo htmlspecialchars($property->name); ?>" style="width: 100%; height: 100%; object-fit: cover;">
+                            <img src="<?php echo $first_image; ?>" class="bg-img" alt="<?php echo htmlspecialchars($property->name); ?>"<?php echo image_size_attrs($first_image); ?> style="width: 100%; height: 100%; object-fit: cover;">
                         </div>
                     </a>
                 </div>
@@ -58,7 +58,7 @@
                         ?>
                         <a href="<?php echo $img; ?>">
                             <div style="width: 100%; height: 200px; overflow: hidden;">
-                                <img src="<?php echo $img; ?>" class="bg-img" alt="<?php echo htmlspecialchars($property->name); ?>" style="width: 100%; height: 100%; object-fit: cover;">
+                                <img src="<?php echo $img; ?>" class="bg-img" alt="<?php echo htmlspecialchars($property->name); ?>"<?php echo image_size_attrs($img); ?> style="width: 100%; height: 100%; object-fit: cover;">
                             </div>
                         </a>
                         <?php endforeach; ?>
@@ -70,7 +70,7 @@
                         ?>
                         <a href="<?php echo $img; ?>">
                             <div style="width: 100%; height: 200px; overflow: hidden;">
-                                <img src="<?php echo $img; ?>" class="bg-img" alt="<?php echo htmlspecialchars($property->name); ?>" style="width: 100%; height: 100%; object-fit: cover;">
+                                <img src="<?php echo $img; ?>" class="bg-img" alt="<?php echo htmlspecialchars($property->name); ?>"<?php echo image_size_attrs($img); ?> style="width: 100%; height: 100%; object-fit: cover;">
                             </div>
                         </a>
                         <?php endforeach; ?>
@@ -226,7 +226,7 @@
                                             <?php foreach($all_images as $index => $img): ?>
                                             <div>
                                                 <div class="bg-size" style="width: 100%; height: 500px; overflow: hidden;">
-                                                    <img src="<?php echo $img; ?>" class="bg-img" alt="<?php echo htmlspecialchars($property->name); ?> - Image <?php echo $index + 1; ?>" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
+                                                    <img src="<?php echo $img; ?>" class="bg-img" alt="<?php echo htmlspecialchars($property->name); ?> - Image <?php echo $index + 1; ?>" loading="lazy"<?php echo image_size_attrs($img); ?> style="width: 100%; height: 100%; object-fit: cover;">
                                                 </div>
                                             </div>
                                             <?php endforeach; ?>
@@ -236,7 +236,7 @@
                                             <?php foreach($all_images as $index => $img): ?>
                                             <div>
                                                 <div style="width: 100%; height: 100px; overflow: hidden;">
-                                                    <img src="<?php echo $img; ?>" class="img-fluid" alt="<?php echo htmlspecialchars($property->name); ?> - Thumbnail <?php echo $index + 1; ?>" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
+                                                    <img src="<?php echo $img; ?>" class="img-fluid" alt="<?php echo htmlspecialchars($property->name); ?> - Thumbnail <?php echo $index + 1; ?>" loading="lazy"<?php echo image_size_attrs($img); ?> style="width: 100%; height: 100%; object-fit: cover;">
                                                 </div>
                                             </div>
                                             <?php endforeach; ?>
@@ -255,7 +255,7 @@
                                         $video_thumb = !empty($property->main_image) ? base_url($property->main_image) : base_url('assets/images/property/11.jpg');
                                         ?>
                                         <div class="bg-size">
-                                            <img src="<?php echo $video_thumb; ?>" class="bg-img" alt="<?php echo htmlspecialchars($property->name); ?>">
+                                            <img src="<?php echo $video_thumb; ?>" class="bg-img" alt="<?php echo htmlspecialchars($property->name); ?>"<?php echo image_size_attrs($video_thumb); ?>>
                                         </div>
                                         <div class="icon-video">
                                             <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#videomodal">
@@ -268,7 +268,7 @@
                                 <?php if($property->floorplan): ?>
                                 <div class="tab-pane fade page-section" id="floor_plan">
                                     <h4 class="content-title">Floor plan</h4>
-                                    <img src="<?php echo base_url($property->floorplan); ?>" alt="<?php echo htmlspecialchars($property->name); ?> floor plan" class="img-fluid" loading="lazy">
+                                    <img src="<?php echo base_url($property->floorplan); ?>" alt="<?php echo htmlspecialchars($property->name); ?> floor plan" class="img-fluid" loading="lazy"<?php echo image_size_attrs($property->floorplan); ?>>
                                 </div>
                                 <?php endif; ?>
                                 <div class="tab-pane fade page-section" id="location-map">

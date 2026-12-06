@@ -594,7 +594,7 @@ header.header-1 .sidebar-bar {
                             <!-- Same design for all items with image background - Clickable to go to listing page -->
                             <a href="<?php echo base_url('listing?location=' . urlencode($location_name)); ?>" class="find-cities-link">
                                 <div class="find-cities bg-size wow fadeInUp" <?php echo $delay_attr; ?>>
-                                    <img src="<?php echo $location_image; ?>" class="bg-img" alt="<?php echo $location_name; ?>" width="800" height="600" loading="lazy">
+                                    <img src="<?php echo $location_image; ?>" class="bg-img" alt="<?php echo $location_name; ?>"<?php echo image_size_attrs($location_image); ?> loading="lazy">
                                     <div class="citi-overlay1">
                                         <div>
                                             <!-- Overlay content can be kept for hover effect if needed -->
@@ -677,7 +677,7 @@ header.header-1 .sidebar-bar {
                                             <div class="property-slider color-1">
                                                 <?php foreach($all_images as $img): ?>
                                                 <a href="<?php echo base_url('property/' . $property->id); ?>">
-                                                    <img src="<?php echo $img; ?>" class="bg-img" alt="<?php echo htmlspecialchars($property->name); ?>" width="800" height="600" loading="lazy">
+                                                    <img src="<?php echo $img; ?>" class="bg-img" alt="<?php echo htmlspecialchars($property->name); ?>"<?php echo image_size_attrs($img); ?> loading="lazy">
                                                 </a>
                                                 <?php endforeach; ?>
                                             </div>
@@ -823,7 +823,7 @@ header.header-1 .sidebar-bar {
                                                     }
                                                 }
                                                 ?>
-                                                <img src="<?php echo $featured_image; ?>" class="bg-img" alt="<?php echo htmlspecialchars($featured_property->name); ?>" width="800" height="600" loading="lazy">
+                                                <img src="<?php echo $featured_image; ?>" class="bg-img" alt="<?php echo htmlspecialchars($featured_property->name); ?>"<?php echo image_size_attrs($featured_image); ?> loading="lazy">
                                             </a>
                                             <h4><?php echo $featured_property->type ? strtoupper($featured_property->type) : 'PROPERTY'; ?></h4>
                                             <span class="box-color"></span>

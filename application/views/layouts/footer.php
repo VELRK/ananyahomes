@@ -120,7 +120,7 @@
                                     <div class="media">
                                         <a href="<?php echo base_url('blog/' . $blog->id); ?>">
                                             <div class="img-overlay">
-                                                <img src="<?php echo $blog_image; ?>" alt="<?php echo htmlspecialchars(!empty($blog->image_alt) ? $blog->image_alt : $blog->name); ?>" style="width: 100px; height: 100px; object-fit: cover; border-radius: 5px;">
+                                                <img src="<?php echo $blog_image; ?>" alt="<?php echo htmlspecialchars(!empty($blog->image_alt) ? $blog->image_alt : $blog->name); ?>"<?php echo image_size_attrs($blog_image); ?> style="width: 100px; height: 100px; object-fit: cover; border-radius: 5px;">
                                             </div>
                                         </a>
                                         <div class="media-body">

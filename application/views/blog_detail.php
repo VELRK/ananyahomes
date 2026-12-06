@@ -36,7 +36,7 @@
                     ?>
                     <?php $blog_alt = !empty($blog->image_alt) ? $blog->image_alt : $blog->name; ?>
                     <div class="blog-detail-image">
-                        <img src="<?php echo $blog_image; ?>" class="bg-img img-fluid" alt="<?php echo htmlspecialchars($blog_alt); ?>">
+                        <img src="<?php echo $blog_image; ?>" class="bg-img img-fluid" alt="<?php echo htmlspecialchars($blog_alt); ?>"<?php echo image_size_attrs($blog_image); ?>>
                     </div>
                     <div class="blog-title">
                         <ul class="post-detail">
@@ -88,7 +88,7 @@
                                 <?php if (!empty($gallery_img)): ?>
                                 <div class="col-md-4">
                                     <div style="width: 100%; height: 250px; overflow: hidden; border-radius: 8px;">
-                                        <img src="<?php echo base_url($gallery_img); ?>" class="img-fluid" alt="<?php echo htmlspecialchars(!empty($blog->image_alt) ? $blog->image_alt : $blog->name); ?>" style="width: 100%; height: 100%; object-fit: cover;">
+                                        <img src="<?php echo base_url($gallery_img); ?>" class="img-fluid" alt="<?php echo htmlspecialchars(!empty($blog->image_alt) ? $blog->image_alt : $blog->name); ?>"<?php echo image_size_attrs($gallery_img); ?> style="width: 100%; height: 100%; object-fit: cover;">
                                     </div>
                                 </div>
                                 <?php endif; ?>
@@ -133,7 +133,7 @@
                                         ?>
                                         <li>
                                             <div class="media">
-                                                <img src="<?php echo $recent_image; ?>" class="img-fluid" alt="<?php echo htmlspecialchars($recent_blog->name); ?>">
+                                                <img src="<?php echo $recent_image; ?>" class="img-fluid" alt="<?php echo htmlspecialchars($recent_blog->name); ?>"<?php echo image_size_attrs($recent_image); ?>>
                                                 <div class="media-body">
                                                     <a href="<?php echo base_url('blog/' . $recent_blog->id); ?>"><h5><?php
                                                         $recent_name = $recent_blog->name;

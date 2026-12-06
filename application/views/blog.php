@@ -64,7 +64,7 @@
                                         <div class="blog-image">
                                             <div>
                                                 <a href="<?php echo base_url('blog/' . $blog->id); ?>">
-                                                    <img src="<?php echo $blog_image; ?>" class="bg-img img-fluid" alt="<?php echo htmlspecialchars(!empty($blog->image_alt) ? $blog->image_alt : $blog->name); ?>">
+                                                    <img src="<?php echo $blog_image; ?>" class="bg-img img-fluid" alt="<?php echo htmlspecialchars(!empty($blog->image_alt) ? $blog->image_alt : $blog->name); ?>"<?php echo image_size_attrs($blog_image); ?>>
                                                 </a>
                                             </div>
                                             <div class="blog-label">

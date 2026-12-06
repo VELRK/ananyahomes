@@ -692,7 +692,7 @@
                                                 <?php foreach($all_images as $img): ?>
                                                 <div>
                                                     <a href="<?php echo base_url('property/' . $property->id); ?>">
-                                                        <img src="<?php echo $img; ?>" class="bg-img" alt="<?php echo htmlspecialchars($property->name); ?>" width="800" height="600" loading="lazy">
+                                                        <img src="<?php echo $img; ?>" class="bg-img" alt="<?php echo htmlspecialchars($property->name); ?>"<?php echo image_size_attrs($img); ?> loading="lazy">
                                                     </a>
                                                 </div>
                                                 <?php endforeach; ?>
@@ -979,6 +979,20 @@
         return text.toString().replace(/[&<>"']/g, function(m) { return map[m]; });
     }
 
+    function imageSizeAttrs(property, relativePath) {
+        if (!relativePath) {
+            return <?php echo json_encode(image_size_attrs('assets/images/property/10.jpg')); ?>;
+        }
+        var sizes = property && property.image_sizes ? property.image_sizes : {};
+        var size = sizes[relativePath];
+        var width = size ? parseInt(size.w, 10) : 0;
+        var height = size ? parseInt(size.h, 10) : 0;
+        if (!width || !height) {
+            return '';
+        }
+        return ' width="' + width + '" height="' + height + '"';
+    }
+
     // Render properties
     function renderProperties(properties) {
         var html = '';
@@ -1002,10 +1016,10 @@
                 }
                 
                 // Prepare all images for slider
-                var allImages = [mainImage];
+                var allImages = [{ src: mainImage, path: property.main_image || '' }];
                 if (galleryImages.length > 0) {
                     galleryImages.forEach(function(img) {
-                        allImages.push('<?php echo base_url(); ?>' + img);
+                        allImages.push({ src: '<?php echo base_url(); ?>' + img, path: img });
                     });
                 }
                 
@@ -1021,10 +1035,10 @@
                 html += '<div class="property-box">';
                 html += '<div class="property-image">';
                 html += '<div class="property-slider color-1">';
-                allImages.forEach(function(img) {
+                allImages.forEach(function(image) {
                     html += '<div>';
                     html += '<a href="<?php echo base_url("property/"); ?>' + property.id + '">';
-                    html += '<img src="' + img + '" class="bg-img" alt="' + propertyName + '" width="800" height="600" loading="lazy">';
+                    html += '<img src="' + image.src + '" class="bg-img" alt="' + propertyName + '"' + imageSizeAttrs(property, image.path) + ' loading="lazy">';
                     html += '</a>';
                     html += '</div>';
                 });

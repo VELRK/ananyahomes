@@ -30,7 +30,7 @@
             <div class="area-project-card" style="border: 1px solid #e6e1d8; border-radius: 14px; overflow: hidden; height: 100%; background: #fff; box-shadow: 0 8px 24px rgba(40, 32, 20, 0.06);">
                 <?php if ($image !== ''): ?>
                     <a href="<?php echo base_url('property/' . $property->id); ?>">
-                        <img src="<?php echo $image; ?>" alt="<?php echo htmlspecialchars('Photo of ' . trim($name) . ($location !== '' ? ' in ' . $location : ''), ENT_QUOTES, 'UTF-8'); ?>" width="800" height="600" style="width: 100%; height: 210px; object-fit: cover;" loading="lazy">
+                        <img src="<?php echo $image; ?>" alt="<?php echo htmlspecialchars('Photo of ' . trim($name) . ($location !== '' ? ' in ' . $location : ''), ENT_QUOTES, 'UTF-8'); ?>"<?php echo image_size_attrs($image); ?> style="width: 100%; height: 210px; object-fit: cover;" loading="lazy">
                     </a>
                 <?php endif; ?>
                 <div style="padding: 16px 16px 18px;">

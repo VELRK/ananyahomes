@@ -56,6 +56,7 @@ class Property_search extends CI_Controller {
                 'description' => $property->description,
                 'main_image' => $property->main_image,
                 'gallery' => $property->gallery,
+                'image_sizes' => $this->image_sizes_for($property),
                 'type' => $property->type,
                 'is_featured' => isset($property->is_featured) ? $property->is_featured : 0,
                 'is_latest' => isset($property->is_latest) ? $property->is_latest : 0,
@@ -66,6 +67,35 @@ class Property_search extends CI_Controller {
         $this->output
             ->set_content_type('application/json')
             ->set_output(json_encode(array('success' => true, 'properties' => $properties_array)));
+    }
+
+    private function image_sizes_for($property)
+    {
+        $paths = array();
+        if (!empty($property->main_image)) {
+            $paths[] = $property->main_image;
+        }
+        if (!empty($property->gallery)) {
+            $gallery = json_decode($property->gallery, true);
+            if (is_array($gallery)) {
+                foreach ($gallery as $img) {
+                    if (is_string($img) && $img !== '') {
+                        $paths[] = $img;
+                    }
+                }
+            }
+        }
+
+        $sizes = array();
+        foreach ($paths as $path) {
+            $size = image_intrinsic_size($path);
+            if ($size === null) {
+                continue;
+            }
+            $sizes[$path] = array('w' => $size[0], 'h' => $size[1]);
+        }
+
+        return $sizes;
     }
 }
 

@@ -7,6 +7,7 @@
     <meta name="description" content="Sheltos - enterprise home page">
     <meta name="keywords" content="sheltos">
     <meta name="author" content="sheltos">
+    <meta name="google-site-verification" content="Z1ijGTej4bS_p9mObCZprTA1inIoGcc8BhS38kSUbNU" />
     <link rel="icon" href="<?php echo base_url('assets/images/favicon.png'); ?>" type="image/x-icon" />
     <title><?php echo isset($title) ? $title : 'Sheltos - Real Estate'; ?></title>
 

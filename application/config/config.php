@@ -542,4 +542,4 @@ $config['proxy_ips'] = '';
 | provided. An empty value renders no Analytics tag.
 |
 */
-$config['ga4_measurement_id'] = '';
+$config['ga4_measurement_id'] = 'G-V9HXLXP8K8';

@@ -1007,46 +1007,6 @@ header.header-1 .sidebar-bar {
         </div>
     </section>
     <!-- testimonial section end -->
-    <script type="application/ld+json"><?php
-        echo json_encode(array(
-            '@context' => 'https://schema.org',
-            '@type' => 'RealEstateAgent',
-            'name' => 'Ananya Homes',
-            'url' => 'https://ananyahomes.com/',
-            'review' => array(
-                array(
-                    '@type' => 'Review',
-                    'author' => array('@type' => 'Person', 'name' => 'R. Anand Kumar'),
-                    'reviewBody' => 'Working with Ananya Homes has been an excellent experience from start to finish. Their team made everything clear and simple, and they supported us at every step. We felt confident in our decision — especially with the project quality, layout planning, and attention to detail.',
-                    'reviewRating' => array('@type' => 'Rating', 'ratingValue' => '5', 'bestRating' => '5'),
-                ),
-                array(
-                    '@type' => 'Review',
-                    'author' => array('@type' => 'Person', 'name' => 'S. Kavitha'),
-                    'reviewBody' => 'I\'m truly impressed with the service from Ananya Homes. They guided us with complete transparency, kept us updated, and made the whole process stress-free. The location and planning of the plotted development were better than we expected.',
-                    'reviewRating' => array('@type' => 'Rating', 'ratingValue' => '5', 'bestRating' => '5'),
-                ),
-                array(
-                    '@type' => 'Review',
-                    'author' => array('@type' => 'Person', 'name' => 'K. Naveen'),
-                    'reviewBody' => 'Ananya Homes made buying land a smooth and trustworthy experience. They helped us choose the right plot, explained approvals clearly, and ensured nothing was left unclear. I highly recommend them for anyone looking to invest or build.',
-                    'reviewRating' => array('@type' => 'Rating', 'ratingValue' => '5', 'bestRating' => '5'),
-                ),
-                array(
-                    '@type' => 'Review',
-                    'author' => array('@type' => 'Person', 'name' => 'M. Anitha'),
-                    'reviewBody' => 'From the first enquiry to the final booking, Ananya Homes was professional and responsive. Their team answered all our questions, arranged site visits, and made sure we felt secure about our purchase. We\'re very satisfied with the service.',
-                    'reviewRating' => array('@type' => 'Rating', 'ratingValue' => '5', 'bestRating' => '5'),
-                ),
-                array(
-                    '@type' => 'Review',
-                    'author' => array('@type' => 'Person', 'name' => 'P. Sathish'),
-                    'reviewBody' => 'Thank you, Ananya Homes, for providing such friendly and reliable support. Their team genuinely listened to our needs and helped us find the perfect location. The development quality and neighbourhood surroundings exceeded our expectations.',
-                    'reviewRating' => array('@type' => 'Rating', 'ratingValue' => '5', 'bestRating' => '5'),
-                ),
-            ),
-        ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
-    ?></script>
 
 
 

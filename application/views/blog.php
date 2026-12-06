@@ -4,7 +4,7 @@
         <div class="container">
             <div class="breadcrumb-content">
                 <div>
-                    <h1>Blog</h1>
+                    <h1>Coimbatore Real Estate Guides</h1>
                     <nav aria-label="breadcrumb" class="theme-breadcrumb">
                         <ol class="breadcrumb">
                             <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>">Home</a></li>

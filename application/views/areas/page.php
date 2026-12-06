@@ -177,6 +177,7 @@ if ($hero_src === '' && !empty($page['image'])) {
             <h2>Talk to Ananya Homes</h2>
             <p>
                 Visit us at Dheeran Arcade, Sathy Road, Ganesapuram, or write to ananyahomes112@gmail.com.
+                Call <?php $this->load->view('layouts/phone_links'); ?>.
                 Start from the <a href="<?php echo base_url(); ?>">home page</a>,
                 <a href="<?php echo base_url('listing'); ?>">see our live projects</a>,
                 <a href="<?php echo base_url('contact'); ?>">talk to us</a>,

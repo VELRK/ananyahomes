@@ -82,7 +82,7 @@
                                 </p>
                                 <p class="font-roboto mb-3" style="margin-bottom: 15px !important;">
                                     <i class="fas fa-phone-alt" style="color: #007bff; margin-right: 10px;"></i>
-                                    <strong>Phone:</strong> <a href="tel:+919944336364" style="color: inherit; text-decoration: none;">+91 9944336364</a>
+                                    <strong>Phone:</strong> <?php $this->load->view('layouts/phone_links'); ?>
                                 </p>
                                 <p class="font-roboto mb-0">
                                     <i class="fas fa-envelope" style="color: #007bff; margin-right: 10px;"></i>

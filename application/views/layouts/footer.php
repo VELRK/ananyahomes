@@ -19,7 +19,7 @@
                                             <i class="fas fa-map-marker-alt"></i>No: 1/359D, Dheeran Arcade, Sathy Road (Opp to LGB), Ganesapuram, Coimbatore - 641107
                                         </li>
                                         <li>
-                                            <i class="fas fa-phone-alt"></i>99 44 33 63 64
+                                            <i class="fas fa-phone-alt"></i><?php $this->load->view('layouts/phone_links'); ?>
                                         </li>
                                         <li>
                                             <i class="fas fa-envelope"></i>ananyahomes112@gmail.com
@@ -196,10 +196,14 @@
             <i class="fab fa-whatsapp" style="font-size: 28px; color: #fff;"></i>
             <span class="tooltip">Chat on WhatsApp</span>
         </a>
-        <a href="tel:+9944336364" class="floating-btn call" aria-label="Call" style="width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #007bff 0%, #0056b3 100%); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); text-decoration: none;">
-            <i class="fas fa-phone" style="font-size: 28px; color: #fff;"></i>
-            <span class="tooltip">Call Us</span>
-        </a>
+        <div class="floating-btn call" style="width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #007bff 0%, #0056b3 100%); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);">
+            <a href="tel:+919363429797" aria-label="Call +91 93634 29797" style="color: #fff; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; text-decoration: none;">
+                <i class="fas fa-phone" style="font-size: 28px; color: #fff;"></i>
+            </a>
+            <span class="tooltip" style="pointer-events: auto;">
+                <?php $this->load->view('layouts/phone_links'); ?>
+            </span>
+        </div>
     </div>
     <!-- Floating WhatsApp and Call Buttons end -->
 

@@ -46,6 +46,23 @@
         'url' => 'https://ananyahomes.com/',
         'image' => 'https://ananyahomes.com/assets/images/logo/1.png',
         'email' => 'ananyahomes112@gmail.com',
+        'telephone' => '+91-9363429797',
+        'contactPoint' => array(
+            array(
+                '@type' => 'ContactPoint',
+                'telephone' => '+91-9363429797',
+                'contactType' => 'sales',
+                'areaServed' => 'IN',
+                'availableLanguage' => array('en', 'ta'),
+            ),
+            array(
+                '@type' => 'ContactPoint',
+                'telephone' => '+91-9944336364',
+                'contactType' => 'sales',
+                'areaServed' => 'IN',
+                'availableLanguage' => array('en', 'ta'),
+            ),
+        ),
         'description' => 'Ananya Homes is a dedicated real estate company based in Coimbatore, focused on delivering quality residential properties across prime locations.',
         'address' => array(
             '@type' => 'PostalAddress',

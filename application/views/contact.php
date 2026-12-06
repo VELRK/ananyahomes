@@ -110,7 +110,7 @@
                     <div class="contact_wrap">
                         <i data-feather="phone"></i>
                         <h4>Phone Number</h4>
-                        <p class="font-roboto">93 63 42 97 97</p>
+                        <p class="font-roboto"><?php $this->load->view('layouts/phone_links'); ?></p>
                     </div>
                 </div>
                 <div class="col-lg-4 col-sm-6">

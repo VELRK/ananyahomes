@@ -1,0 +1,1227 @@
+  <!-- breadcrumb start -->
+  <section class="breadcrumb-section p-0">
+        <img src="<?php echo base_url('assets/images/inner-background.jpg'); ?>" class="bg-img img-fluid" alt="">
+        <div class="container">
+            <div class="breadcrumb-content">
+                <div>
+                    <h2>Property Listing</h2>
+                    <nav aria-label="breadcrumb" class="theme-breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>">Home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Property Listing</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- breadcrumb end -->
+
+<style>
+/* Fix property card image height consistency */
+.property-section .property-box .property-image {
+    height: 280px;
+    overflow: hidden;
+    position: relative;
+}
+
+.property-section .property-box .property-image .property-slider {
+    height: 100%;
+    width: 100%;
+}
+
+.property-section .property-box .property-image .property-slider > div {
+    height: 280px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.property-section .property-box .property-image .property-slider img.bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* For slick initialized sliders */
+.property-section .property-box .property-image .property-slider.slick-initialized .slick-slide {
+    height: 280px;
+}
+
+.property-section .property-box .property-image .property-slider.slick-initialized .slick-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Ensure single images also have same height */
+.property-section .property-box .property-image .property-slider > div:only-child {
+    height: 280px;
+}
+
+/* Make filter always visible - no click needed */
+.filter-bottom-content {
+    display: block !important;
+    visibility: visible !important;
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    margin-top: 20px;
+    margin-bottom: 30px;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+/* Add proper spacing for properties container after filter */
+#propertiesContainer {
+    margin-top: 20px;
+    position: relative;
+    z-index: 0;
+}
+
+/* Ensure filter panel has proper spacing */
+.property-grid-3 .filter-panel {
+    margin-bottom: 0;
+}
+
+/* Mobile View Design Fixes */
+@media (max-width: 991px) {
+    /* Filter section mobile fixes */
+    .filter-bottom-content {
+        padding: 12px !important;
+        margin-top: 10px !important;
+        margin-bottom: 15px !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        position: relative !important;
+        left: auto !important;
+        right: auto !important;
+        height: auto !important;
+        max-height: none !important;
+    }
+    
+    .filter-bottom-content .row {
+        margin: 0 !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+    }
+    
+    .filter-bottom-content .row > div {
+        margin-bottom: 10px !important;
+        padding: 0 5px;
+        flex: 0 0 50% !important;
+        max-width: 50% !important;
+        width: 50% !important;
+    }
+    
+    .filter-bottom-content .row > div.col-12 {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+    
+    /* Price range on its own line in mobile - 4th column */
+    .filter-bottom-content .row > div.col-lg-3:nth-child(4),
+    .filter-bottom-content .row > div:last-child:not(.col-12) {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+    
+    .filter-bottom-content .dropdown {
+        width: 100%;
+        margin-bottom: 8px;
+    }
+    
+    .filter-bottom-content .dropdown-toggle {
+        width: 100%;
+        text-align: left;
+        padding: 8px 12px !important;
+        font-size: 13px;
+        min-height: auto;
+    }
+    
+    .filter-bottom-content .price-range {
+        width: 100%;
+        margin-bottom: 8px;
+        padding: 8px 0;
+    }
+    
+    .filter-bottom-content .price-range label {
+        font-size: 12px;
+        margin-bottom: 8px;
+        display: block;
+        font-weight: 600;
+        color: #333;
+    }
+    
+    .filter-bottom-content #amount {
+        font-size: 12px;
+        margin-bottom: 10px;
+        display: block;
+        width: 100%;
+        padding: 6px 8px;
+        background-color: #f8f9fa;
+        border-radius: 4px;
+        text-align: center;
+        border: 1px solid #e0e0e0;
+        color: #333;
+        font-weight: 600;
+        word-break: break-word;
+        overflow-wrap: break-word;
+    }
+    
+    .filter-bottom-content #slider-range {
+        margin: 10px 0 5px 0;
+        height: 8px;
+        width: 100%;
+        position: relative;
+    }
+    
+    .filter-bottom-content #slider-range .ui-slider-handle {
+        width: 18px !important;
+        height: 18px !important;
+        top: -6px !important;
+        border-radius: 50%;
+        border: 2px solid #fff;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    .filter-bottom-content #slider-range .ui-slider-range {
+        height: 8px;
+    }
+    
+    .filter-bottom-content .col-12.text-end {
+        text-align: center !important;
+        margin-top: 10px !important;
+        padding: 0 5px;
+        display: flex !important;
+        flex-direction: row !important;
+        gap: 8px;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .filter-bottom-content #searchBtn,
+    .filter-bottom-content #resetBtn {
+        width: 48% !important;
+        margin: 0 !important;
+        padding: 8px 12px;
+        font-size: 13px;
+        display: inline-block;
+        flex: 0 0 48%;
+    }
+    
+    /* Filter panel mobile */
+    .filter-panel .top-panel {
+        padding: 10px 0;
+    }
+    
+    .filter-panel .grid-list-filter {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .filter-panel .grid-list-filter li {
+        width: 100%;
+        margin: 0 !important;
+    }
+    
+    .filter-panel .grid-list-filter li .filter-bottom-title {
+        width: 100%;
+        padding: 10px 15px !important;
+    }
+    
+    .filter-panel .grid-list-filter li .dropdown {
+        width: 100%;
+    }
+    
+    .filter-panel .grid-list-filter li .dropdown-toggle {
+        width: 100%;
+        padding: 10px 15px !important;
+    }
+    
+    /* Properties container mobile */
+    #propertiesContainer {
+        margin-top: 15px !important;
+    }
+    
+    #propertiesContainer .col-xl-4 {
+        margin-bottom: 20px;
+    }
+    
+    /* Property cards mobile */
+    .property-section .property-box {
+        margin-bottom: 20px;
+    }
+    
+    .property-section .property-box .property-image {
+        height: 220px !important;
+    }
+    
+    .property-section .property-box .property-image .property-slider > div {
+        height: 220px !important;
+    }
+    
+    .property-section .property-box .property-image .property-slider.slick-initialized .slick-slide {
+        height: 220px !important;
+    }
+    
+    .property-section .property-box .property-details {
+        padding: 15px !important;
+    }
+    
+    .property-section .property-box .property-details h3 {
+        font-size: 18px;
+        margin-bottom: 8px;
+    }
+    
+    .property-section .property-box .property-details h6 {
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+    
+    .property-section .property-box .property-details p {
+        font-size: 13px;
+        margin-bottom: 10px;
+    }
+    
+    .property-section .property-box .property-details ul {
+        font-size: 12px;
+        margin-bottom: 10px;
+    }
+    
+    .property-section .property-box .property-btn {
+        flex-direction: column;
+        gap: 10px;
+        align-items: stretch;
+    }
+    
+    .property-section .property-box .property-btn .btn {
+        width: 100%;
+        margin: 0;
+    }
+    
+    /* Close filter button mobile */
+    .filter-bottom-content h6.d-lg-none {
+        margin-bottom: 10px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+    }
+    
+    .filter-bottom-content .close-filter-bottom {
+        font-size: 13px;
+        padding: 4px 8px;
+    }
+    
+    /* Prevent full width sidebar on mobile */
+    .filter-bottom-content.left-sidebar {
+        position: relative !important;
+        left: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+}
+
+@media (max-width: 767px) {
+    /* Extra small mobile fixes */
+    .filter-bottom-content {
+        padding: 10px !important;
+        margin-top: 8px !important;
+        margin-bottom: 12px !important;
+    }
+    
+    .filter-bottom-content .row > div {
+        margin-bottom: 8px !important;
+        padding: 0 3px;
+        flex: 0 0 50% !important;
+        max-width: 50% !important;
+        width: 50% !important;
+    }
+    
+    .filter-bottom-content .row > div.col-12 {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+    
+    /* Price range on its own line in mobile - 4th column */
+    .filter-bottom-content .row > div.col-lg-3:nth-child(4),
+    .filter-bottom-content .row > div:last-child:not(.col-12) {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+    
+    .filter-bottom-content .dropdown-toggle {
+        padding: 7px 10px !important;
+        font-size: 12px;
+    }
+    
+    .filter-bottom-content .price-range {
+        padding: 6px 0;
+    }
+    
+    .filter-bottom-content .price-range label {
+        font-size: 11px;
+        margin-bottom: 6px;
+    }
+    
+    .filter-bottom-content #amount {
+        font-size: 11px;
+        padding: 5px 6px;
+        margin-bottom: 8px;
+    }
+    
+    .filter-bottom-content #slider-range {
+        margin: 8px 0 4px 0;
+        height: 6px;
+    }
+    
+    .filter-bottom-content #slider-range .ui-slider-handle {
+        width: 16px !important;
+        height: 16px !important;
+        top: -5px !important;
+    }
+    
+    .filter-bottom-content #slider-range .ui-slider-range {
+        height: 6px;
+    }
+    
+    .filter-bottom-content .col-12.text-end {
+        gap: 6px;
+    }
+    
+    .filter-bottom-content #searchBtn,
+    .filter-bottom-content #resetBtn {
+        width: 48% !important;
+        margin: 0 !important;
+        padding: 7px 10px;
+        font-size: 12px;
+        flex: 0 0 48%;
+    }
+    
+    .property-section .property-box .property-image {
+        height: 200px !important;
+    }
+    
+    .property-section .property-box .property-image .property-slider > div {
+        height: 200px !important;
+    }
+    
+    .property-section .property-box .property-image .property-slider.slick-initialized .slick-slide {
+        height: 200px !important;
+    }
+    
+    .property-section .container {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+    
+    .filter-panel .grid-list-filter li .filter-bottom-title h6 {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 575px) {
+    /* Very small mobile fixes */
+    .filter-bottom-content {
+        padding: 8px !important;
+        margin-top: 5px !important;
+        margin-bottom: 10px !important;
+    }
+    
+    .filter-bottom-content .row > div {
+        margin-bottom: 6px !important;
+        padding: 0 2px;
+        flex: 0 0 50% !important;
+        max-width: 50% !important;
+        width: 50% !important;
+    }
+    
+    .filter-bottom-content .row > div.col-12 {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+    
+    /* Price range on its own line in mobile - 4th column */
+    .filter-bottom-content .row > div.col-lg-3:nth-child(4),
+    .filter-bottom-content .row > div:last-child:not(.col-12) {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+    
+    .filter-bottom-content .dropdown-toggle {
+        padding: 6px 8px !important;
+        font-size: 11px;
+    }
+    
+    .filter-bottom-content .price-range {
+        padding: 5px 0;
+    }
+    
+    .filter-bottom-content .price-range label {
+        font-size: 10px;
+        margin-bottom: 5px;
+    }
+    
+    .filter-bottom-content #amount {
+        font-size: 10px;
+        padding: 4px 5px;
+        margin-bottom: 6px;
+        line-height: 1.3;
+    }
+    
+    .filter-bottom-content #slider-range {
+        margin: 6px 0 3px 0;
+        height: 5px;
+    }
+    
+    .filter-bottom-content #slider-range .ui-slider-handle {
+        width: 14px !important;
+        height: 14px !important;
+        top: -4.5px !important;
+    }
+    
+    .filter-bottom-content #slider-range .ui-slider-range {
+        height: 5px;
+    }
+    
+    .filter-bottom-content .col-12.text-end {
+        gap: 4px;
+    }
+    
+    .filter-bottom-content #searchBtn,
+    .filter-bottom-content #resetBtn {
+        width: 48% !important;
+        margin: 0 !important;
+        padding: 6px 8px;
+        font-size: 11px;
+        flex: 0 0 48%;
+    }
+    
+    .property-section .property-box .property-image {
+        height: 180px !important;
+    }
+    
+    .property-section .property-box .property-image .property-slider > div {
+        height: 180px !important;
+    }
+    
+    .property-section .property-box .property-image .property-slider.slick-initialized .slick-slide {
+        height: 180px !important;
+    }
+    
+    .property-section .property-box .property-details {
+        padding: 12px !important;
+    }
+    
+    .property-section .property-box .property-details h3 {
+        font-size: 16px;
+    }
+    
+    .property-section .property-box .property-details h6 {
+        font-size: 18px;
+    }
+}
+</style>
+
+    <!-- property grid start -->
+    <section class="property-section">
+        <div class="container">
+            <div class="row ratio_55">
+                <div class="col-12 property-grid-3">
+                    <div class="filter-panel tab-top-panel">
+                        <div class="top-panel">
+                            <!-- <div class="filters respon-filter-content filter-button-group">
+                                <ul>
+                                    <li class="active" data-filter="*"><span>All Property</span></li>
+                                    <li data-filter=".sale"><span>For Sale</span></li>
+                                    <li data-filter=".rent"><span>For rent</span></li>
+                                </ul>
+                            </div> -->
+                            <ul class="grid-list-filter">
+                                <!-- <li>
+                                    <div class="filter-bottom-title">
+                                        <h6 class="mb-0 font-roboto">Advance search <i data-feather="align-center"
+                                                class="float-end ms-2"></i></h6>
+                                    </div>
+                                </li> -->
+                                <li>
+                                    <div class="dropdown">
+                                        <span class="dropdown-toggle font-rubik" data-bs-toggle="dropdown" id="sortDropdown">
+                                            <span id="sortText">Sort by Newest</span> <i class="fas fa-angle-down ms-lg-3 ms-2"></i>
+                                        </span>
+                                        <div class="dropdown-menu text-start">
+                                            <a class="dropdown-item sort-option" href="javascript:void(0)" data-sort="newest">Sort by Newest</a>
+                                            <a class="dropdown-item sort-option" href="javascript:void(0)" data-sort="oldest">Sort by Oldest</a>
+                                            <a class="dropdown-item sort-option" href="javascript:void(0)" data-sort="featured">Sort by Featured</a>
+                                            <a class="dropdown-item sort-option" href="javascript:void(0)" data-sort="latest">Sort by Latest</a>
+                                            <a class="dropdown-item sort-option" href="javascript:void(0)" data-sort="price_low">Sort by Price (Low to High)</a>
+                                            <a class="dropdown-item sort-option" href="javascript:void(0)" data-sort="price_high">Sort by Price (High to Low)</a>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="left-sidebar filter-bottom-content">
+                        <!-- <h6 class="d-lg-none d-block text-end"><a href="javascript:void(0)"
+                                class="close-filter-bottom">Close filter</a></h6> -->
+                        <div class="row">
+                            <div class="col-lg-3">
+                                <div class="dropdown">
+                                    <span class="dropdown-toggle font-rubik" data-bs-toggle="dropdown" id="categoryDropdown">
+                                        <span id="categoryText">Category</span> <i class="fas fa-angle-down"></i>
+                                    </span>
+                                    <div class="dropdown-menu text-start">
+                                        <a class="dropdown-item filter-option" href="javascript:void(0)" data-filter="category" data-value="">All Categories</a>
+                                        <?php foreach($categories as $cat): ?>
+                                            <a class="dropdown-item filter-option" href="javascript:void(0)" data-filter="category" data-value="<?php echo htmlspecialchars($cat->category); ?>">
+                                                <?php echo htmlspecialchars($cat->category); ?>
+                                            </a>
+                                        <?php endforeach; ?>
+                                    </div>
+                                </div>
+                                <input type="hidden" id="filterCategory" value="">
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="dropdown">
+                                    <span class="dropdown-toggle font-rubik" data-bs-toggle="dropdown" id="cityDropdown">
+                                        <span id="cityText">City</span> <i class="fas fa-angle-down"></i>
+                                    </span>
+                                    <div class="dropdown-menu text-start">
+                                        <a class="dropdown-item filter-option" href="javascript:void(0)" data-filter="city" data-value="">All Cities</a>
+                                        <?php foreach($cities as $city): ?>
+                                            <a class="dropdown-item filter-option" href="javascript:void(0)" data-filter="city" data-value="<?php echo htmlspecialchars($city->name); ?>">
+                                                <?php echo htmlspecialchars($city->name); ?>
+                                            </a>
+                                        <?php endforeach; ?>
+                                    </div>
+                                </div>
+                                <input type="hidden" id="filterCity" value="">
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="dropdown">
+                                    <span class="dropdown-toggle font-rubik" data-bs-toggle="dropdown" id="locationDropdown">
+                                        <span id="locationText">Location</span> <i class="fas fa-angle-down"></i>
+                                    </span>
+                                    <div class="dropdown-menu text-start" id="locationMenu">
+                                        <a class="dropdown-item filter-option" href="javascript:void(0)" data-filter="location" data-value="">All Locations</a>
+                                        <?php foreach($locations as $location): ?>
+                                            <a class="dropdown-item filter-option" href="javascript:void(0)" data-filter="location" data-value="<?php echo htmlspecialchars($location->name); ?>" data-city="<?php echo htmlspecialchars($location->city_name); ?>">
+                                                <?php echo htmlspecialchars($location->name); ?> (<?php echo htmlspecialchars($location->city_name); ?>)
+                                            </a>
+                                        <?php endforeach; ?>
+                                    </div>
+                                </div>
+                                <input type="hidden" id="filterLocation" value="">
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="price-range">
+                                    <label for="amount">Price Range: </label>
+                                    <input type="text" id="amount" readonly style="border:0; font-weight:bold;">
+                                    <div id="slider-range" class="theme-range-2"></div>
+                                    <input type="hidden" id="minPrice" value="">
+                                    <input type="hidden" id="maxPrice" value="">
+                                </div>
+                            </div>
+                           
+                            <div class="col-12 text-end mt-3">
+                                <button type="button" id="searchBtn" class="btn btn-gradient color-2 btn-pill">
+                                    <i class="fas fa-search me-2"></i>Search Property
+                                </button>
+                                <button type="button" id="resetBtn" class="btn btn-secondary btn-pill ms-2">
+                                    <i class="fas fa-redo me-2"></i>Reset
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="propertiesContainer" class="property-2 column-sm zoom-gallery property-label property-grid row grid">
+                        <!-- Properties will be loaded here via AJAX -->
+                        <?php if(empty($properties)): ?>
+                            <div class="col-12 text-center py-5">
+                                <h4>No properties found</h4>
+                                <p class="text-muted">Try adjusting your search filters</p>
+                            </div>
+                        <?php else: ?>
+                            <?php foreach($properties as $property): ?>
+                                <?php 
+                                // Get main image
+                                $main_image = !empty($property->main_image) ? base_url($property->main_image) : base_url('assets/images/property/10.jpg');
+                                
+                                // Parse gallery images
+                                $gallery_images = array();
+                                $gallery_count = 0;
+                                if($property->gallery) {
+                                    $gallery_array = json_decode($property->gallery, true);
+                                    $gallery_images = is_array($gallery_array) ? $gallery_array : array();
+                                    $gallery_count = count($gallery_images);
+                                }
+                                
+                                // Prepare all images for slider
+                                $all_images = array($main_image);
+                                if(!empty($gallery_images)) {
+                                    $all_images = array_merge($all_images, array_map(function($img) {
+                                        return base_url($img);
+                                    }, $gallery_images));
+                                }
+                                ?>
+                                <div class="col-xl-4 col-md-6 grid-item wow fadeInUp">
+                                    <div class="property-box">
+                                        <div class="property-image">
+                                            <div class="property-slider color-1">
+                                                <?php foreach($all_images as $img): ?>
+                                                <div>
+                                                    <a href="<?php echo base_url('property/' . $property->id); ?>">
+                                                        <img src="<?php echo $img; ?>" class="bg-img" alt="<?php echo htmlspecialchars($property->name); ?>">
+                                                    </a>
+                                                </div>
+                                                <?php endforeach; ?>
+                                            </div>
+                                            <div class="labels-left">
+                                                <div>
+                                                    <span class="label label-shadow"><?php echo ucfirst($property->category); ?></span>
+                                                
+                                                </div>
+                                            </div>
+                                            <?php if($gallery_count > 0): ?>
+                                            <div class="seen-data">
+                                                <i data-feather="camera"></i>
+                                                <span><?php echo $gallery_count + 1; ?></span>
+                                            </div>
+                                            <?php endif; ?>
+                                            <div class="overlay-property-box">
+                                                <a href="<?php echo base_url('property/' . $property->id); ?>" class="effect-round" data-bs-toggle="tooltip" data-bs-placement="left" title="View Details"> 
+                                                    <i data-feather="eye"></i>
+                                                </a>
+                                               
+                                            </div>
+                                        </div>
+
+                                        <div class="property-details">
+                                            <span class="font-roboto"><?php echo htmlspecialchars($property->city); ?></span>
+                                            <a href="<?php echo base_url('property/' . $property->id); ?>">
+                                                <h3 style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block;" title="<?php echo htmlspecialchars($property->name); ?>"><?php echo htmlspecialchars(strlen($property->name) > 30 ? substr($property->name, 0, 30) . '...' : $property->name); ?></h3>
+                                            </a>
+                                            <h6 class="color-1">₹<?php echo number_format($property->price, 2); ?></h6>
+                                            <p class="font-roboto"><?php echo substr(strip_tags($property->description), 0, 100); ?><?php echo strlen($property->description) > 100 ? '...' : ''; ?></p>
+                                            <ul>
+                                                <li>Location : <?php echo htmlspecialchars($property->location); ?></li>
+                                                
+                                                <?php if($property->type): ?>
+                                                <li>Type : <?php echo htmlspecialchars($property->type); ?></li>
+                                                <?php endif; ?>
+                                            </ul>
+                                            <div class="property-btn d-flex">
+                                                <span><?php echo date('M d, Y', strtotime($property->created_at)); ?></span>
+                                                <button type="button" class="btn btn-gradient btn-pill color-2 enquiry-btn" data-property-id="<?php echo $property->id; ?>" data-property-name="<?php echo htmlspecialchars($property->name); ?>" data-bs-toggle="modal" data-bs-target="#enquiryModal">Enquiry</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </div>
+                    <div id="loadingIndicator" class="text-center py-4" style="display:none;">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <p class="mt-2">Loading properties...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- property grid end -->
+
+<script>
+// Wait for jQuery to be loaded
+(function() {
+    function initListingScript() {
+        if (typeof jQuery === 'undefined') {
+            setTimeout(initListingScript, 100);
+            return;
+        }
+        
+        jQuery(document).ready(function($) {
+    // Initialize price slider
+    var minPrice = 0;
+    var maxPrice = 10000000;
+    
+    // Get max price from properties
+    <?php if(!empty($properties)): ?>
+        var prices = [<?php echo implode(',', array_map(function($p) { return $p->price; }, $properties)); ?>];
+        maxPrice = Math.max.apply(Math, prices);
+        maxPrice = Math.ceil(maxPrice);
+    <?php endif; ?>
+    
+    $("#slider-range").slider({
+        range: true,
+        min: 0,
+        max: maxPrice,
+        values: [0, maxPrice],
+        slide: function(event, ui) {
+            $("#amount").val("₹" + ui.values[0].toLocaleString() + " - ₹" + ui.values[1].toLocaleString());
+            $("#minPrice").val(ui.values[0]);
+            $("#maxPrice").val(ui.values[1]);
+        }
+    });
+    $("#amount").val("₹" + $("#slider-range").slider("values", 0).toLocaleString() + " - ₹" + $("#slider-range").slider("values", 1).toLocaleString());
+    $("#minPrice").val($("#slider-range").slider("values", 0));
+    $("#maxPrice").val($("#slider-range").slider("values", 1));
+
+    var currentSort = 'newest';
+    var filters = {};
+
+    // Check for URL parameters and set filters
+    function getUrlParameter(name) {
+        name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+        var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+        var results = regex.exec(location.search);
+        return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+    }
+
+    // Initialize filters from URL parameters
+    var urlLocation = getUrlParameter('location');
+    if (urlLocation) {
+        $('#filterLocation').val(urlLocation);
+        $('#locationText').text(urlLocation);
+        filters['location'] = urlLocation;
+    }
+
+    var urlCity = getUrlParameter('city');
+    if (urlCity) {
+        $('#filterCity').val(urlCity);
+        $('#cityText').text(urlCity);
+        filters['city'] = urlCity;
+        filterLocationsByCity(urlCity);
+    }
+
+    var urlCategory = getUrlParameter('category');
+    if (urlCategory) {
+        $('#filterCategory').val(urlCategory);
+        $('#categoryText').text(urlCategory);
+        filters['category'] = urlCategory;
+    }
+
+    // Auto-search if URL parameters exist (after page loads)
+    if (urlLocation || urlCity || urlCategory) {
+        setTimeout(function() {
+            searchProperties();
+        }, 800);
+    }
+
+    // Filter dropdown handlers
+    $('.filter-option').on('click', function(e) {
+        e.preventDefault();
+        var filterType = $(this).data('filter');
+        var filterValue = $(this).data('value');
+        var filterText = $(this).text().trim();
+        
+        filters[filterType] = filterValue;
+        
+        // Update dropdown text
+        if (filterType === 'category') {
+            $('#categoryText').text(filterValue ? filterText : 'Category');
+            $('#filterCategory').val(filterValue);
+        } else if (filterType === 'city') {
+            $('#cityText').text(filterValue ? filterText : 'City');
+            $('#filterCity').val(filterValue);
+            // Filter locations by city
+            filterLocationsByCity(filterValue);
+        } else if (filterType === 'location') {
+            $('#locationText').text(filterValue ? filterText : 'Location');
+            $('#filterLocation').val(filterValue);
+        }
+    });
+
+    // Sort dropdown handler
+    $('.sort-option').on('click', function(e) {
+        e.preventDefault();
+        currentSort = $(this).data('sort');
+        var sortText = $(this).text().trim();
+        $('#sortText').text(sortText);
+        filters['sort_by'] = currentSort;
+        searchProperties();
+    });
+
+    // Filter locations by selected city
+    function filterLocationsByCity(cityName) {
+        if (!cityName) {
+            $('.filter-option[data-filter="location"]').show();
+            return;
+        }
+        $('.filter-option[data-filter="location"]').each(function() {
+            var locationCity = $(this).data('city');
+            if (locationCity === cityName || $(this).data('value') === '') {
+                $(this).show();
+            } else {
+                $(this).hide();
+            }
+        });
+    }
+
+    // Search button handler
+    $('#searchBtn').on('click', function() {
+        searchProperties();
+    });
+
+    // Reset button handler
+    $('#resetBtn').on('click', function() {
+        filters = {};
+        currentSort = 'newest';
+        $('#categoryText').text('Category');
+        $('#cityText').text('City');
+        $('#locationText').text('Location');
+        $('#sortText').text('Sort by Newest');
+        $('#filterCategory').val('');
+        $('#filterCity').val('');
+        $('#filterLocation').val('');
+        $("#slider-range").slider("values", [0, maxPrice]);
+        $("#amount").val("₹0 - ₹" + maxPrice.toLocaleString());
+        $("#minPrice").val(0);
+        $("#maxPrice").val(maxPrice);
+        $('.filter-option[data-filter="location"]').show();
+        searchProperties();
+    });
+
+    // Search properties function
+    function searchProperties() {
+        $('#loadingIndicator').show();
+        $('#propertiesContainer').hide();
+
+        var searchData = {
+            sort_by: currentSort
+        };
+
+        if ($('#filterCategory').val()) {
+            searchData.category = $('#filterCategory').val();
+        }
+        if ($('#filterCity').val()) {
+            searchData.city = $('#filterCity').val();
+        }
+        if ($('#filterLocation').val()) {
+            searchData.location = $('#filterLocation').val();
+        }
+        if ($('#minPrice').val() && $('#minPrice').val() > 0) {
+            searchData.min_price = $('#minPrice').val();
+        }
+        if ($('#maxPrice').val() && $('#maxPrice').val() < maxPrice) {
+            searchData.max_price = $('#maxPrice').val();
+        }
+
+        $.ajax({
+            url: '<?php echo base_url("property_search/filter"); ?>',
+            type: 'POST',
+            data: searchData,
+            dataType: 'json',
+            success: function(response) {
+                $('#loadingIndicator').hide();
+                if (response.success && response.properties) {
+                    renderProperties(response.properties);
+                } else {
+                    $('#propertiesContainer').html('<div class="col-12 text-center py-5"><h4>No properties found</h4><p class="text-muted">Try adjusting your search filters</p></div>').show();
+                }
+            },
+            error: function() {
+                $('#loadingIndicator').hide();
+                $('#propertiesContainer').html('<div class="col-12 text-center py-5"><h4>Error loading properties</h4><p class="text-danger">Please try again</p></div>').show();
+            }
+        });
+    }
+
+    // Escape HTML function
+    function escapeHtml(text) {
+        if (!text) return '';
+        var map = {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+        };
+        return text.toString().replace(/[&<>"']/g, function(m) { return map[m]; });
+    }
+
+    // Render properties
+    function renderProperties(properties) {
+        var html = '';
+        if (properties.length === 0) {
+            html = '<div class="col-12 text-center py-5"><h4>No properties found</h4><p class="text-muted">Try adjusting your search filters</p></div>';
+        } else {
+            properties.forEach(function(property) {
+                var mainImage = property.main_image ? '<?php echo base_url(); ?>' + property.main_image : '<?php echo base_url("assets/images/property/10.jpg"); ?>';
+                var galleryImages = [];
+                var galleryCount = 0;
+                if (property.gallery) {
+                    try {
+                        var gallery = JSON.parse(property.gallery);
+                        if (Array.isArray(gallery)) {
+                            galleryImages = gallery;
+                            galleryCount = gallery.length;
+                        }
+                    } catch(e) {
+                        galleryCount = 0;
+                    }
+                }
+                
+                // Prepare all images for slider
+                var allImages = [mainImage];
+                if (galleryImages.length > 0) {
+                    galleryImages.forEach(function(img) {
+                        allImages.push('<?php echo base_url(); ?>' + img);
+                    });
+                }
+                
+                var description = property.description ? property.description.substring(0, 100) : '';
+                if (property.description && property.description.length > 100) {
+                    description += '...';
+                }
+                var createdDate = property.created_at ? new Date(property.created_at).toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'}) : '';
+                var propertyName = escapeHtml(property.name);
+                var truncatedName = propertyName.length > 30 ? propertyName.substring(0, 30) + '...' : propertyName;
+
+                html += '<div class="col-xl-4 col-md-6 grid-item wow fadeInUp">';
+                html += '<div class="property-box">';
+                html += '<div class="property-image">';
+                html += '<div class="property-slider color-1">';
+                allImages.forEach(function(img) {
+                    html += '<div>';
+                    html += '<a href="<?php echo base_url("property/"); ?>' + property.id + '">';
+                    html += '<img src="' + img + '" class="bg-img" alt="' + propertyName + '">';
+                    html += '</a>';
+                    html += '</div>';
+                });
+                html += '</div>';
+                html += '<div class="labels-left">';
+                html += '<div>';
+                html += '<span class="label label-shadow">' + escapeHtml(property.category.charAt(0).toUpperCase() + property.category.slice(1)) + '</span>';
+            
+                html += '</div>';
+                html += '</div>';
+                if (galleryCount > 0) {
+                    html += '<div class="seen-data"><i data-feather="camera"></i><span>' + (galleryCount + 1) + '</span></div>';
+                }
+                html += '<div class="overlay-property-box">';
+                html += '<a href="<?php echo base_url("property/"); ?>' + property.id + '" class="effect-round" data-bs-toggle="tooltip" data-bs-placement="left" title="View Details">';
+                html += '<i data-feather="eye"></i>';
+                html += '</a>';               
+                html += '</div>';
+                html += '</div>';
+                html += '<div class="property-details">';
+                html += '<span class="font-roboto">' + escapeHtml(property.city) + '</span>';
+                html += '<a href="<?php echo base_url("property/"); ?>' + property.id + '">';
+                html += '<h3 style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block;" title="' + propertyName + '">' + truncatedName + '</h3>';
+                html += '</a>';
+                html += '<h6 class="color-1">₹' + parseFloat(property.price).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + '</h6>';
+                html += '<p class="font-roboto">' + escapeHtml(description) + '</p>';
+                html += '<ul>';
+                html += '<li>Location : ' + escapeHtml(property.location) + '</li>';
+                if (property.type) {
+                    html += '<li>Type : ' + escapeHtml(property.type) + '</li>';
+                }
+                html += '</ul>';
+                html += '<div class="property-btn d-flex">';
+                html += '<span>' + createdDate + '</span>';
+                html += '<button type="button" class="btn btn-gradient btn-pill color-2 enquiry-btn" data-property-id="' + property.id + '" data-property-name="' + propertyName + '" data-bs-toggle="modal" data-bs-target="#enquiryModal">Enquiry</button>';
+                html += '</div>';
+                html += '</div>';
+                html += '</div>';
+                html += '</div>';
+            });
+        }
+        $('#propertiesContainer').html(html).show();
+        
+        // Wait for DOM to fully update
+        setTimeout(function() {
+            // Reinitialize feather icons
+            if (typeof feather !== 'undefined') {
+                feather.replace();
+            }
+            
+            // Reinitialize property slider - match settings from custom-slick.js
+            if (typeof $ !== 'undefined' && $.fn.slick) {
+                // First, unslick all existing property sliders in the container
+                $('#propertiesContainer .property-slider').each(function() {
+                    var $slider = $(this);
+                    if ($slider.hasClass('slick-initialized')) {
+                        try {
+                            $slider.slick('unslick');
+                        } catch(e) {
+                            // If unslick fails, remove slick classes manually
+                            $slider.removeClass('slick-initialized slick-slider');
+                            $slider.find('.slick-list, .slick-track').remove();
+                        }
+                    }
+                });
+                
+                // Now initialize all property sliders (only if they have more than 1 image)
+                $('#propertiesContainer .property-slider').each(function() {
+                    var $slider = $(this);
+                    var imageCount = $slider.find('div').length;
+                    
+                    // Ensure all slides have consistent height
+                    $slider.find('div').css({
+                        'height': '280px',
+                        'overflow': 'hidden'
+                    });
+                    $slider.find('img').css({
+                        'width': '100%',
+                        'height': '100%',
+                        'object-fit': 'cover',
+                        'object-position': 'center'
+                    });
+                    
+                    if (imageCount > 1) {
+                        try {
+                            $slider.slick({
+                                dots: true,
+                                infinite: true,
+                                speed: 500,
+                                arrows: true,
+                                slidesToShow: 1,
+                                slidesToScroll: 1,
+                                autoplay: true,
+                                autoplaySpeed: 3000,
+                                fade: false,
+                                cssEase: 'ease',
+                                adaptiveHeight: false
+                            });
+                        } catch(e) {
+                            console.log('Slider initialization error:', e);
+                        }
+                    } else if (imageCount === 1) {
+                        // For single image, ensure proper display
+                        $slider.find('div').css({
+                            'display': 'block',
+                            'width': '100%',
+                            'height': '280px'
+                        });
+                    }
+                });
+            }
+            
+            // Reinitialize enquiry button handlers
+            $('.enquiry-btn').off('click').on('click', function() {
+                var propertyId = $(this).data('property-id');
+                var propertyName = $(this).data('property-name');
+                $('#modal_property_id').val(propertyId);
+                $('#modal_property_name').val(propertyName);
+            });
+            
+            // Reinitialize tooltips
+            if (typeof bootstrap !== 'undefined' && bootstrap.Tooltip) {
+                var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+                tooltipTriggerList.map(function (tooltipTriggerEl) {
+                    return new bootstrap.Tooltip(tooltipTriggerEl);
+                });
+            }
+            
+            // Trigger WOW animations if available
+            if (typeof WOW !== 'undefined') {
+                new WOW().init();
+            }
+        }, 200);
+    }
+        });
+    }
+    initListingScript();
+})();
+</script>
+
+<!-- Enquiry Modal -->
+<div class="modal fade" id="enquiryModal" tabindex="-1" aria-labelledby="enquiryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="enquiryModalLabel">Property Enquiry</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="listingEnquiryForm">
+                    <input type="hidden" name="property_id" id="modal_property_id" value="">
+                    <div class="form-group mb-3">
+                        <label class="form-label">Property Name</label>
+                        <input type="text" class="form-control" id="modal_property_name" readonly>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="form-label">Your Name <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" name="name" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="form-label">Email Address <span class="text-danger">*</span></label>
+                        <input type="email" class="form-control" name="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" class="form-control" name="phone" placeholder="Enter your phone number">
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="form-label">Message <span class="text-danger">*</span></label>
+                        <textarea class="form-control" name="message" rows="4" placeholder="Enter your message" required></textarea>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-gradient color-2 btn-pill">Submit Enquiry</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Enquiry form handler for listing page
+(function() {
+    function initEnquiryScript() {
+        if (typeof jQuery === 'undefined') {
+            setTimeout(initEnquiryScript, 100);
+            return;
+        }
+        
+        jQuery(document).ready(function($) {
+            // Enquiry modal - Set property data when button is clicked (for static buttons)
+            $(document).on('click', '.enquiry-btn', function() {
+                var propertyId = $(this).data('property-id');
+                var propertyName = $(this).data('property-name');
+                $('#modal_property_id').val(propertyId);
+                $('#modal_property_name').val(propertyName);
+            });
+            
+            // Enquiry form submission
+            $('#listingEnquiryForm').on('submit', function(e) {
+                e.preventDefault();
+                var formData = $(this).serialize();
+                
+                $.ajax({
+                    url: '<?php echo base_url("enquiry/save"); ?>',
+                    type: 'POST',
+                    data: formData,
+                    dataType: 'json',
+                    success: function(response) {
+                        if (response.success) {
+                            alert('Enquiry sent successfully!');
+                            $('#listingEnquiryForm')[0].reset();
+                            $('#enquiryModal').modal('hide');
+                        } else {
+                            alert('Error: ' + (response.message || 'Failed to send enquiry'));
+                        }
+                    },
+                    error: function() {
+                        alert('Error sending enquiry. Please try again.');
+                    }
+                });
+            });
+        });
+    }
+    initEnquiryScript();
+})();
+</script>

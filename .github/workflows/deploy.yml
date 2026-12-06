@@ -25,4 +25,4 @@ jobs:
           # hPanel file manager: /domains/ananyahomes.com/public_html
           TARGET: /home/u221026474/domains/ananyahomes.com/public_html/
           ARGS: "-rlgoDzvc -i"
-          EXCLUDE: "/.git/, /.github/, /application/config/database.php, /tests/, /user_guide_src/"
+          EXCLUDE: "/.git/, /.github/, /tests/, /user_guide_src/"

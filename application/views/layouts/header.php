@@ -19,6 +19,22 @@
     $seo_image = (isset($og_image) && $og_image !== '') ? $og_image : 'https://ananyahomes.com/assets/images/logo/1.png';
     $seo_type = (isset($og_type) && $og_type !== '') ? $og_type : 'website';
     $seo_robots = (isset($robots_meta) && $robots_meta !== '') ? $robots_meta : 'index, follow';
+    $area_served = array(array('@type' => 'City', 'name' => 'Coimbatore'));
+    if (function_exists('get_instance')) {
+        $seo_ci = get_instance();
+        if (is_object($seo_ci) && isset($seo_ci->load)) {
+            $seo_ci->load->model('Location_model');
+            $seo_locations = $seo_ci->Location_model->get_locations_with_property_count(0);
+            if (is_array($seo_locations)) {
+                foreach ($seo_locations as $seo_location) {
+                    $seo_area = isset($seo_location->location) ? trim((string) $seo_location->location) : '';
+                    if ($seo_area !== '' && strcasecmp($seo_area, 'Coimbatore') !== 0) {
+                        $area_served[] = array('@type' => 'Place', 'name' => $seo_area . ', Coimbatore');
+                    }
+                }
+            }
+        }
+    }
     $seo_jsonld = array(
         '@context' => 'https://schema.org',
         '@type' => array('RealEstateAgent', 'LocalBusiness', 'Organization'),
@@ -34,7 +50,7 @@
             'postalCode' => '641107',
             'addressCountry' => 'IN',
         ),
-        'areaServed' => 'Coimbatore',
+        'areaServed' => $area_served,
         'geo' => array(
             '@type' => 'GeoCoordinates',
             'latitude' => 11.16980218900389,
@@ -60,13 +76,38 @@
     <meta name="twitter:description" content="<?php echo htmlspecialchars($seo_description, ENT_QUOTES, 'UTF-8'); ?>">
     <meta name="twitter:image" content="<?php echo htmlspecialchars($seo_image, ENT_QUOTES, 'UTF-8'); ?>">
     <script type="application/ld+json"><?php echo json_encode($seo_jsonld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE); ?></script>
+    <?php if (!empty($breadcrumbs) && is_array($breadcrumbs)):
+        $breadcrumb_items = array();
+        $breadcrumb_position = 1;
+        foreach ($breadcrumbs as $breadcrumb) {
+            if (empty($breadcrumb['name']) || empty($breadcrumb['url'])) {
+                continue;
+            }
+            $breadcrumb_items[] = array(
+                '@type' => 'ListItem',
+                'position' => $breadcrumb_position++,
+                'name' => $breadcrumb['name'],
+                'item' => $breadcrumb['url'],
+            );
+        }
+        if ($breadcrumb_items):
+            $breadcrumb_jsonld = array(
+                '@context' => 'https://schema.org',
+                '@type' => 'BreadcrumbList',
+                'itemListElement' => $breadcrumb_items,
+            );
+    ?>
+    <script type="application/ld+json"><?php echo json_encode($breadcrumb_jsonld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE); ?></script>
+    <?php endif; endif; ?>
     <link rel="icon" href="<?php echo base_url('assets/images/favicon.png'); ?>" type="image/x-icon" />
     <title><?php echo htmlspecialchars($seo_title, ENT_QUOTES, 'UTF-8'); ?></title>
 
     <!--Google font-->
-    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,400i,500,500i,600,600i,700,700i,800,800i" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,400i,500,500i,600,600i,700,700i,800,800i&amp;display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Roboto:400,400i,500,500i,700,700i&amp;display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Rubik:400,400i,500,500i,700,700i" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Rubik:400,400i,500,500i,700,700i&amp;display=swap" rel="stylesheet">
 
     <!-- range slider css -->
     <link rel="stylesheet" type="text/css" href="<?php echo base_url('assets/css/jquery-ui.css'); ?>">
@@ -134,7 +175,7 @@
                     <div class="menu">
                         <div class="brand-logo">
                             <a href="<?php echo base_url(); ?>">
-                                <img src="<?php echo base_url('assets/images/logo/1.png'); ?>" alt="Ananya Homes" class="img-fluid">
+                                <img src="<?php echo base_url('assets/images/logo/1.png'); ?>" alt="Ananya Homes" class="img-fluid" width="162" height="80">
                             </a>
                         </div>
                         <nav>

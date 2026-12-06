@@ -224,8 +224,7 @@
     <script src="<?php echo base_url('assets/js/wow.min.js'); ?>"></script>
 
     <!-- typed js -->
-    <script src="<?php echo base_url('assets/js/typed.min.js'); ?>"></script>
-    <script src="<?php echo base_url('assets/js/typed2.js'); ?>"></script>
+    <script src="<?php echo base_url('assets/js/typed.min.js'); ?>" defer></script>
 
     <!-- slick js -->
     <script src="<?php echo base_url('assets/js/slick.js'); ?>"></script>
@@ -235,17 +234,11 @@
     <!-- notify js -->
     <script src="<?php echo base_url('assets/js/bootstrap-notify.min.js'); ?>"></script>
 
-    <!-- fancy slider js -->
-    <script src="<?php echo base_url('assets/js/fancy-slider.js'); ?>"></script>
-
     <!-- Template js-->
     <script src="<?php echo base_url('assets/js/script.js'); ?>"></script>
-    
-    <!-- Customizer js-->
-    <script src="<?php echo base_url('assets/js/customizer.js'); ?>"></script>
 
-    <!-- Color-picker js-->
-    <script src="<?php echo base_url('assets/js/color/layout5.js'); ?>"></script>
+    <!-- Color theme and scroll animations. The template customizer is not on these pages. -->
+    <script src="<?php echo base_url('assets/js/color/layout5.js'); ?>" defer></script>
 
     <!-- Ensure floating buttons are visible -->
     <script>

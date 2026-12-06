@@ -1,14 +1,15 @@
   <!-- breadcrumb start -->
   <section class="breadcrumb-section p-0">
-        <img src="<?php echo base_url('assets/images/inner-background.jpg'); ?>" class="bg-img img-fluid" alt="Ananya Homes property listings">
+        <img src="<?php echo base_url('assets/images/inner-background.jpg'); ?>" class="bg-img img-fluid" alt="Ananya Homes property listings" width="1920" height="1082">
         <div class="container">
             <div class="breadcrumb-content">
                 <div>
-                    <h1>Property Listing</h1>
+                    <h1>Plots for Sale in Coimbatore | DTCP Approved Plots &amp; Villas</h1>
+                    <p class="mb-2"><a href="<?php echo base_url('blog'); ?>" style="color: rgba(255,255,255,0.9);">Read the blog</a></p>
                     <nav aria-label="breadcrumb" class="theme-breadcrumb">
                         <ol class="breadcrumb">
                             <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>">Home</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Property Listing</li>
+                            <li class="breadcrumb-item active" aria-current="page">Plots for Sale in Coimbatore</li>
                         </ol>
                     </nav>
                 </div>
@@ -536,6 +537,7 @@
     <!-- property grid start -->
     <section class="property-section">
         <div class="container">
+            <p class="font-roboto pt-4 mb-0">Ananya Homes has plots for sale in Coimbatore, including land for sale in Coimbatore and villa plots in Coimbatore. The listings below are the projects currently published on this site.</p>
             <div class="row ratio_55">
                 <div class="col-12 property-grid-3">
                     <div class="filter-panel tab-top-panel">
@@ -681,7 +683,7 @@
                                                 <?php foreach($all_images as $img): ?>
                                                 <div>
                                                     <a href="<?php echo base_url('property/' . $property->id); ?>">
-                                                        <img src="<?php echo $img; ?>" class="bg-img" alt="<?php echo htmlspecialchars($property->name); ?>">
+                                                        <img src="<?php echo $img; ?>" class="bg-img" alt="<?php echo htmlspecialchars($property->name); ?>" width="800" height="600" loading="lazy">
                                                     </a>
                                                 </div>
                                                 <?php endforeach; ?>
@@ -1012,7 +1014,7 @@
                 allImages.forEach(function(img) {
                     html += '<div>';
                     html += '<a href="<?php echo base_url("property/"); ?>' + property.id + '">';
-                    html += '<img src="' + img + '" class="bg-img" alt="' + propertyName + '">';
+                    html += '<img src="' + img + '" class="bg-img" alt="' + propertyName + '" width="800" height="600" loading="lazy">';
                     html += '</a>';
                     html += '</div>';
                 });

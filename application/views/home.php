@@ -201,9 +201,21 @@ header.header-1 .sidebar-bar {
     line-height: 1.2;
 }
 
-.home-section.layout-5 .home-content h1 .typed {
+.home-section.layout-5 .home-content h1 .typed,
+.home-section.layout-5 .home-content .hero-typed .typed {
     color: var(--theme-default, #ff6b6b);
     font-weight: 700;
+}
+
+.home-section.layout-5 .home-content .hero-typed {
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-top: -8px;
+    margin-bottom: 20px;
+    max-width: none;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
 }
 
 .home-section.layout-5 .home-content p {
@@ -443,10 +455,11 @@ header.header-1 .sidebar-bar {
                             <div>
                                 
                                 <h6>LOOKING FOR THE RIGHT PROPERTY ? </h6>
-                                <h1>Prime  <span class="typed"></span></h1>
+                                <h1>Plots and Villas in Coimbatore</h1>
+                                <p class="hero-typed" aria-hidden="true">Prime <span class="typed"></span></p>
                                 <div class="row">
                                     <div class="col-xl-8">
-                                        <p>We help you discover premium plots, villas, and investment properties in prime locations with complete transparency, expert guidance, and end-to-end support for a smooth buying experience.</p>
+                                        <p>Ananya Homes offers real estate in Coimbatore: premium plots, villas, and investment properties in prime locations, with complete transparency, expert guidance, and end-to-end support. <a href="<?php echo base_url('blog'); ?>">Read the Ananya Homes blog</a>.</p>
                                 </div>
                                 </div>
                                 <a href="<?php echo base_url('listing'); ?>" type="button" class="btn btn-lg btn-gradient btn-pill color-2">Explore Properties  </a>
@@ -581,7 +594,7 @@ header.header-1 .sidebar-bar {
                             <!-- Same design for all items with image background - Clickable to go to listing page -->
                             <a href="<?php echo base_url('listing?location=' . urlencode($location_name)); ?>" class="find-cities-link">
                                 <div class="find-cities bg-size wow fadeInUp" <?php echo $delay_attr; ?>>
-                                    <img src="<?php echo $location_image; ?>" class="bg-img" alt="<?php echo $location_name; ?>">
+                                    <img src="<?php echo $location_image; ?>" class="bg-img" alt="<?php echo $location_name; ?>" width="800" height="600" loading="lazy">
                                     <div class="citi-overlay1">
                                         <div>
                                             <!-- Overlay content can be kept for hover effect if needed -->
@@ -603,7 +616,7 @@ header.header-1 .sidebar-bar {
                         <!-- Fallback static content if no locations found -->
                         <div class="col-xl-3 col-lg-4 col-md-5 col-sm-6">
                             <div class="find-cities bg-size wow fadeInUp">
-                                <img src="<?php echo base_url('assets/images/property/8.jpg'); ?>" class="bg-img" alt="">
+                                <img src="<?php echo base_url('assets/images/property/8.jpg'); ?>" class="bg-img" alt="Property location" width="700" height="397" loading="lazy">
                                 <div class="citi-overlay">
                                     <div>
                                         <!-- Overlay content -->
@@ -664,7 +677,7 @@ header.header-1 .sidebar-bar {
                                             <div class="property-slider color-1">
                                                 <?php foreach($all_images as $img): ?>
                                                 <a href="<?php echo base_url('property/' . $property->id); ?>">
-                                                    <img src="<?php echo $img; ?>" class="bg-img" alt="<?php echo htmlspecialchars($property->name); ?>">
+                                                    <img src="<?php echo $img; ?>" class="bg-img" alt="<?php echo htmlspecialchars($property->name); ?>" width="800" height="600" loading="lazy">
                                                 </a>
                                                 <?php endforeach; ?>
                                             </div>
@@ -784,10 +797,10 @@ header.header-1 .sidebar-bar {
                                                 </h6>
                                                 <p class="font-roboto"><?php echo substr(strip_tags($featured_property->description), 0, 150); ?><?php echo strlen($featured_property->description) > 150 ? '...' : ''; ?></p>
                                                 <ul>
-                                                    <li><img src="<?php echo base_url('assets/images/svg/icon/double-bed.svg'); ?>" class="img-fluid" alt="">Location : <?php echo htmlspecialchars($featured_property->location); ?></li>
-                                                    <li><img src="<?php echo base_url('assets/images/svg/icon/bathroom.svg'); ?>" class="img-fluid" alt="">City : <?php echo htmlspecialchars($featured_property->city); ?></li>
+                                                    <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Location : <?php echo htmlspecialchars($featured_property->location); ?></li>
+                                                    <li><i class="fas fa-city" aria-hidden="true"></i> City : <?php echo htmlspecialchars($featured_property->city); ?></li>
                                                     <?php if($featured_property->type): ?>
-                                                    <li><img src="<?php echo base_url('assets/images/svg/icon/square-ruler-tool.svg'); ?>" class="img-fluid ruler-tool" alt="">Type : <?php echo htmlspecialchars($featured_property->type); ?></li>
+                                                    <li><i class="fas fa-home" aria-hidden="true"></i> Type : <?php echo htmlspecialchars($featured_property->type); ?></li>
                                                     <?php endif; ?>
                                                 </ul>
                                               
@@ -810,12 +823,12 @@ header.header-1 .sidebar-bar {
                                                     }
                                                 }
                                                 ?>
-                                                <img src="<?php echo $featured_image; ?>" class="bg-img" alt="<?php echo htmlspecialchars($featured_property->name); ?>">
+                                                <img src="<?php echo $featured_image; ?>" class="bg-img" alt="<?php echo htmlspecialchars($featured_property->name); ?>" width="800" height="600" loading="lazy">
                                             </a>
                                             <h4><?php echo $featured_property->type ? strtoupper($featured_property->type) : 'PROPERTY'; ?></h4>
                                             <span class="box-color"></span>
                                             <span class="signature">
-                                                <img src="<?php echo base_url('assets/images/signature/1.png'); ?>" alt="">
+                                                <img src="<?php echo base_url('assets/images/signature/1.png'); ?>" alt="Ananya Homes" width="228" height="151" loading="lazy">
                                             </span>
                                             <span class="label label-white label-lg color-1">Featured</span>
                                         </div>
@@ -871,14 +884,14 @@ header.header-1 .sidebar-bar {
                         <div>
                             <div class="client-slider light-bg">
                                 <ul class="user-list">
-                                    <li><img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt=""></li>
+                                    <li><img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy"></li>
                                     <li>
-                                        <img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="">
+                                        <img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy">
                                         <div class="heart-bg">
                                         </div>
-                                        <img src="<?php echo base_url('assets/images/testimonial/heart.png'); ?>" alt="" class="heart-icon">
+                                        <img src="<?php echo base_url('assets/images/testimonial/heart.png'); ?>" alt="" class="heart-icon" width="23" height="20">
                                     </li>
-                                    <li><img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt=""></li>
+                                    <li><img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy"></li>
                                 </ul>
                                 <p>Working with Ananya Homes has been an excellent experience from start to finish. Their team made everything clear and simple, and they supported us at every step. We felt confident in our decision — especially with the project quality, layout planning, and attention to detail.</p>
                                 <h6>Plot Buyer</h6>
@@ -889,20 +902,20 @@ header.header-1 .sidebar-bar {
                                     <li><i class="fas fa-star"></i></li>
                                     <li><i class="fas fa-star"></i></li>
                                 </ul>
-                                <a href="agent-profile.html"><span class="label label-white label-lg label-pill"><span class="gradient-1">R. Anand Kumar</span></span></a>
+                                <a href="<?php echo base_url('contact'); ?>"><span class="label label-white label-lg label-pill"><span class="gradient-1">R. Anand Kumar</span></span></a>
                             </div>
                         </div>
                         <div>
                             <div class="client-slider light-bg">
                                 <ul class="user-list">
-                                    <li><img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt=""></li>
+                                    <li><img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy"></li>
                                     <li>
-                                        <img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="">
+                                        <img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy">
                                         <div class="heart-bg">
                                         </div>
-                                        <img src="<?php echo base_url('assets/images/testimonial/heart.png'); ?>" alt="" class="heart-icon">
+                                        <img src="<?php echo base_url('assets/images/testimonial/heart.png'); ?>" alt="" class="heart-icon" width="23" height="20">
                                     </li>
-                                    <li><img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt=""></li>
+                                    <li><img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy"></li>
                                 </ul>
                                 <p>I'm truly impressed with the service from Ananya Homes. They guided us with complete transparency, kept us updated, and made the whole process stress-free. The location and planning of the plotted development were better than we expected.</p>
                                 <h6>Home Builder</h6>
@@ -913,20 +926,20 @@ header.header-1 .sidebar-bar {
                                     <li><i class="fas fa-star"></i></li>
                                     <li><i class="fas fa-star"></i></li>
                                 </ul>
-                                <a href="agent-profile.html"><span class="label label-white label-lg label-pill"><span class="gradient-1">S. Kavitha</span></span></a>
+                                <a href="<?php echo base_url('contact'); ?>"><span class="label label-white label-lg label-pill"><span class="gradient-1">S. Kavitha</span></span></a>
                             </div>
                         </div>
                         <div>
                             <div class="client-slider light-bg">
                                 <ul class="user-list">
-                                    <li><img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt=""></li>
+                                    <li><img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy"></li>
                                     <li>
-                                        <img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="">
+                                        <img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy">
                                         <div class="heart-bg">
                                         </div>
-                                        <img src="<?php echo base_url('assets/images/testimonial/heart.png'); ?>" alt="" class="heart-icon">
+                                        <img src="<?php echo base_url('assets/images/testimonial/heart.png'); ?>" alt="" class="heart-icon" width="23" height="20">
                                     </li>
-                                    <li><img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt=""></li>
+                                    <li><img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy"></li>
                                 </ul>
                                 <p>Ananya Homes made buying land a smooth and trustworthy experience. They helped us choose the right plot, explained approvals clearly, and ensured nothing was left unclear. I highly recommend them for anyone looking to invest or build.</p>
                                 <h6>Investor</h6>
@@ -937,20 +950,20 @@ header.header-1 .sidebar-bar {
                                     <li><i class="fas fa-star"></i></li>
                                     <li><i class="fas fa-star"></i></li>
                                 </ul>
-                                <a href="agent-profile.html"><span class="label label-white label-lg label-pill"><span class="gradient-1">K. Naveen</span></span></a>
+                                <a href="<?php echo base_url('contact'); ?>"><span class="label label-white label-lg label-pill"><span class="gradient-1">K. Naveen</span></span></a>
                             </div>
                         </div>
                         <div>
                             <div class="client-slider light-bg">
                                 <ul class="user-list">
-                                    <li><img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt=""></li>
+                                    <li><img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy"></li>
                                     <li>
-                                        <img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="">
+                                        <img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy">
                                         <div class="heart-bg">
                                         </div>
-                                        <img src="<?php echo base_url('assets/images/testimonial/heart.png'); ?>" alt="" class="heart-icon">
+                                        <img src="<?php echo base_url('assets/images/testimonial/heart.png'); ?>" alt="" class="heart-icon" width="23" height="20">
                                     </li>
-                                    <li><img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt=""></li>
+                                    <li><img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy"></li>
                                 </ul>
                                 <p>From the first enquiry to the final booking, Ananya Homes was professional and responsive. Their team answered all our questions, arranged site visits, and made sure we felt secure about our purchase. We're very satisfied with the service.</p>
                                 <h6>Plot Owner</h6>
@@ -961,20 +974,20 @@ header.header-1 .sidebar-bar {
                                     <li><i class="fas fa-star"></i></li>
                                     <li><i class="fas fa-star"></i></li>
                                 </ul>
-                                <a href="agent-profile.html"><span class="label label-white label-lg label-pill"><span class="gradient-1">M. Anitha</span></span></a>
+                                <a href="<?php echo base_url('contact'); ?>"><span class="label label-white label-lg label-pill"><span class="gradient-1">M. Anitha</span></span></a>
                             </div>
                         </div>
                         <div>
                             <div class="client-slider light-bg">
                                 <ul class="user-list">
-                                    <li><img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt=""></li>
+                                    <li><img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy"></li>
                                     <li>
-                                        <img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="">
+                                        <img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy">
                                         <div class="heart-bg">
                                         </div>
-                                        <img src="<?php echo base_url('assets/images/testimonial/heart.png'); ?>" alt="" class="heart-icon">
+                                        <img src="<?php echo base_url('assets/images/testimonial/heart.png'); ?>" alt="" class="heart-icon" width="23" height="20">
                                     </li>
-                                    <li><img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt=""></li>
+                                    <li><img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy"></li>
                                 </ul>
                                 <p>Thank you, Ananya Homes, for providing such friendly and reliable support. Their team genuinely listened to our needs and helped us find the perfect location. The development quality and neighbourhood surroundings exceeded our expectations.</p>
                                 <h6>Plot Buyer</h6>
@@ -985,7 +998,7 @@ header.header-1 .sidebar-bar {
                                     <li><i class="fas fa-star"></i></li>
                                     <li><i class="fas fa-star"></i></li>
                                 </ul>
-                                <a href="agent-profile.html"><span class="label label-white label-lg label-pill"><span class="gradient-1">P. Sathish</span></span></a>
+                                <a href="<?php echo base_url('contact'); ?>"><span class="label label-white label-lg label-pill"><span class="gradient-1">P. Sathish</span></span></a>
                             </div>
                         </div>
                     </div>
@@ -994,6 +1007,46 @@ header.header-1 .sidebar-bar {
         </div>
     </section>
     <!-- testimonial section end -->
+    <script type="application/ld+json"><?php
+        echo json_encode(array(
+            '@context' => 'https://schema.org',
+            '@type' => 'RealEstateAgent',
+            'name' => 'Ananya Homes',
+            'url' => 'https://ananyahomes.com/',
+            'review' => array(
+                array(
+                    '@type' => 'Review',
+                    'author' => array('@type' => 'Person', 'name' => 'R. Anand Kumar'),
+                    'reviewBody' => 'Working with Ananya Homes has been an excellent experience from start to finish. Their team made everything clear and simple, and they supported us at every step. We felt confident in our decision — especially with the project quality, layout planning, and attention to detail.',
+                    'reviewRating' => array('@type' => 'Rating', 'ratingValue' => '5', 'bestRating' => '5'),
+                ),
+                array(
+                    '@type' => 'Review',
+                    'author' => array('@type' => 'Person', 'name' => 'S. Kavitha'),
+                    'reviewBody' => 'I\'m truly impressed with the service from Ananya Homes. They guided us with complete transparency, kept us updated, and made the whole process stress-free. The location and planning of the plotted development were better than we expected.',
+                    'reviewRating' => array('@type' => 'Rating', 'ratingValue' => '5', 'bestRating' => '5'),
+                ),
+                array(
+                    '@type' => 'Review',
+                    'author' => array('@type' => 'Person', 'name' => 'K. Naveen'),
+                    'reviewBody' => 'Ananya Homes made buying land a smooth and trustworthy experience. They helped us choose the right plot, explained approvals clearly, and ensured nothing was left unclear. I highly recommend them for anyone looking to invest or build.',
+                    'reviewRating' => array('@type' => 'Rating', 'ratingValue' => '5', 'bestRating' => '5'),
+                ),
+                array(
+                    '@type' => 'Review',
+                    'author' => array('@type' => 'Person', 'name' => 'M. Anitha'),
+                    'reviewBody' => 'From the first enquiry to the final booking, Ananya Homes was professional and responsive. Their team answered all our questions, arranged site visits, and made sure we felt secure about our purchase. We\'re very satisfied with the service.',
+                    'reviewRating' => array('@type' => 'Rating', 'ratingValue' => '5', 'bestRating' => '5'),
+                ),
+                array(
+                    '@type' => 'Review',
+                    'author' => array('@type' => 'Person', 'name' => 'P. Sathish'),
+                    'reviewBody' => 'Thank you, Ananya Homes, for providing such friendly and reliable support. Their team genuinely listened to our needs and helped us find the perfect location. The development quality and neighbourhood surroundings exceeded our expectations.',
+                    'reviewRating' => array('@type' => 'Rating', 'ratingValue' => '5', 'bestRating' => '5'),
+                ),
+            ),
+        ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+    ?></script>
 
 
 
@@ -1012,7 +1065,7 @@ header.header-1 .sidebar-bar {
                             <div class="offer-wrapper">
                                 <div class="media">
                                     <div class="offer-icon">
-                                        <img src="<?php echo base_url('assets/images/others/icon-1.png'); ?>" alt="">
+                                        <img src="<?php echo base_url('assets/images/others/icon-1.png'); ?>" alt="Ananya Homes" width="66" height="66" loading="lazy">
                                     </div>
                                     <div class="media-body">
                                         <h6>ANANYA HOMES</h6>
@@ -1026,7 +1079,7 @@ header.header-1 .sidebar-bar {
                             <div class="offer-wrapper">
                                 <div class="media">
                                     <div class="offer-icon">
-                                        <img src="<?php echo base_url('assets/images/others/icon-2.png'); ?>" alt="">
+                                        <img src="<?php echo base_url('assets/images/others/icon-2.png'); ?>" alt="Ananya Homes" width="64" height="64" loading="lazy">
                                     </div>
                                     <div class="media-body">
                                         <h6>ANANYA HOMES</h6>
@@ -1058,12 +1111,12 @@ header.header-1 .sidebar-bar {
                     <div class="slide-1 brand-slider">
                         <div>
                             <a href="javascript:void(0)" class="logo-box">
-                                <img src="<?php echo base_url('assets/images/brand/1.png'); ?>" alt="" class="img-fluid">
+                                <img src="<?php echo base_url('assets/images/brand/1.png'); ?>" alt="" class="img-fluid" width="224" height="67" loading="lazy">
                             </a>
                         </div>
                         <div>
                             <a href="javascript:void(0)" class="logo-box">
-                                <img src="<?php echo base_url('assets/images/brand/2.png'); ?>" alt="" class="img-fluid">
+                                <img src="<?php echo base_url('assets/images/brand/2.png'); ?>" alt="" class="img-fluid" width="224" height="67" loading="lazy">
                             </a>
                         </div>                      
                     </div>

@@ -1,6 +1,6 @@
 <!-- breadcrumb start -->
 <section class="breadcrumb-section p-0 effect-cls">
-        <img src="<?php echo base_url('assets/images/new_banner/about.png'); ?>" class="bg-img img-fluid" alt="About Ananya Homes">
+        <img src="<?php echo base_url('assets/images/new_banner/about.png'); ?>" class="bg-img img-fluid" alt="About Ananya Homes" width="1350" height="483">
         <div class="container">
             <div class="breadcrumb-content">
                 <div class="text-dark">
@@ -31,11 +31,11 @@
                             <div class="col-xl-5 col-lg-3">
                                 <div class="about-image">
                                     <div class="img-box side-left">
-                                        <img src="<?php echo base_url('assets/images/new_banner/about1.png'); ?>" class="img-fluid" alt="Ananya Homes residential property">
+                                        <img src="<?php echo base_url('assets/images/new_banner/about1.png'); ?>" class="img-fluid" alt="Ananya Homes residential property" width="1000" height="668" loading="lazy">
                                         <div class="side-effect"></div>
                                     </div>
                                     <div class="img-box img-abs side-right">
-                                        <img src="<?php echo base_url('assets/images/new_banner/about2.png'); ?>" class="img-fluid" alt="Ananya Homes home">
+                                        <img src="<?php echo base_url('assets/images/new_banner/about2.png'); ?>" class="img-fluid" alt="Ananya Homes home" width="1000" height="668" loading="lazy">
                                         <div class="side-effect"></div>
                                     </div>
                                 </div>
@@ -351,7 +351,7 @@
                                         <p>Working with Ananya Homes has been an excellent experience from start to finish. Their team made everything clear and simple, and they supported us at every step. We felt confident in our decision — especially with the project quality, layout planning, and attention to detail.</p>
                                     </div>
                                     <div class="media">
-                                        <img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="">
+                                        <img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy">
                                         <div class="media-body">
                                             <h3>R. Anand Kumar</h3>
                                             <span>Plot Buyer</span>
@@ -367,7 +367,7 @@
                                         <p>I'm truly impressed with the service from Ananya Homes. They guided us with complete transparency, kept us updated, and made the whole process stress-free. The location and planning of the plotted development were better than we expected.</p>
                                     </div>
                                     <div class="media">
-                                        <img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="">
+                                        <img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy">
                                         <div class="media-body">
                                             <h3>S. Kavitha</h3>
                                             <span>Home Builder</span>
@@ -383,7 +383,7 @@
                                         <p>Ananya Homes made buying land a smooth and trustworthy experience. They helped us choose the right plot, explained approvals clearly, and ensured nothing was left unclear. I highly recommend them for anyone looking to invest or build.</p>
                                     </div>
                                     <div class="media">
-                                        <img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="">
+                                        <img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy">
                                         <div class="media-body">
                                             <h3>K. Naveen</h3>
                                             <span>Investor</span>
@@ -399,7 +399,7 @@
                                         <p>From the first enquiry to the final booking, Ananya Homes was professional and responsive. Their team answered all our questions, arranged site visits, and made sure we felt secure about our purchase. We're very satisfied with the service.</p>
                                     </div>
                                     <div class="media">
-                                        <img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="">
+                                        <img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy">
                                         <div class="media-body">
                                             <h3>M. Anitha</h3>
                                             <span>Plot Owner</span>
@@ -415,7 +415,7 @@
                                         <p>Thank you, Ananya Homes, for providing such friendly and reliable support. Their team genuinely listened to our needs and helped us find the perfect location. The development quality and neighbourhood surroundings exceeded our expectations.</p>
                                     </div>
                                     <div class="media">
-                                        <img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="">
+                                        <img src="<?php echo base_url('assets/images/avatar/general.jpg'); ?>" alt="Ananya Homes client" width="300" height="300" loading="lazy">
                                         <div class="media-body">
                                             <h3>P. Sathish</h3>
                                             <span>Plot Buyer</span>
@@ -440,6 +440,7 @@
                         <h2>Let's Build Your Future Together</h2>
                         <p class="font-roboto">Whether you're buying your first home, investing for growth, or searching for the perfect villa, Ananya Homes is your trusted partner in property.</p>
                         <p class="font-roboto"><strong>Welcome to your new beginning. Welcome home.</strong></p>
+                        <p class="font-roboto"><a href="<?php echo base_url('blog'); ?>">Read the Ananya Homes blog</a></p>
                     </div>
                     <div class="blog-2 blog-grid">
                         <?php if(empty($latest_blogs)): ?>

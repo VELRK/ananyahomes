@@ -1,6 +1,6 @@
 <!-- breadcrumb start -->
 <section class="breadcrumb-section p-0">
-    <img src="<?php echo base_url('assets/images/inner-background.jpg'); ?>" class="bg-img img-fluid" alt="">
+    <img src="<?php echo base_url('assets/images/inner-background.jpg'); ?>" class="bg-img img-fluid" alt="<?php echo htmlspecialchars($property->name); ?>" width="1920" height="1082">
     <div class="container">
         <div class="breadcrumb-content">
             <div>
@@ -268,7 +268,7 @@
                                 <?php if($property->floorplan): ?>
                                 <div class="tab-pane fade page-section" id="floor_plan">
                                     <h4 class="content-title">Floor plan</h4>
-                                    <img src="<?php echo base_url($property->floorplan); ?>" alt="Floor Plan" class="img-fluid">
+                                    <img src="<?php echo base_url($property->floorplan); ?>" alt="<?php echo htmlspecialchars($property->name); ?> floor plan" class="img-fluid" loading="lazy">
                                 </div>
                                 <?php endif; ?>
                                 <div class="tab-pane fade page-section" id="location-map">
@@ -304,6 +304,7 @@
                                         <textarea placeholder="Message" class="form-control" name="message" rows="3" required></textarea>
                                     </div>
                                     <button type="submit" class="btn btn-gradient color-2 btn-block btn-pill">Submit Enquiry</button>
+                                    <p class="mt-3 mb-0 font-roboto"><a href="<?php echo base_url('listing'); ?>">Back to listings</a><br><a href="<?php echo base_url('contact'); ?>">Contact Ananya Homes</a><br><a href="<?php echo base_url('blog'); ?>">Read the blog</a></p>
                                 </form>
                             </div>
                         </div>

@@ -24,10 +24,11 @@ class Welcome extends CI_Controller {
 		$this->load->model('Property_model');
 		$this->load->model('Location_model');
 		
-		$data['title'] = 'Ananya Homes | Plots and Villas in Coimbatore';
-		$data['meta_description'] = 'Discover premium plots, villas, and investment properties in prime Coimbatore locations with Ananya Homes. Verified projects and expert guidance.';
+		$data['title'] = 'Real Estate in Coimbatore | Ananya Homes';
+		$data['meta_description'] = 'Ananya Homes offers real estate in Coimbatore: plots for sale, villas, and investment properties, with verified projects and expert guidance.';
 		$data['canonical_path'] = '';
 		$data['og_type'] = 'website';
+		$data['breadcrumbs'] = $this->breadcrumb_trail(array());
 		$data['banners'] = $this->Banner_model->get_active();
 		$data['cities_with_counts'] = $this->Property_model->get_cities_with_property_count(6);
 		$data['locations_with_counts'] = $this->Location_model->get_locations_with_property_count(6);
@@ -49,6 +50,9 @@ class Welcome extends CI_Controller {
 		$data['meta_description'] = 'Ananya Homes is a Coimbatore real estate company offering residential properties in prime locations, built around quality, trust, and lasting value.';
 		$data['canonical_path'] = 'about';
 		$data['og_type'] = 'website';
+		$data['breadcrumbs'] = $this->breadcrumb_trail(array(
+			array('name' => 'About Us', 'url' => 'https://ananyahomes.com/about'),
+		));
 		// Get latest 3 blogs
 		$all_blogs = $this->Blog_model->get_all('active');
 		$data['latest_blogs'] = array_slice($all_blogs, 0, 3);
@@ -63,10 +67,13 @@ class Welcome extends CI_Controller {
 		$this->load->model('City_model');
 		$this->load->model('Location_model');
 		
-		$data['title'] = 'Property Listings | Ananya Homes';
-		$data['meta_description'] = 'Browse Ananya Homes property listings, including plots and villas across Coimbatore and nearby locations.';
+		$data['title'] = 'Plots for Sale in Coimbatore | DTCP Approved Plots & Villas';
+		$data['meta_description'] = 'Plots for sale in Coimbatore, land for sale in Coimbatore, and villa plots in Coimbatore from Ananya Homes.';
 		$data['canonical_path'] = 'listing';
 		$data['og_type'] = 'website';
+		$data['breadcrumbs'] = $this->breadcrumb_trail(array(
+			array('name' => 'Plots for Sale in Coimbatore', 'url' => 'https://ananyahomes.com/listing'),
+		));
 		$data['categories'] = $this->Property_model->get_categories();
 		$data['cities'] = $this->City_model->get_all('active');
 		$data['locations'] = $this->Location_model->get_all('active');
@@ -80,10 +87,13 @@ class Welcome extends CI_Controller {
 	public function blog()
 	{
 		$this->load->model('Blog_model');
-		$data['title'] = 'Blog | Ananya Homes';
+		$data['title'] = 'Coimbatore Real Estate Guides | Ananya Homes';
 		$data['meta_description'] = 'Read the Ananya Homes blog for updates on residential plots, villas, and buying property in Coimbatore.';
 		$data['canonical_path'] = 'blog';
 		$data['og_type'] = 'website';
+		$data['breadcrumbs'] = $this->breadcrumb_trail(array(
+			array('name' => 'Blog', 'url' => 'https://ananyahomes.com/blog'),
+		));
 		$data['blogs'] = $this->Blog_model->get_all('active');
 		$this->load->view('layouts/header', $data);
 		$this->load->view('blog', $data);
@@ -120,6 +130,10 @@ class Welcome extends CI_Controller {
 		);
 		$data['canonical_path'] = 'blog/' . $blog->id;
 		$data['og_type'] = 'article';
+		$data['breadcrumbs'] = $this->breadcrumb_trail(array(
+			array('name' => 'Blog', 'url' => 'https://ananyahomes.com/blog'),
+			array('name' => $blog->name, 'url' => 'https://ananyahomes.com/blog/' . $blog->id),
+		));
 		$data['og_image'] = $this->blog_share_image($blog);
 		$data['blog'] = $blog;
 		$data['recent_blogs'] = $recent_blogs;
@@ -135,6 +149,9 @@ class Welcome extends CI_Controller {
 		$data['meta_description'] = 'Contact Ananya Homes at Dheeran Arcade, Sathy Road, Ganesapuram, Coimbatore 641107, or email ananyahomes112@gmail.com.';
 		$data['canonical_path'] = 'contact';
 		$data['og_type'] = 'website';
+		$data['breadcrumbs'] = $this->breadcrumb_trail(array(
+			array('name' => 'Contact us', 'url' => 'https://ananyahomes.com/contact'),
+		));
 		$this->load->view('layouts/header', $data);
 		$this->load->view('contact');
 		$this->load->view('layouts/footer');
@@ -146,6 +163,9 @@ class Welcome extends CI_Controller {
 		$data['meta_description'] = 'Terms and conditions for using the Ananya Homes website, including acceptable use and the limits of the information published here.';
 		$data['canonical_path'] = 'terms-conditions';
 		$data['og_type'] = 'website';
+		$data['breadcrumbs'] = $this->breadcrumb_trail(array(
+			array('name' => 'Terms & Conditions', 'url' => 'https://ananyahomes.com/terms-conditions'),
+		));
 		$this->load->view('layouts/header', $data);
 		$this->load->view('terms_conditions');
 		$this->load->view('layouts/footer');
@@ -157,6 +177,9 @@ class Welcome extends CI_Controller {
 		$data['meta_description'] = 'How Ananya Homes collects, uses, and protects personal information shared through the website, including contact and enquiry forms.';
 		$data['canonical_path'] = 'privacy-policy';
 		$data['og_type'] = 'website';
+		$data['breadcrumbs'] = $this->breadcrumb_trail(array(
+			array('name' => 'Privacy Policy', 'url' => 'https://ananyahomes.com/privacy-policy'),
+		));
 		$this->load->view('layouts/header', $data);
 		$this->load->view('privacy_policy');
 		$this->load->view('layouts/footer');
@@ -173,14 +196,18 @@ class Welcome extends CI_Controller {
 			return;
 		}
 		
-		$place = trim((isset($property->location) ? $property->location : '') . ', ' . (isset($property->city) ? $property->city : ''), " \t,");
-		$data['title'] = $this->seo_title($property->name);
+		$property_seo = $this->property_search_text($property);
+		$data['title'] = $property_seo['title'];
 		$data['meta_description'] = $this->seo_description(
-			isset($property->description) ? $property->description : '',
-			$property->name . ($place !== '' ? ' in ' . $place : '') . '. Ananya Homes property listing.'
+			$property_seo['lead'] . ' ' . (isset($property->description) ? $property->description : ''),
+			$property_seo['lead']
 		);
 		$data['canonical_path'] = 'property/' . $property->id;
 		$data['og_type'] = 'website';
+		$data['breadcrumbs'] = $this->breadcrumb_trail(array(
+			array('name' => 'Property Listing', 'url' => 'https://ananyahomes.com/listing'),
+			array('name' => $property->name, 'url' => 'https://ananyahomes.com/property/' . $property->id),
+		));
 		$data['og_image'] = !empty($property->main_image) ? $this->absolute_site_url($property->main_image) : 'https://ananyahomes.com/assets/images/logo/1.png';
 		$data['property'] = $property;
 		
@@ -201,6 +228,37 @@ class Welcome extends CI_Controller {
 		$this->load->view('layouts/header', $data);
 		$this->load->view('property_detail', $data);
 		$this->load->view('layouts/footer');
+	}
+
+	private function breadcrumb_trail($items)
+	{
+		$crumbs = array(array('name' => 'Home', 'url' => 'https://ananyahomes.com/'));
+		foreach ($items as $item) {
+			$crumbs[] = $item;
+		}
+		return $crumbs;
+	}
+
+	private function property_search_text($property)
+	{
+		$name = trim(preg_replace('/\s+/', ' ', strip_tags((string) $property->name)));
+		$locality = trim((string) (isset($property->location) ? $property->location : ''));
+		$type = strtolower(trim((string) (isset($property->type) ? $property->type : '')));
+		$haystack = strtolower($name . ' ' . $type . ' ' . (isset($property->category) ? $property->category : '') . ' ' . (isset($property->description) ? strip_tags($property->description) : ''));
+		$is_villa = strpos($type, 'villa') !== false || strpos($haystack, 'villa') !== false;
+		$kind = $is_villa ? 'Villas' : 'Plots';
+		$tail = (strpos($haystack, 'dtcp') !== false ? 'DTCP ' : '') . $kind . ' in Coimbatore';
+		$title = $name;
+		if ($locality !== '') {
+			$title .= ' in ' . $locality;
+		}
+		$title .= ' | ' . $tail;
+		if (strlen($title) > 70) {
+			$short = $locality !== '' ? $locality : $name;
+			$title = $short . ' | ' . $tail;
+		}
+		$lead = $name . ($locality !== '' ? ' in ' . $locality : '') . '. ' . $tail . ' listed by Ananya Homes.';
+		return array('title' => $title, 'lead' => $lead);
 	}
 
 	private function seo_title($name)

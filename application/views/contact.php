@@ -22,7 +22,7 @@
         <div class="container"> 
             <div class="row">
                 <div class="col-lg-6 contact-img">
-                    <img src="<?php echo base_url('assets/images/inner-pages/1.png'); ?>" class="img-fluid" alt="Get in touch with Ananya Homes">
+                    <img src="<?php echo base_url('assets/images/inner-pages/1.png'); ?>" class="img-fluid" alt="Get in touch with Ananya Homes" width="600" height="610" loading="lazy">
                 </div>
                 <div class="col-lg-6">
                     <div class="log-in">

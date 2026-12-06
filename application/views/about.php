@@ -1,10 +1,10 @@
 <!-- breadcrumb start -->
 <section class="breadcrumb-section p-0 effect-cls">
-        <img src="<?php echo base_url('assets/images/new_banner/about.png'); ?>" class="bg-img img-fluid" alt="">
+        <img src="<?php echo base_url('assets/images/new_banner/about.png'); ?>" class="bg-img img-fluid" alt="About Ananya Homes">
         <div class="container">
             <div class="breadcrumb-content">
                 <div class="text-dark">
-                    <h2>About Us</h2>
+                    <h1>About Us</h1>
                     <nav aria-label="breadcrumb" class="theme-breadcrumb">
                         <ol class="breadcrumb">
                             <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>">Home</a></li>
@@ -31,11 +31,11 @@
                             <div class="col-xl-5 col-lg-3">
                                 <div class="about-image">
                                     <div class="img-box side-left">
-                                        <img src="<?php echo base_url('assets/images/new_banner/about1.png'); ?>" class="img-fluid" alt="">
+                                        <img src="<?php echo base_url('assets/images/new_banner/about1.png'); ?>" class="img-fluid" alt="Ananya Homes residential property">
                                         <div class="side-effect"></div>
                                     </div>
                                     <div class="img-box img-abs side-right">
-                                        <img src="<?php echo base_url('assets/images/new_banner/about2.png'); ?>" class="img-fluid" alt="">
+                                        <img src="<?php echo base_url('assets/images/new_banner/about2.png'); ?>" class="img-fluid" alt="Ananya Homes home">
                                         <div class="side-effect"></div>
                                     </div>
                                 </div>

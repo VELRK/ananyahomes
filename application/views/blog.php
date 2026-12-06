@@ -1,10 +1,10 @@
   <!-- breadcrumb start -->
   <section class="breadcrumb-section p-0">
-        <img src="<?php echo base_url('assets/images/new_banner/Blog.jpg'); ?>" class="bg-img img-fluid" alt="">
+        <img src="<?php echo base_url('assets/images/new_banner/Blog.jpg'); ?>" class="bg-img img-fluid" alt="Ananya Homes blog">
         <div class="container">
             <div class="breadcrumb-content">
                 <div>
-                    <h2>Blog</h2>
+                    <h1>Blog</h1>
                     <nav aria-label="breadcrumb" class="theme-breadcrumb">
                         <ol class="breadcrumb">
                             <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>">Home</a></li>

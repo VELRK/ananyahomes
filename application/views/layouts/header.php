@@ -4,12 +4,58 @@
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sheltos - enterprise home page">
-    <meta name="keywords" content="sheltos">
-    <meta name="author" content="sheltos">
+<?php
+    $seo_title = (isset($title) && $title !== '') ? $title : 'Ananya Homes | Plots and Villas in Coimbatore';
+    $seo_description = (isset($meta_description) && $meta_description !== '')
+        ? $meta_description
+        : 'Discover premium plots, villas, and investment properties in prime Coimbatore locations with Ananya Homes. Verified projects and expert guidance.';
+    $seo_path = isset($canonical_path) ? trim((string) $canonical_path, '/') : trim(uri_string(), '/');
+    $seo_canonical = 'https://ananyahomes.com/' . ($seo_path === '' ? '' : $seo_path);
+    $seo_image = (isset($og_image) && $og_image !== '') ? $og_image : 'https://ananyahomes.com/assets/images/logo/1.png';
+    $seo_type = (isset($og_type) && $og_type !== '') ? $og_type : 'website';
+    $seo_robots = (isset($robots_meta) && $robots_meta !== '') ? $robots_meta : 'index, follow';
+    $seo_jsonld = array(
+        '@context' => 'https://schema.org',
+        '@type' => array('RealEstateAgent', 'LocalBusiness'),
+        'name' => 'Ananya Homes',
+        'url' => 'https://ananyahomes.com/',
+        'image' => 'https://ananyahomes.com/assets/images/logo/1.png',
+        'email' => 'ananyahomes112@gmail.com',
+        'description' => 'Ananya Homes is a dedicated real estate company based in Coimbatore, focused on delivering quality residential properties across prime locations.',
+        'address' => array(
+            '@type' => 'PostalAddress',
+            'streetAddress' => 'No: 1/359D, Dheeran Arcade, Sathy Road (Opp to LGB), Ganesapuram',
+            'addressLocality' => 'Coimbatore',
+            'postalCode' => '641107',
+            'addressCountry' => 'IN',
+        ),
+        'areaServed' => 'Coimbatore',
+        'geo' => array(
+            '@type' => 'GeoCoordinates',
+            'latitude' => 11.16980218900389,
+            'longitude' => 77.05120847504764,
+        ),
+    );
+    ?>
+    <meta name="description" content="<?php echo htmlspecialchars($seo_description, ENT_QUOTES, 'UTF-8'); ?>">
+    <meta name="author" content="Ananya Homes">
+    <meta name="robots" content="<?php echo htmlspecialchars($seo_robots, ENT_QUOTES, 'UTF-8'); ?>">
     <meta name="google-site-verification" content="Z1ijGTej4bS_p9mObCZprTA1inIoGcc8BhS38kSUbNU" />
+    <link rel="canonical" href="<?php echo htmlspecialchars($seo_canonical, ENT_QUOTES, 'UTF-8'); ?>">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:site_name" content="Ananya Homes">
+    <meta property="og:type" content="<?php echo htmlspecialchars($seo_type, ENT_QUOTES, 'UTF-8'); ?>">
+    <meta property="og:title" content="<?php echo htmlspecialchars($seo_title, ENT_QUOTES, 'UTF-8'); ?>">
+    <meta property="og:description" content="<?php echo htmlspecialchars($seo_description, ENT_QUOTES, 'UTF-8'); ?>">
+    <meta property="og:url" content="<?php echo htmlspecialchars($seo_canonical, ENT_QUOTES, 'UTF-8'); ?>">
+    <meta property="og:image" content="<?php echo htmlspecialchars($seo_image, ENT_QUOTES, 'UTF-8'); ?>">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?php echo htmlspecialchars($seo_title, ENT_QUOTES, 'UTF-8'); ?>">
+    <meta name="twitter:description" content="<?php echo htmlspecialchars($seo_description, ENT_QUOTES, 'UTF-8'); ?>">
+    <meta name="twitter:image" content="<?php echo htmlspecialchars($seo_image, ENT_QUOTES, 'UTF-8'); ?>">
+    <script type="application/ld+json"><?php echo json_encode($seo_jsonld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE); ?></script>
     <link rel="icon" href="<?php echo base_url('assets/images/favicon.png'); ?>" type="image/x-icon" />
-    <title><?php echo isset($title) ? $title : 'Sheltos - Real Estate'; ?></title>
+    <title><?php echo htmlspecialchars($seo_title, ENT_QUOTES, 'UTF-8'); ?></title>
 
     <!--Google font-->
     <link href="https://fonts.googleapis.com/css?family=Montserrat:400,400i,500,500i,600,600i,700,700i,800,800i" rel="stylesheet">
@@ -28,6 +74,33 @@
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* Match the previous breadcrumb h2 so the single page h1 does not change the banner. */
+        .breadcrumb-section .breadcrumb-content div h1,
+        .breadcrumb-section .breadcrumb-content div .breadcrumb-heading {
+            color: #ffffff;
+            font-family: Montserrat, sans-serif;
+            font-size: calc(18px + (36 - 18) * ((100vw - 320px) / (1920 - 320)));
+            font-weight: 700;
+            letter-spacing: 0.001em;
+            line-height: 1.2;
+            text-transform: capitalize;
+            display: inline-block;
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+        }
+        .blog-single-detail .blog-title h1 {
+            margin-bottom: calc(7px + (15 - 7) * ((100vw - 320px) / (1920 - 320)));
+            margin-top: 15px;
+            text-transform: capitalize;
+            font-weight: 600;
+            font-size: 24px;
+            letter-spacing: 0.03em;
+            line-height: 1.2;
+            font-family: Montserrat, sans-serif;
+        }
+    </style>
 
 </head>
 
@@ -55,7 +128,7 @@
                     <div class="menu">
                         <div class="brand-logo">
                             <a href="<?php echo base_url(); ?>">
-                                <img src="<?php echo base_url('assets/images/logo/1.png'); ?>" alt="" class="img-fluid">
+                                <img src="<?php echo base_url('assets/images/logo/1.png'); ?>" alt="Ananya Homes" class="img-fluid">
                             </a>
                         </div>
                         <nav>

@@ -1,4 +1,9 @@
 RewriteEngine On
+
+# HTTP already redirects to HTTPS in front of the site. Keep one host: the apex.
+RewriteCond %{HTTP_HOST} ^www\.ananyahomes\.com$ [NC]
+RewriteRule ^ https://ananyahomes.com%{REQUEST_URI} [L,R=301]
+
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^(.*)$ index.php?/$1 [QSA,L]

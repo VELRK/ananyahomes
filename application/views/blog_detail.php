@@ -1,10 +1,10 @@
 <!-- breadcrumb start -->
 <section class="breadcrumb-section p-0">
-    <img src="<?php echo base_url('assets/images/inner-background.jpg'); ?>" class="bg-img img-fluid" alt="">
+    <img src="<?php echo base_url('assets/images/inner-background.jpg'); ?>" class="bg-img img-fluid" alt="Ananya Homes blog">
     <div class="container">
         <div class="breadcrumb-content">
             <div>
-                <h2>Blog</h2>
+                <p class="breadcrumb-heading">Blog</p>
                 <nav aria-label="breadcrumb" class="theme-breadcrumb">
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>">Home</a></li>
@@ -42,7 +42,7 @@
                             <li><?php echo $blog->date ? date('d F Y', strtotime($blog->date)) : date('d F Y', strtotime($blog->created_at)); ?></li>
                             <li>Posted By : <?php echo htmlspecialchars($blog->author ?: 'Admin'); ?></li>
                         </ul>
-                        <h3><?php echo htmlspecialchars($blog->name); ?></h3>
+                        <h1><?php echo htmlspecialchars($blog->name); ?></h1>
                     </div>
                     <div class="details-property">
                         <?php if (!empty($blog->short_notes)): ?>

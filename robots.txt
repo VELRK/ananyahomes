@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin
+Disallow: /admin/
+Disallow: /welcome
+Disallow: /index.php
+Disallow: /contact/save
+Disallow: /enquiry/save
+Disallow: /property/store
+Disallow: /property_search
+Disallow: /api_mobile
+
+Sitemap: https://ananyahomes.com/sitemap.xml

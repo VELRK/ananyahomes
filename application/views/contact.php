@@ -1,10 +1,10 @@
     <!-- breadcrumb start -->
     <section class="breadcrumb-section p-0">
-        <img src="<?php echo base_url('assets/images/new_banner/Contat.jpg'); ?>" class="bg-img img-fluid" alt="">
+        <img src="<?php echo base_url('assets/images/new_banner/Contat.jpg'); ?>" class="bg-img img-fluid" alt="Contact Ananya Homes">
         <div class="container">
             <div class="breadcrumb-content">
                 <div>
-                    <h2>Contact us</h2>
+                    <h1>Contact us</h1>
                     <nav aria-label="breadcrumb" class="theme-breadcrumb">
                         <ol class="breadcrumb">
                             <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>">Home</a></li>
@@ -22,7 +22,7 @@
         <div class="container"> 
             <div class="row">
                 <div class="col-lg-6 contact-img">
-                    <img src="<?php echo base_url('assets/images/inner-pages/1.png'); ?>" class="img-fluid" alt="">
+                    <img src="<?php echo base_url('assets/images/inner-pages/1.png'); ?>" class="img-fluid" alt="Get in touch with Ananya Homes">
                 </div>
                 <div class="col-lg-6">
                     <div class="log-in">

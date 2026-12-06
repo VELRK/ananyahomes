@@ -4,7 +4,7 @@
     <div class="container">
         <div class="breadcrumb-content">
             <div>
-                <h2><?php echo htmlspecialchars($property->name); ?></h2>
+                <h1><?php echo htmlspecialchars($property->name); ?></h1>
                 <nav aria-label="breadcrumb" class="theme-breadcrumb">
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>">Home</a></li>

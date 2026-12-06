@@ -10,7 +10,7 @@
                             </h5>
                             <div class="footer-content">
                                 <a href="<?php echo base_url(); ?>">
-                                    <img src="<?php echo base_url('assets/images/logo/1.png'); ?>" alt="">
+                                    <img src="<?php echo base_url('assets/images/logo/1.png'); ?>" alt="Ananya Homes">
                                 </a>
                                 <p> </p>
                                 <div class="footer-contact">
@@ -133,7 +133,7 @@
                                     <div class="media">
                                         <a href="<?php echo base_url('blog'); ?>">
                                             <div class="img-overlay">
-                                                <img src="<?php echo base_url('assets/images/footer/1.jpg'); ?>" alt="">
+                                                <img src="<?php echo base_url('assets/images/footer/1.jpg'); ?>" alt="Ananya Homes blog">
                                             </div>
                                         </a>
                                         <div class="media-body">

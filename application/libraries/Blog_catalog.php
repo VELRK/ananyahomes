@@ -235,7 +235,7 @@ class Blog_catalog {
     private static function area_links_block()
     {
         $html = '<h2>Explore plots by area</h2>';
-        $html .= '<p>Locality pages for Coimbatore. Each page says whether Ananya Homes has a published listing there.</p><ul>';
+        $html .= '<p>Locality pages for Coimbatore. Each page says whether Ananya Homes has a published listing there.</p><ul class="blog-areas">';
         foreach (self::area_pages() as $slug => $label) {
             $html .= '<li><a href="https://ananyahomes.com/' . htmlspecialchars($slug, ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars($label, ENT_QUOTES, 'UTF-8') . '</a></li>';
         }

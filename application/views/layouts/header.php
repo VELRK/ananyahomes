@@ -212,8 +212,79 @@
         .blog-single-detail .details-property li {
             font-family: Roboto, "Noto Sans Tamil", sans-serif;
         }
-        .blog-single-detail .details-property ul {
-            margin: 0 0 1rem 1.2rem;
+        .blog-single-detail .details-property ul.blog-points,
+        .blog-single-detail .details-property ol.blog-steps {
+            display: block;
+            margin: 0.25rem 0 1.2rem;
+            padding-left: 1.35rem;
+        }
+        .blog-single-detail .details-property ul.blog-points {
+            list-style: disc outside;
+        }
+        .blog-single-detail .details-property ol.blog-steps {
+            list-style: decimal outside;
+            padding-left: 1.6rem;
+        }
+        .blog-single-detail .details-property ul.blog-points > li,
+        .blog-single-detail .details-property ol.blog-steps > li {
+            display: list-item;
+            float: none;
+            width: auto;
+            margin: 0.4rem 0;
+            padding: 0;
+            font-size: 15px;
+            line-height: 1.65;
+            color: #1c2d3a;
+        }
+        .blog-single-detail .details-property ul.blog-areas {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.6rem;
+            list-style: none;
+            margin: 0.35rem 0 1.35rem;
+            padding: 0;
+        }
+        .blog-single-detail .details-property ul.blog-areas > li {
+            display: flex;
+            float: none;
+            width: auto;
+            margin: 0;
+            padding: 0;
+            min-width: 0;
+        }
+        .blog-single-detail .details-property ul.blog-areas > li > a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            flex: 1 1 auto;
+            width: 100%;
+            min-height: 48px;
+            padding: 0.55rem 0.75rem;
+            border: 1px solid #cfe0de;
+            border-radius: 8px;
+            background: #f3f7f6;
+            color: #055f5c;
+            font-weight: 600;
+            font-size: 14.5px;
+            line-height: 1.35;
+            text-align: center;
+            text-decoration: none;
+        }
+        .blog-single-detail .details-property ul.blog-areas > li > a:hover,
+        .blog-single-detail .details-property ul.blog-areas > li > a:focus {
+            background: #055f5c;
+            border-color: #055f5c;
+            color: #ffffff;
+        }
+        .blog-single-detail .details-property ul.blog-areas > li > a:focus-visible {
+            outline: 2px solid #fdb139;
+            outline-offset: 2px;
+        }
+        @media (min-width: 768px) {
+            .blog-single-detail .details-property ul.blog-areas {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
         }
         .blog-single-detail .details-property .blog-note {
             margin-top: 1.25rem;

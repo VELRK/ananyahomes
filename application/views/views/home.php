@@ -665,7 +665,7 @@ header.header-1 .sidebar-bar {
                                         <div class="property-image">
                                             <div class="property-slider color-1">
                                                 <?php foreach($all_images as $img): ?>
-                                                <a href="<?php echo base_url('property/' . $property->id); ?>">
+                                                <a href="<?php echo base_url(property_public_path($property)); ?>">
                                                     <img src="<?php echo $img; ?>" class="bg-img" alt="<?php echo htmlspecialchars($property->name); ?>">
                                                 </a>
                                                 <?php endforeach; ?>
@@ -683,7 +683,7 @@ header.header-1 .sidebar-bar {
                                             </div>
                                             <?php endif; ?>
                                             <div class="overlay-property-box">
-                                                <a href="<?php echo base_url('property/' . $property->id); ?>" class="effect-round" data-bs-toggle="tooltip" data-bs-placement="left" title="View Details"> 
+                                                <a href="<?php echo base_url(property_public_path($property)); ?>" class="effect-round" data-bs-toggle="tooltip" data-bs-placement="left" title="View Details"> 
                                                     <i data-feather="eye"></i>
                                                 </a>
                                                 
@@ -692,7 +692,7 @@ header.header-1 .sidebar-bar {
 
                                         <div class="property-details">
                                             <span class="font-roboto"><?php echo htmlspecialchars($property->city); ?></span>
-                                            <a href="<?php echo base_url('property/' . $property->id); ?>">
+                                            <a href="<?php echo base_url(property_public_path($property)); ?>">
                                                 <h3 style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block;" title="<?php echo htmlspecialchars($property->name); ?>"><?php echo htmlspecialchars(strlen($property->name) > 30 ? substr($property->name, 0, 30) . '...' : $property->name); ?></h3>
                                             </a>
                                             <h6 class="color-1">₹<?php echo number_format($property->price, 2); ?></h6>
@@ -743,7 +743,7 @@ header.header-1 .sidebar-bar {
                                         <div class="feature-left">
                                             <div class="property-details">
                                                 <span class="font-roboto"><?php echo htmlspecialchars($featured_property->city); ?></span>
-                                                <a href="<?php echo base_url('property/' . $featured_property->id); ?>" class="mb-3">
+                                                <a href="<?php echo base_url(property_public_path($featured_property)); ?>" class="mb-3">
                                                     <h3 class="d-flex" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="<?php echo htmlspecialchars($featured_property->name); ?>">
                                                         <?php echo htmlspecialchars(strlen($featured_property->name) > 25 ? substr($featured_property->name, 0, 25) . '...' : $featured_property->name); ?>
                                                         <?php if(isset($featured_property->is_latest) && $featured_property->is_latest == 1): ?>
@@ -762,7 +762,7 @@ header.header-1 .sidebar-bar {
                                                 </ul>
                                               
                                                 <div class="property-btn d-flex">
-                                                    <button type="button" onclick="document.location='<?php echo base_url('property/' . $featured_property->id); ?>'" class="btn btn-dashed btn-pill color-1" tabindex="0">Details</button>
+                                                    <button type="button" onclick="document.location='<?php echo base_url(property_public_path($featured_property)); ?>'" class="btn btn-dashed btn-pill color-1" tabindex="0">Details</button>
                                                     <button type="button" class="btn btn-gradient btn-pill color-2 enquiry-btn" data-property-id="<?php echo $featured_property->id; ?>" data-property-name="<?php echo htmlspecialchars($featured_property->name); ?>" data-bs-toggle="modal" data-bs-target="#enquiryModal">Enquiry</button>
                                                 </div>
                                             </div>
@@ -770,7 +770,7 @@ header.header-1 .sidebar-bar {
                                     </div>
                                     <div class="col-xl-8 col-lg-9 order-md">
                                         <div class="feature-image">
-                                            <a href="<?php echo base_url('property/' . $featured_property->id); ?>">
+                                            <a href="<?php echo base_url(property_public_path($featured_property)); ?>">
                                                 <?php 
                                                 $featured_image = !empty($featured_property->main_image) ? base_url($featured_property->main_image) : base_url('assets/images/property/10.jpg');
                                                 if(empty($featured_property->main_image) && $featured_property->gallery) {

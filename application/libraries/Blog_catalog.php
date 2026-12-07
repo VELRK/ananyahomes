@@ -297,7 +297,7 @@ class Blog_catalog {
             return 'https://ananyahomes.com/blog/' . substr($target, 5);
         }
         if (strpos($target, 'property:') === 0) {
-            return 'https://ananyahomes.com/property/' . substr($target, 9);
+            return self::property_href(substr($target, 9));
         }
         if (strpos($target, 'area:') === 0) {
             $slug = substr($target, 5);
@@ -307,5 +307,21 @@ class Blog_catalog {
             }
         }
         return 'https://ananyahomes.com/blog';
+    }
+
+    private static function property_href($id)
+    {
+        $id = (string) $id;
+        if (preg_match('/^[0-9]+$/', $id) && function_exists('get_instance')) {
+            $ci = get_instance();
+            if (is_object($ci) && isset($ci->load)) {
+                $ci->load->model('Property_model');
+                $property = $ci->Property_model->get_by_id($id);
+                if ($property) {
+                    return 'https://ananyahomes.com/property/' . $ci->Property_model->public_slug($property);
+                }
+            }
+        }
+        return 'https://ananyahomes.com/property/' . $id;
     }
 }

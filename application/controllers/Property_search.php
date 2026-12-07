@@ -48,6 +48,7 @@ class Property_search extends CI_Controller {
         foreach ($properties as $property) {
             $properties_array[] = array(
                 'id' => $property->id,
+                'slug' => $this->Property_model->public_slug($property),
                 'name' => $property->name,
                 'category' => $property->category,
                 'location' => $property->location,

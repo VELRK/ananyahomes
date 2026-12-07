@@ -62,8 +62,8 @@ $route['blog/(:any)'] = 'Welcome/blog_slug/$1';
 $route['contact'] = 'Welcome/contact';
 $route['terms-conditions'] = 'Welcome/terms_conditions';
 $route['privacy-policy'] = 'Welcome/privacy_policy';
-$route['property/(:num)'] = 'Welcome/property_detail/$1';
-$route['property-detail/(:num)'] = 'Welcome/property_detail/$1';
+$route['property/(:num)'] = 'Welcome/property_legacy/$1';
+$route['property-detail/(:num)'] = 'Welcome/property_legacy/$1';
 
 // Admin routes
 $route['admin'] = 'Admin/login';
@@ -100,6 +100,7 @@ $route['admin/blog_delete/(:num)'] = 'Admin/blog_delete/$1';
 
 // API routes
 $route['property/store'] = 'Property/store';
+$route['property/(:any)'] = 'Welcome/property_detail/$1';
 $route['contact/save'] = 'Contact/save';
 $route['enquiry/save'] = 'Enquiry/save';
 $route['property_search/filter'] = 'Property_search/filter';

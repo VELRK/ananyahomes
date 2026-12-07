@@ -261,14 +261,35 @@ class Welcome extends CI_Controller {
 		$this->load->view('layouts/footer');
 	}
 
-	public function property_detail($id)
+	public function property_legacy($id)
 	{
 		$this->load->model('Property_model');
-		
 		$property = $this->Property_model->get_by_id($id);
-		
 		if (!$property) {
 			show_404();
+			return;
+		}
+		$this->redirect_property_canonical($property);
+	}
+
+	public function property_detail($slug)
+	{
+		$this->load->model('Property_model');
+		$slug = strtolower(rawurldecode((string) $slug));
+		if (!property_slug_is_valid($slug)) {
+			show_404();
+			return;
+		}
+
+		$property = $this->Property_model->get_by_slug($slug);
+		if (!$property) {
+			show_404();
+			return;
+		}
+
+		$canonical_slug = $this->Property_model->public_slug($property);
+		if ($slug !== $canonical_slug || !$this->request_is_property_canonical($canonical_slug)) {
+			$this->redirect_property_canonical($property);
 			return;
 		}
 		
@@ -278,11 +299,11 @@ class Welcome extends CI_Controller {
 			$property_seo['lead'] . ' ' . (isset($property->description) ? $property->description : ''),
 			$property_seo['lead']
 		);
-		$data['canonical_path'] = 'property/' . $property->id;
+		$data['canonical_path'] = 'property/' . $canonical_slug;
 		$data['og_type'] = 'website';
 		$data['breadcrumbs'] = $this->breadcrumb_trail(array(
 			array('name' => 'Property Listing', 'url' => 'https://ananyahomes.com/listing'),
-			array('name' => $property->name, 'url' => 'https://ananyahomes.com/property/' . $property->id),
+			array('name' => $property->name, 'url' => 'https://ananyahomes.com/property/' . $canonical_slug),
 		));
 		$data['og_image'] = !empty($property->main_image) ? $this->absolute_site_url($property->main_image) : 'https://ananyahomes.com/assets/images/logo/1.png';
 		$data['property_faqs'] = $this->property_faqs($property);
@@ -399,7 +420,7 @@ class Welcome extends CI_Controller {
 
 	private function property_listing_jsonld($property)
 	{
-		$url = 'https://ananyahomes.com/property/' . $property->id;
+		$url = 'https://ananyahomes.com/property/' . $this->Property_model->public_slug($property);
 		$node = array(
 			'@context' => 'https://schema.org',
 			'@type' => 'RealEstateListing',
@@ -428,6 +449,24 @@ class Welcome extends CI_Controller {
 			);
 		}
 		return $node;
+	}
+
+	private function redirect_property_canonical($property)
+	{
+		$slug = $this->Property_model->public_slug($property);
+		redirect('https://ananyahomes.com/property/' . $slug, 'location', 301);
+	}
+
+	private function request_is_property_canonical($slug)
+	{
+		$host = isset($_SERVER['HTTP_HOST']) ? strtolower((string) $_SERVER['HTTP_HOST']) : '';
+		$host = preg_replace('/:\d+$/', '', $host);
+		$path = isset($_SERVER['REQUEST_URI']) ? parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) : '';
+		$path = (string) $path;
+		$normalized = trim($path, '/');
+		return $host === 'ananyahomes.com'
+			&& $normalized === 'property/' . $slug
+			&& substr($path, -1) !== '/';
 	}
 
 	private function breadcrumb_trail($items)

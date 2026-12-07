@@ -29,7 +29,7 @@
         <div class="col-md-6" style="margin-bottom: 18px;">
             <div class="area-project-card" style="border: 1px solid #e6e1d8; border-radius: 14px; overflow: hidden; height: 100%; background: #fff; box-shadow: 0 8px 24px rgba(40, 32, 20, 0.06);">
                 <?php if ($image !== ''): ?>
-                    <a href="<?php echo base_url('property/' . $property->id); ?>">
+                    <a href="<?php echo base_url(property_public_path($property)); ?>">
                         <img src="<?php echo $image; ?>" alt="<?php echo htmlspecialchars('Photo of ' . trim($name) . ($location !== '' ? ' in ' . $location : ''), ENT_QUOTES, 'UTF-8'); ?>"<?php echo image_size_attrs($image); ?> style="width: 100%; height: 210px; object-fit: cover;" loading="lazy">
                     </a>
                 <?php endif; ?>
@@ -38,7 +38,7 @@
                         <p style="margin: 0 0 4px; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: #6b645c;"> <?php echo htmlspecialchars($location, ENT_QUOTES, 'UTF-8'); ?></p>
                     <?php endif; ?>
                     <h3 style="font-size: 1.15rem; line-height: 1.35; margin: 0 0 8px; text-transform: none;">
-                        <a href="<?php echo base_url('property/' . $property->id); ?>"><?php echo htmlspecialchars(trim($name), ENT_QUOTES, 'UTF-8'); ?></a>
+                        <a href="<?php echo base_url(property_public_path($property)); ?>"><?php echo htmlspecialchars(trim($name), ENT_QUOTES, 'UTF-8'); ?></a>
                     </h3>
                     <?php if ($price !== ''): ?>
                         <p style="margin-bottom: 8px;"><?php echo htmlspecialchars($price, ENT_QUOTES, 'UTF-8'); ?></p>
@@ -46,7 +46,7 @@
                     <?php if ($summary !== ''): ?>
                         <p style="margin-bottom: 8px;"><?php echo htmlspecialchars($summary, ENT_QUOTES, 'UTF-8'); ?></p>
                     <?php endif; ?>
-                    <a href="<?php echo base_url('property/' . $property->id); ?>">View this listing</a>
+                    <a href="<?php echo base_url(property_public_path($property)); ?>">View this listing</a>
                 </div>
             </div>
         </div>

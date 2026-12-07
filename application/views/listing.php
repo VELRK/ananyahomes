@@ -691,7 +691,7 @@
                                             <div class="property-slider color-1">
                                                 <?php foreach($all_images as $img): ?>
                                                 <div>
-                                                    <a href="<?php echo base_url('property/' . $property->id); ?>">
+                                                    <a href="<?php echo base_url(property_public_path($property)); ?>">
                                                         <img src="<?php echo $img; ?>" class="bg-img" alt="<?php echo htmlspecialchars($property->name); ?>"<?php echo image_size_attrs($img); ?> loading="lazy">
                                                     </a>
                                                 </div>
@@ -710,7 +710,7 @@
                                             </div>
                                             <?php endif; ?>
                                             <div class="overlay-property-box">
-                                                <a href="<?php echo base_url('property/' . $property->id); ?>" class="effect-round" data-bs-toggle="tooltip" data-bs-placement="left" title="View Details"> 
+                                                <a href="<?php echo base_url(property_public_path($property)); ?>" class="effect-round" data-bs-toggle="tooltip" data-bs-placement="left" title="View Details"> 
                                                     <i data-feather="eye"></i>
                                                 </a>
                                                
@@ -719,7 +719,7 @@
 
                                         <div class="property-details">
                                             <span class="font-roboto"><?php echo htmlspecialchars($property->city); ?></span>
-                                            <a href="<?php echo base_url('property/' . $property->id); ?>">
+                                            <a href="<?php echo base_url(property_public_path($property)); ?>">
                                                 <h3 style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block;" title="<?php echo htmlspecialchars($property->name); ?>"><?php echo htmlspecialchars(strlen($property->name) > 30 ? substr($property->name, 0, 30) . '...' : $property->name); ?></h3>
                                             </a>
                                             <h6 class="color-1">
@@ -1030,6 +1030,7 @@
                 var createdDate = property.created_at ? new Date(property.created_at).toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'}) : '';
                 var propertyName = escapeHtml(property.name);
                 var truncatedName = propertyName.length > 30 ? propertyName.substring(0, 30) + '...' : propertyName;
+                var propertyUrl = '<?php echo base_url("property/"); ?>' + (property.slug ? property.slug : property.id);
 
                 html += '<div class="col-xl-4 col-md-6 grid-item wow fadeInUp">';
                 html += '<div class="property-box">';
@@ -1037,7 +1038,7 @@
                 html += '<div class="property-slider color-1">';
                 allImages.forEach(function(image) {
                     html += '<div>';
-                    html += '<a href="<?php echo base_url("property/"); ?>' + property.id + '">';
+                    html += '<a href="' + propertyUrl + '">';
                     html += '<img src="' + image.src + '" class="bg-img" alt="' + propertyName + '"' + imageSizeAttrs(property, image.path) + ' loading="lazy">';
                     html += '</a>';
                     html += '</div>';
@@ -1053,14 +1054,14 @@
                     html += '<div class="seen-data"><i data-feather="camera"></i><span>' + (galleryCount + 1) + '</span></div>';
                 }
                 html += '<div class="overlay-property-box">';
-                html += '<a href="<?php echo base_url("property/"); ?>' + property.id + '" class="effect-round" data-bs-toggle="tooltip" data-bs-placement="left" title="View Details">';
+                html += '<a href="' + propertyUrl + '" class="effect-round" data-bs-toggle="tooltip" data-bs-placement="left" title="View Details">';
                 html += '<i data-feather="eye"></i>';
                 html += '</a>';               
                 html += '</div>';
                 html += '</div>';
                 html += '<div class="property-details">';
                 html += '<span class="font-roboto">' + escapeHtml(property.city) + '</span>';
-                html += '<a href="<?php echo base_url("property/"); ?>' + property.id + '">';
+                html += '<a href="' + propertyUrl + '">';
                 html += '<h3 style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block;" title="' + propertyName + '">' + truncatedName + '</h3>';
                 html += '</a>';
                 // Format price with unit

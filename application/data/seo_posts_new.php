@@ -11,6 +11,7 @@ $files = array(
     'low_budget.php',
     'plot_loan.php',
     'book_plot.php',
+    'patta_chitta.php',
 );
 $posts = array();
 foreach ($files as $file) {

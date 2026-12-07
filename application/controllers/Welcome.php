@@ -191,7 +191,7 @@ class Welcome extends CI_Controller {
 		}
 		return array(
 			'@context' => 'https://schema.org',
-			'@type' => 'BlogPosting',
+			'@type' => array('BlogPosting', 'Article'),
 			'headline' => $blog->name,
 			'description' => $description,
 			'image' => $this->blog_share_image($blog),

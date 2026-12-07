@@ -170,6 +170,8 @@ class Blog_catalog {
             . '.details-property ul.blog-points{list-style:disc outside;padding-left:1.35rem;margin:0.2rem 0 1.15rem;}'
             . '.details-property ol.blog-steps{list-style:decimal outside;padding-left:1.5rem;margin:0.2rem 0 1.15rem;}'
             . '.details-property ul.blog-points li,.details-property ol.blog-steps li{display:list-item;margin:0.45rem 0;font-size:15px;line-height:1.65;color:#1c2d3a;}'
+            . '.details-property figure.blog-figure{margin:0.4rem 0 1.25rem;}'
+            . '.details-property figure.blog-figure img{max-width:100%;height:auto;display:block;border:1px solid #e4ddd2;border-radius:6px;}'
             . '</style>';
         foreach ($definition['blocks'] as $block) {
             $lang = !empty($block['lang']) ? $block['lang'] : '';
@@ -195,6 +197,8 @@ class Blog_catalog {
                 $html .= '</ol>' . $close;
             } elseif (!empty($block['note'])) {
                 $html .= $open . '<p class="blog-note">' . self::inline($block['note']) . '</p>' . $close;
+            } elseif (!empty($block['figure'])) {
+                $html .= self::figure($block);
             }
         }
         if (!empty($definition['faqs']) && is_array($definition['faqs'])) {
@@ -209,6 +213,23 @@ class Blog_catalog {
         }
         $html .= self::area_links_block();
         return $html;
+    }
+
+    private static function figure($block)
+    {
+        $src = isset($block['figure']) ? (string) $block['figure'] : '';
+        if (!preg_match('#^assets/images/blog/[A-Za-z0-9._-]+$#', $src)) {
+            return '';
+        }
+        $alt = isset($block['alt']) ? (string) $block['alt'] : '';
+        $width = isset($block['width']) ? (int) $block['width'] : 0;
+        $height = isset($block['height']) ? (int) $block['height'] : 0;
+        $dims = ($width > 0 && $height > 0) ? ' width="' . $width . '" height="' . $height . '"' : '';
+        return '<figure class="blog-figure"><img src="https://ananyahomes.com/'
+            . htmlspecialchars($src, ENT_QUOTES, 'UTF-8')
+            . '" alt="' . htmlspecialchars($alt, ENT_QUOTES, 'UTF-8') . '"'
+            . $dims
+            . '></figure>';
     }
 
     private static function area_links_block()
@@ -246,7 +267,7 @@ class Blog_catalog {
     {
         $safe = htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
         return preg_replace_callback(
-            '/\[\[(home|listing|contact|post:[A-Za-z0-9-]+|area:[a-z0-9-]+|property:[0-9]+)\|([^\]]+)\]\]/',
+            '/\[\[(home|listing|contact|portal|post:[A-Za-z0-9-]+|area:[a-z0-9-]+|property:[0-9]+)\|([^\]]+)\]\]/',
             array('Blog_catalog', 'replace_link'),
             $safe
         );
@@ -268,6 +289,9 @@ class Blog_catalog {
         }
         if ($target === 'contact') {
             return 'https://ananyahomes.com/contact';
+        }
+        if ($target === 'portal') {
+            return 'https://eservices.tn.gov.in/';
         }
         if (strpos($target, 'post:') === 0) {
             return 'https://ananyahomes.com/blog/' . substr($target, 5);

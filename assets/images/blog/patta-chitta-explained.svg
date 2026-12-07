@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc">
+  <title id="title">Patta, chitta, A-register and FMB</title>
+  <desc id="desc">A labelled illustration comparing four Tamil Nadu land records. Not a government extract.</desc>
+  <rect width="1200" height="600" fill="#f6f1e8"/>
+  <rect width="1200" height="104" fill="#1e3a4c"/>
+  <text x="40" y="48" fill="#ffffff" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="28" font-weight="700">Four land records to read together</text>
+  <text x="40" y="78" fill="#d5e2ea" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="16">An illustration for buyers. Not a government extract, and not any real holding.</text>
+  <g font-family="DejaVu Sans, Liberation Sans, sans-serif">
+    <g transform="translate(28,128)">
+      <rect width="274" height="372" rx="12" fill="#ffffff" stroke="#e4ddd2"/>
+      <path d="M0 12 A12 12 0 0 1 12 0 H262 A12 12 0 0 1 274 12 V86 H0 Z" fill="#1f4e5f"/>
+      <text x="20" y="36" fill="#d5e6ec" font-size="13" letter-spacing="1.4">PATTA</text>
+      <text x="20" y="64" fill="#ffffff" font-size="18" font-weight="700">Who is the holder?</text>
+      <circle cx="36" cy="132" r="8" fill="#1f4e5f"/>
+      <text x="56" y="138" fill="#1c2d3a" font-size="16">Pattadar name</text>
+      <circle cx="36" cy="176" r="8" fill="#1f4e5f"/>
+      <text x="56" y="182" fill="#1c2d3a" font-size="16">Patta number</text>
+      <text x="20" y="248" fill="#5c6b76" font-size="15">The revenue record of</text>
+      <text x="20" y="272" fill="#5c6b76" font-size="15">the person named as</text>
+      <text x="20" y="296" fill="#5c6b76" font-size="15">the holder.</text>
+    </g>
+    <g transform="translate(318,128)">
+      <rect width="274" height="372" rx="12" fill="#ffffff" stroke="#e4ddd2"/>
+      <path d="M0 12 A12 12 0 0 1 12 0 H262 A12 12 0 0 1 274 12 V86 H0 Z" fill="#2c6b4a"/>
+      <text x="20" y="36" fill="#d7eee2" font-size="13" letter-spacing="1.4">CHITTA</text>
+      <text x="20" y="64" fill="#ffffff" font-size="18" font-weight="700">Which piece of land?</text>
+      <circle cx="36" cy="132" r="8" fill="#2c6b4a"/>
+      <text x="56" y="138" fill="#1c2d3a" font-size="16">Extent</text>
+      <circle cx="36" cy="176" r="8" fill="#2c6b4a"/>
+      <text x="56" y="182" fill="#1c2d3a" font-size="16">Classification</text>
+      <circle cx="36" cy="220" r="8" fill="#2c6b4a"/>
+      <text x="56" y="226" fill="#1c2d3a" font-size="16">Holder, with the patta</text>
+      <text x="20" y="292" fill="#5c6b76" font-size="15">Read it for that survey</text>
+      <text x="20" y="316" fill="#5c6b76" font-size="15">number and subdivision.</text>
+    </g>
+    <g transform="translate(608,128)">
+      <rect width="274" height="372" rx="12" fill="#ffffff" stroke="#e4ddd2"/>
+      <path d="M0 12 A12 12 0 0 1 12 0 H262 A12 12 0 0 1 274 12 V108 H0 Z" fill="#8a5a2b"/>
+      <text x="20" y="36" fill="#f3e4d4" font-size="13" letter-spacing="1.4">A-REGISTER</text>
+      <text x="20" y="64" fill="#ffffff" font-size="18" font-weight="700">What does the</text>
+      <text x="20" y="86" fill="#ffffff" font-size="16">village register say?</text>
+      <circle cx="36" cy="150" r="8" fill="#8a5a2b"/>
+      <text x="56" y="156" fill="#1c2d3a" font-size="16">Classification</text>
+      <circle cx="36" cy="194" r="8" fill="#8a5a2b"/>
+      <text x="56" y="200" fill="#1c2d3a" font-size="16">Extent, assessment</text>
+      <circle cx="36" cy="238" r="8" fill="#8a5a2b"/>
+      <text x="56" y="244" fill="#1c2d3a" font-size="16">Patta number, name</text>
+      <text x="20" y="304" fill="#5c6b76" font-size="15">The village register</text>
+      <text x="20" y="328" fill="#5c6b76" font-size="15">extract for that survey.</text>
+    </g>
+    <g transform="translate(898,128)">
+      <rect width="274" height="372" rx="12" fill="#ffffff" stroke="#e4ddd2"/>
+      <path d="M0 12 A12 12 0 0 1 12 0 H262 A12 12 0 0 1 274 12 V104 H0 Z" fill="#5c4d7a"/>
+      <text x="20" y="32" fill="#e6e0f2" font-size="13" letter-spacing="1.4">FMB SKETCH</text>
+      <text x="20" y="58" fill="#ffffff" font-size="18" font-weight="700">What shape is</text>
+      <text x="20" y="80" fill="#ffffff" font-size="16">on the ground?</text>
+      <polygon points="70,130 150,118 210,168 176,250 78,236" fill="#f4effa" stroke="#5c4d7a" stroke-width="3"/>
+      <text x="20" y="292" fill="#5c6b76" font-size="15">A field-measurement</text>
+      <text x="20" y="316" fill="#5c6b76" font-size="15">sketch. Compare it</text>
+      <text x="20" y="340" fill="#5c6b76" font-size="15">with the stones.</text>
+    </g>
+  </g>
+  <text x="40" y="548" fill="#1c2d3a" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="16">Read them together. The name, the survey number, the subdivision and the extent should agree with the sale deed.</text>
+</svg>

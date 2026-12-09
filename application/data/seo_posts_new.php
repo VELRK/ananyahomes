@@ -12,6 +12,7 @@ $files = array(
     'plot_loan.php',
     'book_plot.php',
     'patta_chitta.php',
+    'encumbrance_certificate.php',
 );
 $posts = array();
 foreach ($files as $file) {

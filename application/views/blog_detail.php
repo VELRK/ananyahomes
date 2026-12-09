@@ -112,6 +112,7 @@
                                     <li><a href="<?php echo base_url('blog/how-to-buy-a-plot-in-coimbatore'); ?>"><i class="fas fa-arrow-right me-2"></i>Buying a plot</a></li>
                                     <li><a href="<?php echo base_url('blog/dtcp-approved-vs-non-approved-plots'); ?>"><i class="fas fa-arrow-right me-2"></i>DTCP approval</a></li>
                                     <li><a href="<?php echo base_url('blog/patta-chitta-explained'); ?>"><i class="fas fa-arrow-right me-2"></i>Patta and chitta</a></li>
+                                    <li><a href="<?php echo base_url('blog/encumbrance-certificate-explained'); ?>"><i class="fas fa-arrow-right me-2"></i>Encumbrance certificate</a></li>
                                     <li><a href="<?php echo base_url('blog/home-loan-process-in-india-2026'); ?>"><i class="fas fa-arrow-right me-2"></i>Home loans</a></li>
                                     <li><a href="<?php echo base_url('contact'); ?>"><i class="fas fa-arrow-right me-2"></i>Contact Ananya Homes</a></li>
                                 </ul>

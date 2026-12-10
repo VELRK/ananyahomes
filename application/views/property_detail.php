@@ -324,6 +324,9 @@
                                     ?>
                                     <p class="mt-2 mb-0 font-roboto"><a href="<?php echo base_url($area_guides[$area_key][0]); ?>"><?php echo htmlspecialchars($area_guides[$area_key][1]); ?></a></p>
                                     <?php endif; ?>
+                                    <?php if (isset($property->name) && strcasecmp(trim((string) $property->name), 'Royal Village') === 0): ?>
+                                    <p class="mt-2 mb-0 font-roboto"><a href="<?php echo base_url('villa-plots-coimbatore'); ?>">How a villa plot differs from a ready villa</a></p>
+                                    <?php endif; ?>
                                     <?php if (!empty($property_faqs)): ?>
                                     <h2 class="mt-4">Questions about this listing</h2>
                                     <?php foreach ($property_faqs as $property_faq): ?>

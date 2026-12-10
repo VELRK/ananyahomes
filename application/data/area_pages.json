@@ -46,7 +46,7 @@
       {
         "h2": "The layouts waiting for you",
         "paragraphs": [
-          "Gem Field is a residential layout with internal roads, drainage, marked boundaries, street lighting, water and a secure entrance. Royal Village is a 45-acre DTCP-approved gated community of villa plots, with families already living there.",
+          "Gem Field is a residential layout with internal roads, drainage, marked boundaries, street lighting, water and a secure entrance. Royal Village is a 45-acre DTCP-approved gated community of <a href=\"/villa-plots-coimbatore\">villa plots</a>, with families already living there.",
           "Royal Castle is a DTCP-approved gated community. Grand Town, on Thennampalayam Road, is offered as DTCP and RERA approved. Ask us for the paper that belongs to the plot you stand on. We like showing it.",
           "Prices on the cards are the prices on the records. There is nothing extra to decode."
         ],
@@ -317,7 +317,7 @@
       {
         "h2": "The communities on our site",
         "paragraphs": [
-          "Royal Village, in Kovilpalayam, is a 45-acre DTCP-approved community of villa plots, and families are already living there. Royal Castle, also in Kovilpalayam, is a DTCP-approved gated community in a locality its page describes as residential, with a bus stand, hospitals, schools and colleges nearby.",
+          "Royal Village, in Kovilpalayam, is a 45-acre DTCP-approved community of villa plots, and families are already living there. If you are choosing a site for a house you will design, read <a href=\"/villa-plots-coimbatore\">what a villa plot asks of you</a>. Royal Castle, also in Kovilpalayam, is a DTCP-approved gated community in a locality its page describes as residential, with a bus stand, hospitals, schools and colleges nearby.",
           "Royal Gateway, in Kariyampalayam, is a DTCP-approved community of 17 acres and 255 plots on Karamadai Road, with a grand entrance, compound wall, wide internal roads, solar street lights, EB, water, drainage and a children's park.",
           "Royal Varishtaa, in Kurumbapalayam, is described as DTCP and RERA approved, about 7 acres and 118 plots, beside a community where many families already live. Gem Field, also in Kovilpalayam, is a residential layout with internal roads, lighting and a secure entrance. Ask us which file suits the house you want to build."
         ],
@@ -359,6 +359,111 @@
     "blog_slugs": [
       "dtcp-approved-vs-non-approved-plots",
       "how-to-buy-a-plot-in-coimbatore"
+    ]
+  },
+  "villa-plots": {
+    "sort": 45,
+    "slug": "villa-plots-coimbatore",
+    "nav": "Villa plots",
+    "title": "Villa Plots in Coimbatore | Gated DTCP Layouts | Ananya Homes",
+    "meta_description": "Villa plots in Coimbatore: how a site for your own house differs from a ready villa, with Royal Village in Kovilpalayam as the DTCP layout you can walk.",
+    "h1": "Villa Plots in Coimbatore",
+    "crumb": "Villa plots",
+    "image": "assets/images/property/2b26377a797a865f3aee2680c490dab7.jpg",
+    "image_alt": "A real photograph from the Royal Village listing in Kovilpalayam.",
+    "match_locations": [],
+    "match_gated": false,
+    "match_needles": [
+      "royal village"
+    ],
+    "related_locations": [],
+    "related_needles": [],
+    "related_heading": "",
+    "related_note": "",
+    "siblings": [
+      "kovilpalayam",
+      "gated"
+    ],
+    "blog_ids": [],
+    "tamil_heading": "வில்லா மனை என்றால் என்ன",
+    "tamil_paragraphs": [
+      "வில்லா மனை என்பது நீங்களே வீடு கட்டும் நிலம். கட்டி முடித்த வீடு அல்ல. கோவில்பாளையத்தில் Royal Village ஒரு 45 ஏக்கர் DTCP அங்கீகாரம் பெற்ற கேட்டட் திட்டம். 35க்கும் மேற்பட்ட வீடுகள் ஏற்கெனவே உள்ளன. விலை பதிவில் ₹6.25 லட்சம். இன்றைய விலையை +91 93634 29797 அல்லது +91 99443 36364 எண்ணில் கேளுங்கள்."
+    ],
+    "inventory_heading": "The villa plot you can visit",
+    "inventory_intro": "Royal Village is the layout on this page. The photo and the price come from that record. Come and walk the internal road with us.",
+    "empty_paragraphs": [
+      "<a href=\"/property/royal-village-kovilpalayam\">Open Royal Village</a> or <a href=\"{{listing}}\">see the layouts we are publishing</a>. <a href=\"{{contact}}\">Talk to Ananya Homes</a> and we will fix the visit."
+    ],
+    "sections": [
+      {
+        "h2": "What a villa plot is",
+        "paragraphs": [
+          "If you are looking at villa plots in Coimbatore, you are looking at land for a house you will design. You are not buying rooms that already exist. You are choosing the ground, the road in front of it, and the neighbours who will share the layout.",
+          "People also ask for plots for villas in Coimbatore. Here that means the same thing: a site for an independent house. A normal layout plot can be a house site too. The difference you will feel is the plan around it. A villa plot is sold so you can build that house, often inside a community with an entrance and an internal road, rather than as a single site on a village track."
+        ]
+      },
+      {
+        "h2": "Villa plot vs ready villa",
+        "paragraphs": [
+          "A ready villa is a house that is already built. You walk through rooms that exist. A villa plot asks you to plan those rooms after the land is yours. The money, the loan and the time are not the same conversation.",
+          "The guide on <a href=\"/blog/home-loan-for-a-plot-vs-a-house\">a plot loan and a house loan</a> sets the two side by side. It does not name a rate, because only the lender can tell you the charge. If you want to move in next month, a plot is the wrong start. If you want to choose the house, a plot is the right start."
+        ]
+      },
+      {
+        "h2": "Who it suits",
+        "paragraphs": [
+          "It suits you if you want a gate and an internal road before you call an architect, and you are happy that construction comes after the sale. Families who already know they will live in the north of the city often start in Kovilpalayam.",
+          "The <a href=\"/plots-in-kovilpalayam\">Kovilpalayam plots</a> page names the other layouts on that side. This page stays with the one sold as a place to build a villa. If you would rather compare every entrance first, the <a href=\"/gated-community-plots-coimbatore\">gated community plots</a> page gathers them."
+        ]
+      },
+      {
+        "h2": "What to check before you book",
+        "paragraphs": [
+          "DTCP approval is the town-planning sanction for that layout. Ask for the approval and find your plot on the sketch. The note on <a href=\"/blog/dtcp-approved-vs-non-approved-plots\">DTCP approved plots and plots without that approval</a> explains why a neighbour's sanction does not cover you.",
+          "Patta and chitta name the holder and the survey number. The <a href=\"/blog/patta-chitta-explained\">patta and chitta guide</a> walks through them. The encumbrance certificate lists registered documents for the years your lawyer names. Read the <a href=\"/blog/encumbrance-certificate-explained\">encumbrance certificate guide</a> before you treat a quiet result as comfort.",
+          "Walk the road. Ask to see the width on the sketch, then stand on that road. Building rules for the house, such as how far the walls sit from the boundary, come from the local body. They are a separate paper from the layout approval. Ask that office before you freeze a plan."
+        ]
+      },
+      {
+        "h2": "Royal Village, the layout you can walk",
+        "paragraphs": [
+          "If you searched for gated community villa plots in Coimbatore, Royal Village is the one we can walk with you. It is in Kovilpalayam. The project page describes a 45-acre DTCP-approved gated community of villa plots, with wide roads, green open spaces and essential amenities, and access to daily needs, schools, hospitals and main roads.",
+          "The same page says more than 35 houses are already occupied, so you are not waiting for a first neighbour. These are the DTCP approved villa plots we can show you. The layout is DTCP-approved, and each site is for a house you will build. We will show you that approval and find your plot on the sketch.",
+          "The price stored on the Royal Village record is ₹6.25 Lakhs. Call +91 93634 29797 or +91 99443 36364 and we will confirm today's price before you decide. <a href=\"/property/royal-village-kovilpalayam\">Open Royal Village</a> for the photos and the description, or come back to the <a href=\"{{listing}}\">layouts we are showing now</a> if you want to compare it with the rest."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What is a villa plot?",
+        "a": "A villa plot is land you buy so you can build your own independent house. It is not a finished villa."
+      },
+      {
+        "q": "How is a villa plot different from a ready villa?",
+        "a": "A ready villa is a house that is already built. A villa plot is the site. You plan the house after the land is yours."
+      },
+      {
+        "q": "How is it different from a normal layout plot?",
+        "a": "A normal layout plot is also a site. A villa plot here is a site meant for an independent house, usually inside a planned community with an entrance and an internal road."
+      },
+      {
+        "q": "Where can I see villa plots in Kovilpalayam?",
+        "a": "Royal Village, in Kovilpalayam, is a 45-acre DTCP-approved gated community of villa plots, and more than 35 houses are already occupied. Come and walk it with us."
+      },
+      {
+        "q": "What should I check before I pay a token?",
+        "a": "The DTCP approval and your plot on the sketch, the patta and chitta, the encumbrance certificate your lawyer names, the road as it is on the ground, and the local building rules before you freeze a plan."
+      },
+      {
+        "q": "Is ₹6.25 Lakhs the price I will pay?",
+        "a": "That is the price stored on the Royal Village record. Call +91 93634 29797 or +91 99443 36364 and we will confirm today's price."
+      }
+    ],
+    "blog_slugs": [
+      "dtcp-approved-vs-non-approved-plots",
+      "patta-chitta-explained",
+      "encumbrance-certificate-explained",
+      "home-loan-for-a-plot-vs-a-house"
     ]
   },
   "saravanampatti": {

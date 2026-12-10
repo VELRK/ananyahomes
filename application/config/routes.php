@@ -110,6 +110,7 @@ $route['plots-in-kovilpalayam'] = 'areas/page/kovilpalayam';
 $route['plots-in-kariyampalayam'] = 'areas/page/kariyampalayam';
 $route['plots-in-kurumbapalayam'] = 'areas/page/kurumbapalayam';
 $route['gated-community-plots-coimbatore'] = 'areas/page/gated';
+$route['villa-plots-coimbatore'] = 'areas/page/villa-plots';
 $route['plots-in-saravanampatti'] = 'areas/page/saravanampatti';
 $route['plots-in-kalapatti'] = 'areas/page/kalapatti';
 $route['plots-in-vadavalli'] = 'areas/page/vadavalli';

@@ -66,6 +66,15 @@ class Areas extends CI_Controller {
             }
         }
         $gated = !empty($page['match_gated']);
+        $local_needles = array();
+        if (!empty($page['match_needles']) && is_array($page['match_needles'])) {
+            foreach ($page['match_needles'] as $needle) {
+                $needle = $this->norm($needle);
+                if ($needle !== '') {
+                    $local_needles[] = $needle;
+                }
+            }
+        }
         $local = array();
         $related = array();
 
@@ -75,7 +84,14 @@ class Areas extends CI_Controller {
                 (isset($property->name) ? $property->name : '') . ' ' .
                 (isset($property->description) ? strip_tags($property->description) : '')
             );
-            $is_local = isset($locations[$loc]) || ($gated && preg_match('/\bgated\b/', $blob));
+            $needle_hit = false;
+            foreach ($local_needles as $needle) {
+                if (strpos($blob, $needle) !== false) {
+                    $needle_hit = true;
+                    break;
+                }
+            }
+            $is_local = isset($locations[$loc]) || ($gated && preg_match('/\bgated\b/', $blob)) || $needle_hit;
             if ($is_local) {
                 $local[] = $property;
                 continue;

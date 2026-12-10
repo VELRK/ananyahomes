@@ -250,6 +250,7 @@ class Blog_catalog {
             'plots-in-kariyampalayam' => 'Kariyampalayam',
             'plots-in-kurumbapalayam' => 'Kurumbapalayam',
             'gated-community-plots-coimbatore' => 'Gated community plots',
+            'villa-plots-coimbatore' => 'Villa plots',
             'plots-in-saravanampatti' => 'Saravanampatti',
             'plots-sathy-road-coimbatore' => 'Sathy Road',
             'plots-in-kalapatti' => 'Kalapatti',

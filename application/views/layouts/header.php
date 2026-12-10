@@ -31,7 +31,7 @@
             $seo_locations = $seo_ci->Location_model->get_locations_with_property_count(0);
             if (is_array($seo_locations)) {
                 foreach ($seo_locations as $seo_location) {
-                    $seo_area = isset($seo_location->location) ? trim((string) $seo_location->location) : '';
+                    $seo_area = isset($seo_location->location) ? place_label($seo_location->location) : '';
                     if ($seo_area !== '' && strcasecmp($seo_area, 'Coimbatore') !== 0) {
                         $area_served[] = array('@type' => 'Place', 'name' => $seo_area . ', Coimbatore');
                     }
@@ -292,6 +292,17 @@
             background: #f6f6f6;
             border-left: 3px solid #2c2c2c;
         }
+        .loader-spinner {
+            width: 42px;
+            height: 42px;
+            border: 3px solid #e6e1d8;
+            border-top-color: #055f5c;
+            border-radius: 50%;
+            animation: ananya-spin 0.8s linear infinite;
+        }
+        @keyframes ananya-spin {
+            to { transform: rotate(360deg); }
+        }
     </style>
 
 </head>
@@ -299,16 +310,7 @@
 <body>
     <!-- Loader start -->
     <div class="loader-wrapper">
-        <div class="row loader-text">
-            <div class="col-12">
-                <img src="<?php echo base_url('assets/images/loader/loader-4.gif'); ?>" class="img-fluid" alt="">
-            </div>
-            <div class="col-12">
-                <div>
-                    <div class="mb-0"></div>
-                </div>
-            </div>
-        </div>
+        <div class="loader-spinner" role="status" aria-label="Loading"></div>
     </div>
     <!-- Loader end -->
 

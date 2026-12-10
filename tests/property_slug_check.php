@@ -66,6 +66,9 @@ $city_only->city = 'Coimbatore';
 $city_only->type = 'land';
 assert_same('city fallback', 'hillside-coimbatore', property_slug_base($city_only), $failures);
 
+assert_same('place label', 'Kurumbapalayam', place_label('kurumbapalayam'), $failures);
+assert_same('place label keeps capitals', 'Kovilpalayam', place_label('Kovilpalayam'), $failures);
+
 if (!property_slug_is_valid('royal-village-kovilpalayam') || property_slug_is_valid('Royal-Village') || property_slug_is_valid('')) {
     $failures[] = 'slug validity check failed';
 }

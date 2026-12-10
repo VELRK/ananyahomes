@@ -433,6 +433,11 @@ abstract class CI_DB_driver {
 			{
 				log_message('error', 'Unable to connect to the database');
 
+				if (defined('ENVIRONMENT') && ENVIRONMENT === 'production')
+				{
+					$this->show_db_unavailable();
+				}
+
 				if ($this->db_debug)
 				{
 					$this->display_error('db_unable_to_connect');
@@ -458,6 +463,25 @@ abstract class CI_DB_driver {
 	public function db_connect()
 	{
 		return TRUE;
+	}
+
+	/**
+	 * Plain 503 when the live database cannot be reached.
+	 * No driver text and no filesystem path.
+	 *
+	 * @return	void
+	 */
+	protected function show_db_unavailable()
+	{
+		if ( ! headers_sent())
+		{
+			header('HTTP/1.1 503 Service Unavailable', TRUE, 503);
+			header('Retry-After: 120');
+			header('Content-Type: text/plain; charset=UTF-8');
+			header('Cache-Control: no-store');
+		}
+		echo 'Ananya Homes is briefly unavailable. Please try again in a couple of minutes.';
+		exit(8);
 	}
 
 	// --------------------------------------------------------------------

@@ -95,7 +95,7 @@
                             <span><span class="label label-shadow ms-2"><?php echo ucfirst($property->category); ?></span></span>
                         <?php endif; ?>
                     </div>
-                    <p class="mt-1"><?php echo htmlspecialchars($property->location); ?>, <?php echo htmlspecialchars($property->city); ?></p>
+                    <p class="mt-1"><?php echo htmlspecialchars(place_label($property->location)); ?>, <?php echo htmlspecialchars($property->city); ?></p>
                
                    
                 </div>
@@ -160,7 +160,7 @@
                                                     }
                                                     ?>
                                                 </li>
-                                                <li><span>Location :</span> <?php echo htmlspecialchars($property->location); ?></li>
+                                                <li><span>Location :</span> <?php echo htmlspecialchars(place_label($property->location)); ?></li>
                                                 <li><span>City :</span> <?php echo htmlspecialchars($property->city); ?></li>
                                             </ul>
                                         </div>

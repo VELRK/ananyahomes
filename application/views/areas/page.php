@@ -11,7 +11,7 @@ if (!empty($local_listings)) {
     if (!empty($lead->main_image)) {
         $hero_src = base_url($lead->main_image);
         $hero_name = trim((string) (isset($lead->name) ? $lead->name : 'Project'));
-        $hero_place = trim((string) (isset($lead->location) ? $lead->location : ''));
+        $hero_place = place_label(isset($lead->location) ? $lead->location : '');
         $hero_alt = $hero_name . ($hero_place !== '' ? ' in ' . $hero_place : '');
     }
 }

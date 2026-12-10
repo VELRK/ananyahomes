@@ -588,11 +588,12 @@ header.header-1 .sidebar-bar {
                                 }
                                 
                                 $property_count = isset($location->property_count) ? $location->property_count : 0;
-                                $location_name = htmlspecialchars($location->location);
+                                $location_stored = isset($location->location) ? (string) $location->location : '';
+                                $location_name = htmlspecialchars(place_label($location_stored), ENT_QUOTES, 'UTF-8');
                             ?>
                         <div class="<?php echo $col_class; ?>">
                             <!-- Same design for all items with image background - Clickable to go to listing page -->
-                            <a href="<?php echo base_url('listing?location=' . urlencode($location_name)); ?>" class="find-cities-link">
+                            <a href="<?php echo base_url('listing?location=' . urlencode($location_stored)); ?>" class="find-cities-link">
                                 <div class="find-cities bg-size wow fadeInUp" <?php echo $delay_attr; ?>>
                                     <img src="<?php echo $location_image; ?>" class="bg-img" alt="<?php echo $location_name; ?>"<?php echo image_size_attrs($location_image); ?> loading="lazy">
                                     <div class="citi-overlay1">
@@ -725,7 +726,7 @@ header.header-1 .sidebar-bar {
                                             </h6>
                                             <p class="font-roboto"><?php echo substr(strip_tags($property->description), 0, 100); ?><?php echo strlen($property->description) > 100 ? '...' : ''; ?></p>
                                             <ul>
-                                                <li>Location : <?php echo htmlspecialchars($property->location); ?></li>
+                                                <li>Location : <?php echo htmlspecialchars(place_label($property->location)); ?></li>
                                                 
                                                 <?php if($property->type): ?>
                                                 <li>Type : <?php echo htmlspecialchars($property->type); ?></li>
@@ -797,7 +798,7 @@ header.header-1 .sidebar-bar {
                                                 </h6>
                                                 <p class="font-roboto"><?php echo substr(strip_tags($featured_property->description), 0, 150); ?><?php echo strlen($featured_property->description) > 150 ? '...' : ''; ?></p>
                                                 <ul>
-                                                    <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Location : <?php echo htmlspecialchars($featured_property->location); ?></li>
+                                                    <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Location : <?php echo htmlspecialchars(place_label($featured_property->location)); ?></li>
                                                     <li><i class="fas fa-city" aria-hidden="true"></i> City : <?php echo htmlspecialchars($featured_property->city); ?></li>
                                                     <?php if($featured_property->type): ?>
                                                     <li><i class="fas fa-home" aria-hidden="true"></i> Type : <?php echo htmlspecialchars($featured_property->type); ?></li>

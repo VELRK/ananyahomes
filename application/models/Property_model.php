@@ -120,7 +120,7 @@ class Property_model extends CI_Model {
             $this->db->where('city', $filters['city']);
         }
         if (isset($filters['location']) && !empty($filters['location'])) {
-            $this->db->where('location', $filters['location']);
+            $this->db->where('LOWER(location) = '.$this->db->escape(strtolower($filters['location'])), NULL, FALSE);
         }
         if (isset($filters['min_price']) && !empty($filters['min_price'])) {
             $this->db->where('price >=', $filters['min_price']);

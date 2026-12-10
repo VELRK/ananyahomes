@@ -24,7 +24,7 @@
                 $summary = rtrim($cut, " \t,.;:-") . '...';
             }
             $name = isset($property->name) ? $property->name : 'Property';
-            $location = isset($property->location) ? $property->location : '';
+            $location = isset($property->location) ? place_label($property->location) : '';
         ?>
         <div class="col-md-6" style="margin-bottom: 18px;">
             <div class="area-project-card" style="border: 1px solid #e6e1d8; border-radius: 14px; overflow: hidden; height: 100%; background: #fff; box-shadow: 0 8px 24px rgba(40, 32, 20, 0.06);">

@@ -69,7 +69,7 @@ class Welcome extends CI_Controller {
 		$this->load->model('Location_model');
 		
 		$data['title'] = 'Plots for Sale in Coimbatore | DTCP Approved Plots & Villas';
-		$data['meta_description'] = 'Plots for sale in Coimbatore, land for sale in Coimbatore, and villa plots in Coimbatore from Ananya Homes.';
+		$data['meta_description'] = 'Plots for sale in Coimbatore: Gem Field and Royal Castle in Kovilpalayam, Royal Gateway in Kariyampalayam, and Royal Varishtaa in Kurumbapalayam.';
 		$data['canonical_path'] = 'listing';
 		$data['og_type'] = 'website';
 		$data['breadcrumbs'] = $this->breadcrumb_trail(array(
@@ -395,7 +395,7 @@ class Welcome extends CI_Controller {
 	private function property_faqs($property)
 	{
 		$name = trim((string) $property->name);
-		$locality = trim((string) (isset($property->location) ? $property->location : ''));
+		$locality = place_label(isset($property->location) ? $property->location : '');
 		$city = trim((string) (isset($property->city) ? $property->city : ''));
 		$where = $locality;
 		if ($city !== '' && strcasecmp($city, $locality) !== 0) {
@@ -428,7 +428,7 @@ class Welcome extends CI_Controller {
 			'url' => $url,
 			'image' => !empty($property->main_image) ? $this->absolute_site_url($property->main_image) : 'https://ananyahomes.com/assets/images/logo/1.png',
 		);
-		$locality = trim((string) (isset($property->location) ? $property->location : ''));
+		$locality = place_label(isset($property->location) ? $property->location : '');
 		$city = trim((string) (isset($property->city) ? $property->city : ''));
 		if ($locality !== '' || $city !== '') {
 			$node['address'] = array(
@@ -481,7 +481,7 @@ class Welcome extends CI_Controller {
 	private function property_search_text($property)
 	{
 		$name = trim(preg_replace('/\s+/', ' ', strip_tags((string) $property->name)));
-		$locality = trim((string) (isset($property->location) ? $property->location : ''));
+		$locality = place_label(isset($property->location) ? $property->location : '');
 		$type = strtolower(trim((string) (isset($property->type) ? $property->type : '')));
 		$haystack = strtolower($name . ' ' . $type . ' ' . (isset($property->category) ? $property->category : '') . ' ' . (isset($property->description) ? strip_tags($property->description) : ''));
 		$is_villa = strpos($type, 'villa') !== false || strpos($haystack, 'villa') !== false;

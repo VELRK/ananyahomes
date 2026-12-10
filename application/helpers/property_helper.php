@@ -14,6 +14,21 @@ if (!function_exists('property_public_path')) {
     }
 }
 
+/**
+ * Title-case a locality for display. Stored values such as "kurumbapalayam"
+ * stay unchanged in the database and in URLs.
+ */
+if (!function_exists('place_label')) {
+    function place_label($name)
+    {
+        $name = trim(preg_replace('/\s+/', ' ', strip_tags((string) $name)));
+        if ($name === '') {
+            return '';
+        }
+        return ucwords(strtolower($name));
+    }
+}
+
 if (!function_exists('property_field')) {
     function property_field($property, $field)
     {

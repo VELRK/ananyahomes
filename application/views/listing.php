@@ -628,7 +628,7 @@
                                         <a class="dropdown-item filter-option" href="javascript:void(0)" data-filter="location" data-value="">All Locations</a>
                                         <?php foreach($locations as $location): ?>
                                             <a class="dropdown-item filter-option" href="javascript:void(0)" data-filter="location" data-value="<?php echo htmlspecialchars($location->name); ?>" data-city="<?php echo htmlspecialchars($location->city_name); ?>">
-                                                <?php echo htmlspecialchars($location->name); ?> (<?php echo htmlspecialchars($location->city_name); ?>)
+                                                <?php echo htmlspecialchars(place_label($location->name)); ?> (<?php echo htmlspecialchars($location->city_name); ?>)
                                             </a>
                                         <?php endforeach; ?>
                                     </div>
@@ -741,7 +741,7 @@
                                             </h6>
                                             <p class="font-roboto"><?php echo substr(strip_tags($property->description), 0, 100); ?><?php echo strlen($property->description) > 100 ? '...' : ''; ?></p>
                                             <ul>
-                                                <li>Location : <?php echo htmlspecialchars($property->location); ?></li>
+                                                <li>Location : <?php echo htmlspecialchars(place_label($property->location)); ?></li>
                                                 
                                                 <?php if($property->type): ?>
                                                 <li>Type : <?php echo htmlspecialchars($property->type); ?></li>
@@ -821,7 +821,7 @@
     var urlLocation = getUrlParameter('location');
     if (urlLocation) {
         $('#filterLocation').val(urlLocation);
-        $('#locationText').text(urlLocation);
+        $('#locationText').text(urlLocation.replace(/\b[a-z]/g, function (letter) { return letter.toUpperCase(); }));
         filters['location'] = urlLocation;
     }
 

@@ -51,7 +51,7 @@ class Property_search extends CI_Controller {
                 'slug' => $this->Property_model->public_slug($property),
                 'name' => $property->name,
                 'category' => $property->category,
-                'location' => $property->location,
+                'location' => place_label($property->location),
                 'city' => $property->city,
                 'price' => $property->price,
                 'description' => $property->description,

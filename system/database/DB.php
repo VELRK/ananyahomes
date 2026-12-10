@@ -102,6 +102,18 @@ function &DB($params = '', $query_builder_override = NULL)
 			show_error('You have specified an invalid database connection group ('.$active_group.') in your config/database.php file.');
 		}
 
+		// database.php stays on the server (it holds the credentials). Apply the
+		// safe flags here so a deploy cannot miss them: no persistent connections,
+		// and no connection errors printed on the live site.
+		if (is_array($db[$active_group]))
+		{
+			$db[$active_group]['pconnect'] = FALSE;
+			if (defined('ENVIRONMENT') && ENVIRONMENT === 'production')
+			{
+				$db[$active_group]['db_debug'] = FALSE;
+			}
+		}
+
 		$params = $db[$active_group];
 	}
 	elseif (is_string($params))

@@ -96,6 +96,24 @@ class Blog_catalog {
                     $parts[] = $item;
                 }
             }
+            if (!empty($block['headers']) && is_array($block['headers'])) {
+                foreach ($block['headers'] as $item) {
+                    $parts[] = $item;
+                }
+            }
+            if (!empty($block['table']) && is_array($block['table'])) {
+                foreach ($block['table'] as $row) {
+                    if (!is_array($row)) {
+                        continue;
+                    }
+                    foreach ($row as $cell) {
+                        $parts[] = $cell;
+                    }
+                }
+            }
+            if (!empty($block['caption'])) {
+                $parts[] = $block['caption'];
+            }
         }
         $text = implode(' ', $parts);
         $text = preg_replace('/\[\[[^|\]]+\|([^\]]+)\]\]/', '$1', $text);
@@ -157,8 +175,8 @@ class Blog_catalog {
         $post->lang = $definition['lang'];
         $post->og_locale = $definition['og_locale'];
         $post->image_alt = $definition['image_alt'];
-        $post->date_modified = $definition['date'];
-        $post->updated_label = '';
+        $post->date_modified = !empty($definition['date_modified']) ? $definition['date_modified'] : $definition['date'];
+        $post->updated_label = !empty($definition['updated_label']) ? $definition['updated_label'] : '';
         $post->content_source = 'catalog';
         $post->faqs = !empty($definition['faqs']) ? $definition['faqs'] : array();
         return $post;
@@ -172,6 +190,11 @@ class Blog_catalog {
             . '.details-property ul.blog-points li,.details-property ol.blog-steps li{display:list-item;margin:0.45rem 0;font-size:15px;line-height:1.65;color:#1c2d3a;}'
             . '.details-property figure.blog-figure{margin:0.4rem 0 1.25rem;}'
             . '.details-property figure.blog-figure img{max-width:100%;height:auto;display:block;border:1px solid #e4ddd2;border-radius:6px;}'
+            . '.details-property .blog-table-wrap{overflow-x:auto;margin:0.4rem 0 1.25rem;-webkit-overflow-scrolling:touch;}'
+            . '.details-property table.blog-compare{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5;}'
+            . '.details-property table.blog-compare th,.details-property table.blog-compare td{border:1px solid #e4ddd2;padding:0.5rem 0.6rem;text-align:left;vertical-align:top;}'
+            . '.details-property table.blog-compare th{background:#f6f3ee;font-weight:600;}'
+            . '.details-property table.blog-compare caption{caption-side:bottom;text-align:left;font-size:14px;color:#3d4a55;padding-top:0.45rem;}'
             . '</style>';
         foreach ($definition['blocks'] as $block) {
             $lang = !empty($block['lang']) ? $block['lang'] : '';
@@ -199,6 +222,8 @@ class Blog_catalog {
                 $html .= $open . '<p class="blog-note">' . self::inline($block['note']) . '</p>' . $close;
             } elseif (!empty($block['figure'])) {
                 $html .= self::figure($block);
+            } elseif (!empty($block['table']) && is_array($block['table'])) {
+                $html .= self::table($block);
             }
         }
         if (!empty($definition['faqs']) && is_array($definition['faqs'])) {
@@ -230,6 +255,36 @@ class Blog_catalog {
             . '" alt="' . htmlspecialchars($alt, ENT_QUOTES, 'UTF-8') . '"'
             . $dims
             . '></figure>';
+    }
+
+    private static function table($block)
+    {
+        $headers = (!empty($block['headers']) && is_array($block['headers'])) ? $block['headers'] : array();
+        $caption = !empty($block['caption']) ? (string) $block['caption'] : '';
+        $html = '<div class="blog-table-wrap"><table class="blog-compare">';
+        if ($caption !== '') {
+            $html .= '<caption>' . self::inline($caption) . '</caption>';
+        }
+        if ($headers) {
+            $html .= '<thead><tr>';
+            foreach ($headers as $header) {
+                $html .= '<th scope="col">' . self::inline($header) . '</th>';
+            }
+            $html .= '</tr></thead>';
+        }
+        $html .= '<tbody>';
+        foreach ($block['table'] as $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $html .= '<tr>';
+            foreach ($row as $cell) {
+                $html .= '<td>' . self::inline($cell) . '</td>';
+            }
+            $html .= '</tr>';
+        }
+        $html .= '</tbody></table></div>';
+        return $html;
     }
 
     private static function area_links_block()

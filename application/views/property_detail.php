@@ -326,6 +326,7 @@
                                     <?php endif; ?>
                                     <?php if (isset($property->name) && strcasecmp(trim((string) $property->name), 'Royal Village') === 0): ?>
                                     <p class="mt-2 mb-0 font-roboto"><a href="<?php echo base_url('villa-plots-coimbatore'); ?>">How a villa plot differs from a ready villa</a></p>
+                                    <p class="mt-2 mb-0 font-roboto"><a href="<?php echo base_url('blog/low-budget-plots-in-coimbatore'); ?>">Low budget plots in Coimbatore</a>, with the price stored on this record.</p>
                                     <?php endif; ?>
                                     <?php if (!empty($property_faqs)): ?>
                                     <h2 class="mt-4">Questions about this listing</h2>

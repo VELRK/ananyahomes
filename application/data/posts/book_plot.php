@@ -30,7 +30,7 @@ return array(
             'Register the sale deed at the Sub-Registrar, with the stamp duty your lawyer confirms for this plot.',
             'After registration, we will help you follow the patta and tax records into your name.',
         )),
-        array('p' => 'A token is a holding amount while we prepare the agreement. The receipt should name the survey number, the extent, the people, the amount, and the day you will sign. If a paper is still on its way, we are happy to wait with you. The [[post:plot-prices-in-coimbatore|price guide]] is there when you want to see how today\'s price belongs to this survey number.'),
+        array('p' => 'A token is a holding amount while we prepare the agreement. The receipt should name the survey number, the extent, the people, the amount, and the day you will sign. If a paper is still on its way, we are happy to wait with you. The [[post:plot-prices-in-coimbatore|price guide]] is there when you want to see how today\'s price belongs to this survey number. The lower stored figures are set out under [[post:low-budget-plots-in-coimbatore|low budget plots in Coimbatore]].'),
         array('h2' => 'The documents to keep in one folder'),
         array('ul' => array(
             'Patta and chitta, matching the survey number and extent.',

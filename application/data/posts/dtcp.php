@@ -16,9 +16,9 @@ return array(
     'blocks' => array(
         array('p' => 'In Tamil Nadu, buyers hear two phrases about a layout: DTCP approved, and not approved. The difference is practical. It affects whether you can build as the drawing shows, whether a bank will look at the file, and how hard the plot is to sell later. It is not a decoration on a brochure.'),
         array('p' => 'Here is a calm way to read an approval. Every plot has its own file, including the ones Ananya Homes is marketing. Ask for the papers of the plot you are shown. You can start from the [[home|Ananya Homes homepage]], compare what is listed on the [[listing|listings page]], and send questions through the [[contact|contact page]] or to ananyahomes112@gmail.com.'),
-        array('h2' => 'What DTCP approval refers to'),
-        array('p' => 'DTCP is the Directorate of Town and Country Planning. When people say a layout is DTCP approved, they mean the town-planning authority has sanctioned that layout. The sanction is about the plan: the roads, the plots, the open space, and the conditions written on the approval. It is not a slogan. You should be able to see an approval order or number, the conditions, and a plan you can take to the site.'),
-        array('p' => 'Approval belongs to that layout. A nearby approval does not cover the next field. Match the survey number and the plot number, and stop if they do not match.'),
+        array('h2' => 'What does DTCP approved mean?'),
+        array('p' => 'DTCP approved means the Directorate of Town and Country Planning has sanctioned that layout, covering its roads, plots, open space and approval conditions. You should be able to see the approval order or number, the conditions and a plan you can take to the site. Approval belongs to that layout; a nearby approval does not cover the next field.'),
+        array('p' => 'Match the survey number and the plot number, and stop if they do not match.'),
         array('h2' => 'What you should be able to put side by side'),
         array('ul' => array(
             'The approval copy, with its number and date, and any conditions attached to it.',

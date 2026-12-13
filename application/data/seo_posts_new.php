@@ -13,6 +13,7 @@ $files = array(
     'book_plot.php',
     'patta_chitta.php',
     'encumbrance_certificate.php',
+    'buying_land.php',
 );
 $posts = array();
 foreach ($files as $file) {

@@ -208,3 +208,4 @@
 .ah-contact .ah-info p a{color:#fff!important}
 .ah-form .form-control{text-transform:none!important}
 .ah-form .form-control::placeholder{text-transform:none!important;color:#9aa5a3;opacity:1}
+@media (max-width:991px){.ah-price .ah-btn-row{display:none}}

@@ -79,7 +79,7 @@ $pd_map_ok = $pd_location_url !== '' && preg_match('#^https://(www\.)?google\.[a
         <div class="ah-head">
             <div>
                 <div class="ah-badges">
-                    <?php if ($pd_category !== ''): ?><span class="ah-badge">For <?php echo htmlspecialchars(ucfirst($pd_category)); ?></span><?php endif; ?>
+                    <?php if ($pd_category !== ''): ?><span class="ah-badge"><?php echo htmlspecialchars(ucfirst($pd_category)); ?></span><?php endif; ?>
                     <?php if ($pd_type !== ''): ?><span class="ah-badge gold"><?php echo htmlspecialchars(ucfirst($pd_type)); ?></span><?php endif; ?>
                 </div>
                 <h2><?php echo $pd_name; ?></h2>
@@ -111,7 +111,7 @@ $pd_map_ok = $pd_location_url !== '' && preg_match('#^https://(www\.)?google\.[a
                         <li><span class="ah-ico"><i class="fas fa-layer-group"></i></span><span><small>Property type</small><b><?php echo htmlspecialchars($pd_type); ?></b></span></li>
                         <?php endif; ?>
                         <?php if ($pd_category !== ''): ?>
-                        <li><span class="ah-ico"><i class="fas fa-tag"></i></span><span><small>Listed for</small><b><?php echo htmlspecialchars(ucfirst($pd_category)); ?></b></span></li>
+                        <li><span class="ah-ico"><i class="fas fa-tag"></i></span><span><small>Category</small><b><?php echo htmlspecialchars(ucfirst($pd_category)); ?></b></span></li>
                         <?php endif; ?>
                         <?php if ($pd_locality !== ''): ?>
                         <li><span class="ah-ico"><i class="fas fa-map-marker-alt"></i></span><span><small>Location</small><b><?php echo htmlspecialchars($pd_locality); ?></b></span></li>

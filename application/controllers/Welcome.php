@@ -310,6 +310,7 @@ class Welcome extends CI_Controller {
 		$data['faq_jsonld'] = $this->faq_jsonld($data['property_faqs']);
 		$data['extra_jsonld'] = $this->property_listing_jsonld($property);
 		$data['property'] = $property;
+		$data['related_properties'] = $this->related_properties($property, 3);
 		
 		// Parse gallery images
 		$data['gallery_images'] = array();
@@ -328,6 +329,28 @@ class Welcome extends CI_Controller {
 		$this->load->view('layouts/header', $data);
 		$this->load->view('property_detail', $data);
 		$this->load->view('layouts/footer');
+	}
+
+	private function related_properties($property, $limit = 3)
+	{
+		$same = array();
+		$other = array();
+		$here = strtolower(trim((string) (isset($property->location) ? $property->location : '')));
+		foreach ((array) $this->Property_model->get_all('active') as $row) {
+			if ((int) $row->id === (int) $property->id) {
+				continue;
+			}
+			$row->public_slug = $this->Property_model->public_slug($row);
+			if ($row->public_slug === '') {
+				continue;
+			}
+			if ($here !== '' && strtolower(trim((string) $row->location)) === $here) {
+				$same[] = $row;
+			} else {
+				$other[] = $row;
+			}
+		}
+		return array_slice(array_merge($same, $other), 0, $limit);
 	}
 
 	private function faq_jsonld($faqs)

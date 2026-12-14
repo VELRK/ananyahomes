@@ -1,15 +1,56 @@
+<?php
+$pd_name = htmlspecialchars($property->name);
+$pd_locality = place_label(isset($property->location) ? $property->location : '');
+$pd_city = trim((string) (isset($property->city) ? $property->city : ''));
+$pd_where = $pd_locality;
+if ($pd_city !== '' && strcasecmp($pd_city, $pd_locality) !== 0) {
+    $pd_where = trim($pd_where . ', ' . $pd_city, ' ,');
+}
+if (!function_exists('ah_format_price')) {
+    function ah_format_price($price, $unit) {
+        if (!is_numeric($price) || (float) $price <= 0) {
+            return '';
+        }
+        if ($unit == 'lakhs') {
+            return '₹' . number_format($price / 100000, 2) . ' Lakhs';
+        } elseif ($unit == 'crores') {
+            return '₹' . number_format($price / 10000000, 2) . ' Crores';
+        }
+        return '₹' . number_format($price, 2);
+    }
+}
+$pd_price = ah_format_price($property->price, isset($property->price_unit) ? $property->price_unit : 'rupees');
+
+$all_images = array();
+$all_images[] = !empty($property->main_image) ? base_url($property->main_image) : base_url('assets/images/property/10.jpg');
+if (!empty($gallery_images)) {
+    foreach ($gallery_images as $gallery_img) {
+        if (!empty($gallery_img)) {
+            $all_images[] = base_url($gallery_img);
+        }
+    }
+}
+$image_count = count($all_images);
+$tile_count = min(5, $image_count);
+$pd_wa = 'https://wa.me/919944336364?text=' . rawurlencode('Hi Ananya Homes, I am interested in ' . $property->name . ($pd_where !== '' ? ' (' . $pd_where . ')' : '') . '. Please share today\'s price.');
+$pd_map_query = 'https://www.google.com/maps/search/' . urlencode(trim($property->location . ', ' . $property->city, ' ,'));
+$pd_type = trim((string) (isset($property->type) ? $property->type : ''));
+$pd_category = trim((string) (isset($property->category) ? $property->category : ''));
+$pd_location_url = trim((string) (isset($property->location_url) ? $property->location_url : ''));
+$pd_map_ok = $pd_location_url !== '' && preg_match('#^https://(www\.)?google\.[a-z.]+/maps/#i', $pd_location_url);
+?>
 <!-- breadcrumb start -->
 <section class="breadcrumb-section p-0">
     <img src="<?php echo base_url('assets/images/areas/banner.webp'); ?>?v=2" class="bg-img img-fluid" alt="Open residential plots with internal roads and coconut palms" width="1280" height="720">
     <div class="container">
         <div class="breadcrumb-content">
             <div>
-                <h1><?php echo htmlspecialchars($property->name); ?></h1>
+                <h1><?php echo $pd_name; ?></h1>
                 <nav aria-label="breadcrumb" class="theme-breadcrumb">
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>">Home</a></li>
                         <li class="breadcrumb-item"><a href="<?php echo base_url('listing'); ?>">Properties</a></li>
-                        <li class="breadcrumb-item active" aria-current="page"><?php echo htmlspecialchars($property->name); ?></li>
+                        <li class="breadcrumb-item active" aria-current="page"><?php echo $pd_name; ?></li>
                     </ol>
                 </nav>
             </div>
@@ -18,333 +59,247 @@
 </section>
 <!-- breadcrumb end -->
 
-<!-- slider section start -->
-<section class="p-0 ratio3_2">
-    <div class="container-fluid">
-        <div class="zoom-image-box zoom-gallery-multiple">
-            <div class="row">
-                <?php 
-                // Prepare all images: main image first, then gallery
-                $all_images = array();
-                $main_image = !empty($property->main_image) ? base_url($property->main_image) : base_url('assets/images/property/10.jpg');
-                $all_images[] = $main_image;
-                
-                if (!empty($gallery_images)) {
-                    foreach ($gallery_images as $gallery_img) {
-                        if (!empty($gallery_img)) {
-                            $all_images[] = base_url($gallery_img);
-                        }
-                    }
-                }
-                
-                // Display images in grid layout: first image takes 6 cols, others in 3 cols
-                $image_count = count($all_images);
-                if ($image_count > 0):
-                    $first_image = $all_images[0];
-                    $remaining_images = array_slice($all_images, 1);
-                ?>
-                <div class="col-md-6 p-0">
-                    <a href="<?php echo $first_image; ?>">
-                        <div style="width: 100%; height: 400px; overflow: hidden;">
-                            <img src="<?php echo $first_image; ?>" class="bg-img" alt="<?php echo htmlspecialchars($property->name); ?>"<?php echo image_size_attrs($first_image); ?> style="width: 100%; height: 100%; object-fit: cover;">
-                        </div>
-                    </a>
-                </div>
-                <?php if (!empty($remaining_images)): ?>
-                    <div class="col-md-3 col-6 p-0">
-                        <?php 
-                        $col1_images = array_slice($remaining_images, 0, 2);
-                        foreach ($col1_images as $img): 
-                        ?>
-                        <a href="<?php echo $img; ?>">
-                            <div style="width: 100%; height: 200px; overflow: hidden;">
-                                <img src="<?php echo $img; ?>" class="bg-img" alt="<?php echo htmlspecialchars($property->name); ?>"<?php echo image_size_attrs($img); ?> style="width: 100%; height: 100%; object-fit: cover;">
-                            </div>
-                        </a>
-                        <?php endforeach; ?>
-                    </div>
-                    <div class="col-md-3 col-6 p-0">
-                        <?php 
-                        $col2_images = array_slice($remaining_images, 2, 2);
-                        foreach ($col2_images as $img): 
-                        ?>
-                        <a href="<?php echo $img; ?>">
-                            <div style="width: 100%; height: 200px; overflow: hidden;">
-                                <img src="<?php echo $img; ?>" class="bg-img" alt="<?php echo htmlspecialchars($property->name); ?>"<?php echo image_size_attrs($img); ?> style="width: 100%; height: 100%; object-fit: cover;">
-                            </div>
-                        </a>
-                        <?php endforeach; ?>
-                    </div>
-                <?php endif; ?>
-                <?php endif; ?>
-            </div>
-        </div>
-    </div>
-</section>
-<!-- slider section end -->
-
-<!-- single property header start -->
-<section class="without-top property-main small-section">
-    <div class="single-property-section">
-        <div class="container">
-            <div class="single-title">
-                <div class="left-single">
-                    <div class="d-flex">
-                        <h2 class="mb-0"><?php echo htmlspecialchars($property->name); ?></h2>
-                        <?php if($property->category): ?>
-                            <span><span class="label label-shadow ms-2"><?php echo ucfirst($property->category); ?></span></span>
-                        <?php endif; ?>
-                    </div>
-                    <p class="mt-1"><?php echo htmlspecialchars(place_label($property->location)); ?>, <?php echo htmlspecialchars($property->city); ?></p>
-               
-                   
-                </div>
-               
-            </div>
-        </div>
-    </div>
-</section>
-<!-- single property header end -->
-
-<!-- single property start -->
-<section class="single-property mt-0 pt-0">
+<section class="ah-pd">
     <div class="container">
-        <div class="row ratio_55">
-            <div class="col-xl-9 col-lg-8">
-                <div class="description-section tab-description">
-                    <div class="description-details">
-                        <div class="desc-box">
-                            <ul class="nav nav-tabs line-tab" id="top-tab" role="tablist">
-                                <li class="nav-item"><a data-bs-toggle="tab" class="nav-link active" href="#about">about</a></li>
-                                <li class="nav-item"><a data-bs-toggle="tab" class="nav-link" href="#feature">feature</a></li>
-                                <li class="nav-item"><a data-bs-toggle="tab" class="nav-link" href="#gallery">gallery</a></li>
-                                <?php if($property->video): ?>
-                                <li class="nav-item"><a data-bs-toggle="tab" class="nav-link" href="#video">video</a></li>
-                                <?php endif; ?>
-                                <?php if($property->floorplan): ?>
-                                <li class="nav-item"><a data-bs-toggle="tab" class="nav-link" href="#floor_plan">Floor plan</a></li>
-                                <?php endif; ?>
-                                <li class="nav-item"><a data-bs-toggle="tab" class="nav-link" href="#location-map">location</a></li>
-                            </ul>
-                            <div class="tab-content" id="top-tabContent">
-                                <div class="tab-pane fade show active about page-section" id="about">
-                                    <h4 class="content-title">Property Details
-                                        <a href="https://www.google.com/maps/search/<?php echo urlencode($property->location . ', ' . $property->city); ?>" target="_blank">
-                                            <i class="fa fa-map-marker-alt"></i> view on map</a>
-                                    </h4>
-                                    <div class="row">
-                                        <div class="col-md-6 col-xl-4">
-                                            <ul class="property-list-details">
-                                                <li><span>Property Type :</span> <?php echo htmlspecialchars($property->type ?: 'N/A'); ?></li>
-                                                <li><span>Property ID :</span> PROP<?php echo str_pad($property->id, 6, '0', STR_PAD_LEFT); ?></li>
-                                                <li><span>Property status :</span> <?php echo ucfirst($property->category); ?></li>
-                                                <li><span>Created Date :</span> <?php echo date('M d, Y', strtotime($property->created_at)); ?></li>
-                                            </ul>
-                                        </div>
-                                        <div class="col-md-6 col-xl-4">
-                                            <ul class="property-list-details">
-                                                <li><span>Price :</span> 
-                                                    <?php
-                                                    $price_unit = isset($property->price_unit) ? $property->price_unit : 'rupees';
-                                                    $display_price = $property->price;
-                                                    
-                                                    // Convert price from rupees to unit for display
-                                                    if ($price_unit == 'lakhs') {
-                                                        $display_price = $property->price / 100000;
-                                                        echo '₹' . number_format($display_price, 2) . ' Lakhs';
-                                                    } elseif ($price_unit == 'crores') {
-                                                        $display_price = $property->price / 10000000;
-                                                        echo '₹' . number_format($display_price, 2) . ' Crores';
-                                                    } else {
-                                                        echo '₹' . number_format($property->price, 2);
-                                                    }
-                                                    ?>
-                                                </li>
-                                                <li><span>Location :</span> <?php echo htmlspecialchars(place_label($property->location)); ?></li>
-                                                <li><span>City :</span> <?php echo htmlspecialchars($property->city); ?></li>
-                                            </ul>
-                                        </div>
-                                        <div class="col-md-6 col-xl-4">
-                                            <ul class="property-list-details">
-                                                <li><span>Status :</span> <?php echo ucfirst($property->status); ?></li>
-                                                <?php if(isset($property->is_featured) && $property->is_featured == 1): ?>
-                                                <li><span>Featured :</span> Yes</li>
-                                                <?php endif; ?>
-                                                <?php if(isset($property->is_latest) && $property->is_latest == 1): ?>
-                                                <li><span>Latest :</span> Yes</li>
-                                                <?php endif; ?>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                    <?php if($property->description): ?>
-                                    <h4 class="mt-4">Property Brief</h4>
-                                    <div class="row">
-                                        <div class="col-12">
-                                            <p class="font-roboto"><?php echo nl2br(htmlspecialchars($property->description)); ?></p>
-                                        </div>
-                                    </div>
-                                    <?php endif; ?>
-                                </div>
-                                <div class="tab-pane fade page-section" id="feature">
-                                    <h4 class="content-title">Nearby Places & Features</h4>
-                                    <?php if(!empty($nearby_places)): ?>
-                                    <div class="row">
-                                        <?php foreach($nearby_places as $place): ?>
-                                            <?php if(isset($place['title'])): ?>
-                                            <div class="col-xl-3 col-md-4 col-sm-6 mb-4">
-                                                <div class="feature-card-box">
-                                                    <div class="feature-icon">
-                                                        <i class="fas fa-map-marker-alt"></i>
-                                                    </div>
-                                                    <div class="feature-content">
-                                                        <h6 class="feature-title"><?php echo htmlspecialchars($place['title']); ?></h6>
-                                                        <?php if(isset($place['distance'])): ?>
-                                                            <div class="feature-distance">
-                                                                <span class="distance-badge">
-                                                                    <i class="fas fa-route"></i>
-                                                                    <strong><?php echo htmlspecialchars($place['distance']); ?></strong>
-                                                                </span>
-                                                            </div>
-                                                        <?php endif; ?>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <?php endif; ?>
-                                        <?php endforeach; ?>
-                                    </div>
-                                    <?php else: ?>
-                                        <div class="col-12">
-                                            <p class="font-roboto">No nearby places available for this property.</p>
-                                        </div>
-                                    <?php endif; ?>
-                                </div>
-                                <div class="tab-pane fade page-section ratio3_2" id="gallery">
-                                    <h4 class="content-title">gallery (<?php echo count($all_images); ?> images)</h4>
-                                    <?php if(!empty($all_images)): ?>
-                                    <div class="single-gallery">
-                                        <div class="gallery-for">
-                                            <?php foreach($all_images as $index => $img): ?>
-                                            <div>
-                                                <div class="bg-size" style="width: 100%; height: 500px; overflow: hidden;">
-                                                    <img src="<?php echo $img; ?>" class="bg-img" alt="<?php echo htmlspecialchars($property->name); ?> - Image <?php echo $index + 1; ?>" loading="lazy"<?php echo image_size_attrs($img); ?> style="width: 100%; height: 100%; object-fit: cover;">
-                                                </div>
-                                            </div>
-                                            <?php endforeach; ?>
-                                        </div>
-                                        <?php if(count($all_images) > 1): ?>
-                                        <div class="gallery-nav">
-                                            <?php foreach($all_images as $index => $img): ?>
-                                            <div>
-                                                <div style="width: 100%; height: 100px; overflow: hidden;">
-                                                    <img src="<?php echo $img; ?>" class="img-fluid" alt="<?php echo htmlspecialchars($property->name); ?> - Thumbnail <?php echo $index + 1; ?>" loading="lazy"<?php echo image_size_attrs($img); ?> style="width: 100%; height: 100%; object-fit: cover;">
-                                                </div>
-                                            </div>
-                                            <?php endforeach; ?>
-                                        </div>
-                                        <?php endif; ?>
-                                    </div>
-                                    <?php else: ?>
-                                        <p class="font-roboto">No gallery images available.</p>
-                                    <?php endif; ?>
-                                </div>
-                                <?php if($property->video): ?>
-                                <div class="tab-pane fade page-section ratio_40" id="video">
-                                    <h4 class="content-title">video</h4>
-                                    <div class="play-bg-image">
-                                        <?php 
-                                        $video_thumb = !empty($property->main_image) ? base_url($property->main_image) : base_url('assets/images/property/11.jpg');
-                                        ?>
-                                        <div class="bg-size">
-                                            <img src="<?php echo $video_thumb; ?>" class="bg-img" alt="<?php echo htmlspecialchars($property->name); ?>"<?php echo image_size_attrs($video_thumb); ?>>
-                                        </div>
-                                        <div class="icon-video">
-                                            <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#videomodal">
-                                                <i class="fas fa-play"></i>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <?php endif; ?>
-                                <?php if($property->floorplan): ?>
-                                <div class="tab-pane fade page-section" id="floor_plan">
-                                    <h4 class="content-title">Floor plan</h4>
-                                    <img src="<?php echo base_url($property->floorplan); ?>" alt="<?php echo htmlspecialchars($property->name); ?> floor plan" class="img-fluid" loading="lazy"<?php echo image_size_attrs($property->floorplan); ?>>
-                                </div>
-                                <?php endif; ?>
-                                <div class="tab-pane fade page-section" id="location-map">
-                                    <h4 class="content-title">location</h4>
-                                    <iframe title="realestate location" 
-                                        src="<?php echo $property->location_url; ?>" 
-                                        allowfullscreen></iframe>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+        <!-- gallery -->
+        <div class="ah-gallery n<?php echo $tile_count; ?>" id="ahGallery">
+            <?php foreach ($all_images as $i => $img): ?>
+            <a href="<?php echo $img; ?>" data-index="<?php echo $i; ?>" class="<?php echo $i >= $tile_count ? 'ah-hidden' : ''; ?>" title="<?php echo $pd_name; ?> photo <?php echo $i + 1; ?>">
+                <?php if ($i < $tile_count): ?>
+                <img src="<?php echo $img; ?>" alt="<?php echo $pd_name; ?><?php echo $i ? ' - photo ' . ($i + 1) : ''; ?>"<?php echo image_size_attrs($img); ?><?php echo $i ? ' loading="lazy"' : ''; ?>>
+                <?php if ($i == $tile_count - 1 && $image_count > $tile_count): ?>
+                <span class="ah-more"><i class="fas fa-images"></i> +<?php echo $image_count - $tile_count; ?> photos</span>
+                <?php endif; ?>
+                <?php endif; ?>
+            </a>
+            <?php endforeach; ?>
+        </div>
+
+        <!-- title / price -->
+        <div class="ah-head">
+            <div>
+                <div class="ah-badges">
+                    <?php if ($pd_category !== ''): ?><span class="ah-badge">For <?php echo htmlspecialchars(ucfirst($pd_category)); ?></span><?php endif; ?>
+                    <?php if ($pd_type !== ''): ?><span class="ah-badge gold"><?php echo htmlspecialchars(ucfirst($pd_type)); ?></span><?php endif; ?>
+                </div>
+                <h2><?php echo $pd_name; ?></h2>
+                <?php if ($pd_where !== ''): ?>
+                <p class="ah-loc"><i class="fas fa-map-marker-alt"></i> <?php echo htmlspecialchars($pd_where); ?></p>
+                <?php endif; ?>
+            </div>
+            <div class="ah-price">
+                <small>Price</small>
+                <strong><?php echo $pd_price !== '' ? $pd_price : 'Call for today\'s price'; ?></strong>
+                <div class="ah-btn-row">
+                    <a class="ah-btn ah-btn-primary" href="tel:+919363429797"><i class="fas fa-phone-alt"></i> Call</a>
+                    <a class="ah-btn ah-btn-wa" href="<?php echo htmlspecialchars($pd_wa); ?>" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                    <a class="ah-btn ah-btn-outline" href="#enquire"><i class="fas fa-envelope"></i> Enquire</a>
                 </div>
             </div>
-            <div class="col-xl-3 col-lg-4">
-                <div class="left-sidebar sticky-cls single-sidebar">
-                    <div class="filter-cards">
-                       
-                        <div class="advance-card">
-                            <h6>Enquiry Form</h6>
-                            <div class="category-property">
-                                <form id="propertyEnquiryForm">
-                                    <input type="hidden" name="property_id" value="<?php echo $property->id; ?>">
-                                    <div class="form-group">
-                                        <input type="text" class="form-control" name="name" placeholder="Your Name" required>
-                                    </div>
-                                    <div class="form-group">
-                                        <input type="email" class="form-control" name="email" placeholder="Email Address" required>
-                                    </div>
-                                    <div class="form-group">
-                                        <input type="tel" class="form-control" name="phone" placeholder="Phone Number" required>
-                                    </div>
-                                    <div class="form-group">
-                                        <textarea placeholder="Message" class="form-control" name="message" rows="3" required></textarea>
-                                    </div>
-                                    <button type="submit" class="btn btn-gradient color-2 btn-block btn-pill">Submit Enquiry</button>
-                                    <p class="mt-3 mb-0 font-roboto"><a href="<?php echo base_url('listing'); ?>">Back to the Coimbatore listings</a><br><a href="<?php echo base_url('contact'); ?>">Contact Ananya Homes</a><br><a href="<?php echo base_url('blog/steps-to-book-a-plot-in-coimbatore'); ?>">Read the steps to book a plot</a></p>
-                                    <?php
-                                    $area_guides = array(
-                                        'kovilpalayam' => array('plots-in-kovilpalayam', 'Kovilpalayam plot guide'),
-                                        'kariyampalayam' => array('plots-in-kariyampalayam', 'Kariyampalayam plot guide'),
-                                        'kurumbapalayam' => array('plots-in-kurumbapalayam', 'Kurumbapalayam plot guide'),
-                                        'saravanampatti' => array('plots-in-saravanampatti', 'Saravanampatti plot guide'),
-                                        'kalapatti' => array('plots-in-kalapatti', 'Kalapatti plot guide'),
-                                        'vadavalli' => array('plots-in-vadavalli', 'Vadavalli plot guide'),
-                                        'kovaipudur' => array('plots-in-kovaipudur', 'Kovaipudur plot guide'),
-                                        'thudiyalur' => array('plots-in-thudiyalur', 'Thudiyalur plot guide'),
-                                        'sulur' => array('plots-in-sulur', 'Sulur plot guide'),
-                                        'karamadai' => array('plots-in-karamadai', 'Karamadai plot guide'),
-                                        'periyanaickenpalayam' => array('plots-in-periyanaickenpalayam', 'Periyanaickenpalayam plot guide'),
-                                    );
-                                    $area_key = strtolower(trim((string) (isset($property->location) ? $property->location : '')));
-                                    if (isset($area_guides[$area_key])):
-                                    ?>
-                                    <p class="mt-2 mb-0 font-roboto"><a href="<?php echo base_url($area_guides[$area_key][0]); ?>"><?php echo htmlspecialchars($area_guides[$area_key][1]); ?></a></p>
-                                    <?php endif; ?>
-                                    <?php if (isset($property->name) && strcasecmp(trim((string) $property->name), 'Royal Village') === 0): ?>
-                                    <p class="mt-2 mb-0 font-roboto"><a href="<?php echo base_url('villa-plots-coimbatore'); ?>">How a villa plot differs from a ready villa</a></p>
-                                    <p class="mt-2 mb-0 font-roboto"><a href="<?php echo base_url('blog/low-budget-plots-in-coimbatore'); ?>">Low budget plots in Coimbatore</a>, with the price stored on this record.</p>
-                                    <?php endif; ?>
-                                    <?php if (!empty($property_faqs)): ?>
-                                    <h2 class="mt-4">Questions about this listing</h2>
-                                    <?php foreach ($property_faqs as $property_faq): ?>
-                                    <h3><?php echo htmlspecialchars($property_faq['q']); ?></h3>
-                                    <p class="font-roboto"><?php echo htmlspecialchars($property_faq['a']); ?></p>
-                                    <?php endforeach; ?>
-                                    <?php endif; ?>
-                                </form>
-                            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <!-- key facts -->
+                <div class="ah-card">
+                    <h2>Key facts</h2>
+                    <ul class="ah-facts">
+                        <?php if ($pd_price !== ''): ?>
+                        <li><span class="ah-ico"><i class="fas fa-rupee-sign"></i></span><span><small>Price</small><b><?php echo $pd_price; ?></b></span></li>
+                        <?php endif; ?>
+                        <?php if ($pd_type !== ''): ?>
+                        <li><span class="ah-ico"><i class="fas fa-layer-group"></i></span><span><small>Property type</small><b><?php echo htmlspecialchars($pd_type); ?></b></span></li>
+                        <?php endif; ?>
+                        <?php if ($pd_category !== ''): ?>
+                        <li><span class="ah-ico"><i class="fas fa-tag"></i></span><span><small>Listed for</small><b><?php echo htmlspecialchars(ucfirst($pd_category)); ?></b></span></li>
+                        <?php endif; ?>
+                        <?php if ($pd_locality !== ''): ?>
+                        <li><span class="ah-ico"><i class="fas fa-map-marker-alt"></i></span><span><small>Location</small><b><?php echo htmlspecialchars($pd_locality); ?></b></span></li>
+                        <?php endif; ?>
+                        <?php if ($pd_city !== ''): ?>
+                        <li><span class="ah-ico"><i class="fas fa-city"></i></span><span><small>City</small><b><?php echo htmlspecialchars($pd_city); ?></b></span></li>
+                        <?php endif; ?>
+                        <li><span class="ah-ico"><i class="fas fa-hashtag"></i></span><span><small>Property ID</small><b>PROP<?php echo str_pad($property->id, 6, '0', STR_PAD_LEFT); ?></b></span></li>
+                        <li><span class="ah-ico"><i class="fas fa-images"></i></span><span><small>Photos</small><b><?php echo $image_count; ?></b></span></li>
+                    </ul>
+                </div>
+
+                <?php if ($property->description): ?>
+                <div class="ah-card">
+                    <h2>About this property</h2>
+                    <div class="ah-desc" id="ahDesc">
+                        <p class="font-roboto"><?php echo nl2br(htmlspecialchars($property->description)); ?></p>
+                    </div>
+                    <button type="button" class="ah-readmore" id="ahReadMore" hidden>Read more <i class="fas fa-chevron-down"></i></button>
+                </div>
+                <?php endif; ?>
+
+                <?php if (!empty($nearby_places)): ?>
+                <div class="ah-card">
+                    <h2>Nearby places</h2>
+                    <ul class="ah-near">
+                        <?php foreach ($nearby_places as $place): ?>
+                            <?php if (!isset($place['title']) || $place['title'] === '') { continue; } ?>
+                            <li><i class="fas fa-map-pin"></i><span><?php echo htmlspecialchars($place['title']); ?></span><?php if (!empty($place['distance'])): ?><em><?php echo htmlspecialchars($place['distance']); ?></em><?php endif; ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+                <?php endif; ?>
+
+                <?php if ($property->video): ?>
+                <div class="ah-card">
+                    <h2>Video</h2>
+                    <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#videomodal" class="ah-btn ah-btn-primary"><i class="fas fa-play"></i> Watch the video</a>
+                </div>
+                <?php endif; ?>
+
+                <?php if ($property->floorplan): ?>
+                <div class="ah-card">
+                    <h2>Layout plan</h2>
+                    <img src="<?php echo base_url($property->floorplan); ?>" alt="<?php echo $pd_name; ?> floor plan" class="img-fluid rounded" loading="lazy"<?php echo image_size_attrs($property->floorplan); ?>>
+                </div>
+                <?php endif; ?>
+
+                <div class="ah-card">
+                    <h2>Location</h2>
+                    <?php if ($pd_map_ok): ?>
+                    <div class="ah-map mb-3">
+                        <iframe title="<?php echo $pd_name; ?> location map" src="<?php echo htmlspecialchars($pd_location_url); ?>" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                    <?php endif; ?>
+                    <?php if ($pd_where !== ''): ?><p class="ah-loc mb-3"><i class="fas fa-map-marker-alt"></i> <?php echo htmlspecialchars($pd_where); ?></p><?php endif; ?>
+                    <a class="ah-btn ah-btn-outline" href="<?php echo $pd_map_query; ?>" target="_blank" rel="noopener"><i class="fas fa-directions"></i> Open in Google Maps</a>
+                </div>
+
+                <?php if (!empty($property_faqs)): ?>
+                <div class="ah-card">
+                    <h2>Questions about this listing</h2>
+                    <div class="ah-faq">
+                        <?php foreach ($property_faqs as $fi => $property_faq): ?>
+                        <details<?php echo $fi === 0 ? ' open' : ''; ?>>
+                            <summary><span class="ah-q">Q</span><h3><?php echo htmlspecialchars($property_faq['q']); ?></h3></summary>
+                            <div class="ah-a"><p><?php echo htmlspecialchars($property_faq['a']); ?></p></div>
+                        </details>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+                <?php endif; ?>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="ah-sticky">
+                    <div class="ah-enquiry" id="enquire">
+                        <div class="ah-enquiry-head">
+                            <h2>Enquire about this property</h2>
+                            <p>Ask for today's price or a site visit.</p>
                         </div>
+                        <div class="ah-enquiry-body">
+                            <div class="ah-quick">
+                                <a class="ah-btn ah-btn-primary" href="tel:+919363429797"><i class="fas fa-phone-alt"></i> Call</a>
+                                <a class="ah-btn ah-btn-wa" href="<?php echo htmlspecialchars($pd_wa); ?>" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                            </div>
+                            <div class="ah-divider">or send a message</div>
+                            <form id="propertyEnquiryForm" class="ah-form">
+                                <input type="hidden" name="property_id" value="<?php echo $property->id; ?>">
+                                <div class="ah-field">
+                                    <label for="pe_name">Your name <span class="req">*</span></label>
+                                    <input type="text" class="form-control" id="pe_name" name="name" placeholder="Your name" autocomplete="name" required>
+                                </div>
+                                <div class="ah-field">
+                                    <label for="pe_phone">Phone number <span class="req">*</span></label>
+                                    <input type="tel" class="form-control" id="pe_phone" name="phone" placeholder="Phone number" autocomplete="tel" required>
+                                </div>
+                                <div class="ah-field">
+                                    <label for="pe_email">Email address <span class="req">*</span></label>
+                                    <input type="email" class="form-control" id="pe_email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                                </div>
+                                <div class="ah-field">
+                                    <label for="pe_message">Message <span class="req">*</span></label>
+                                    <textarea class="form-control" id="pe_message" name="message" rows="3" required>I am interested in <?php echo $pd_name; ?>. Please share today's price.</textarea>
+                                </div>
+                                <button type="submit" class="ah-submit">Submit Enquiry</button>
+                                <div id="propertyEnquiryMsg" class="mt-3" role="status"></div>
+                                <p class="ah-form-note">Or call <a href="tel:+919363429797">+91 93634 29797</a> / <a href="tel:+919944336364">+91 99443 36364</a></p>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="ah-card">
+                        <h3 class="ah-card-title">Helpful links</h3>
+                        <ul class="ah-guides">
+                            <li><a href="<?php echo base_url('listing'); ?>"><i class="fas fa-th-large"></i> Back to the Coimbatore listings</a></li>
+                            <li><a href="<?php echo base_url('contact'); ?>"><i class="fas fa-address-card"></i> Contact Ananya Homes</a></li>
+                            <li><a href="<?php echo base_url('blog/steps-to-book-a-plot-in-coimbatore'); ?>"><i class="fas fa-clipboard-check"></i> Read the steps to book a plot</a></li>
+                            <?php
+                            $area_guides = array(
+                                'kovilpalayam' => array('plots-in-kovilpalayam', 'Kovilpalayam plot guide'),
+                                'kariyampalayam' => array('plots-in-kariyampalayam', 'Kariyampalayam plot guide'),
+                                'kurumbapalayam' => array('plots-in-kurumbapalayam', 'Kurumbapalayam plot guide'),
+                                'saravanampatti' => array('plots-in-saravanampatti', 'Saravanampatti plot guide'),
+                                'kalapatti' => array('plots-in-kalapatti', 'Kalapatti plot guide'),
+                                'vadavalli' => array('plots-in-vadavalli', 'Vadavalli plot guide'),
+                                'kovaipudur' => array('plots-in-kovaipudur', 'Kovaipudur plot guide'),
+                                'thudiyalur' => array('plots-in-thudiyalur', 'Thudiyalur plot guide'),
+                                'sulur' => array('plots-in-sulur', 'Sulur plot guide'),
+                                'karamadai' => array('plots-in-karamadai', 'Karamadai plot guide'),
+                                'periyanaickenpalayam' => array('plots-in-periyanaickenpalayam', 'Periyanaickenpalayam plot guide'),
+                            );
+                            $area_key = strtolower(trim((string) (isset($property->location) ? $property->location : '')));
+                            if (isset($area_guides[$area_key])):
+                            ?>
+                            <li><a href="<?php echo base_url($area_guides[$area_key][0]); ?>"><i class="fas fa-map-marker-alt"></i> <?php echo htmlspecialchars($area_guides[$area_key][1]); ?></a></li>
+                            <?php endif; ?>
+                            <?php if (isset($property->name) && strcasecmp(trim((string) $property->name), 'Royal Village') === 0): ?>
+                            <li><a href="<?php echo base_url('villa-plots-coimbatore'); ?>"><i class="fas fa-home"></i> How a villa plot differs from a ready villa</a></li>
+                            <li><a href="<?php echo base_url('blog/low-budget-plots-in-coimbatore'); ?>"><i class="fas fa-wallet"></i> Low budget plots in Coimbatore</a></li>
+                            <?php endif; ?>
+                        </ul>
                     </div>
                 </div>
             </div>
         </div>
+
+        <?php if (!empty($related_properties)): ?>
+        <div class="mt-5">
+            <span class="ah-eyebrow">More layouts</span>
+            <h2 class="ah-h2">Other plots you may like</h2>
+            <div class="ah-related">
+                <?php foreach ($related_properties as $rel): ?>
+                <?php
+                    $rel_img = !empty($rel->main_image) ? base_url($rel->main_image) : base_url('assets/images/property/10.jpg');
+                    $rel_price = ah_format_price($rel->price, isset($rel->price_unit) ? $rel->price_unit : 'rupees');
+                    $rel_loc = place_label(isset($rel->location) ? $rel->location : '');
+                ?>
+                <a class="ah-rel" href="<?php echo base_url('property/' . $rel->public_slug); ?>">
+                    <div class="ah-rel-img"><img src="<?php echo $rel_img; ?>" alt="<?php echo htmlspecialchars($rel->name); ?>" loading="lazy"<?php echo image_size_attrs($rel_img); ?>></div>
+                    <div class="ah-rel-body">
+                        <h3><?php echo htmlspecialchars($rel->name); ?></h3>
+                        <p><i class="fas fa-map-marker-alt"></i> <?php echo htmlspecialchars(trim($rel_loc . ', ' . $rel->city, ' ,')); ?></p>
+                        <b><?php echo $rel_price !== '' ? $rel_price : 'Call for price'; ?></b>
+                    </div>
+                </a>
+                <?php endforeach; ?>
+            </div>
+        </div>
+        <?php endif; ?>
     </div>
 </section>
-<!-- single property end -->
+
+<!-- mobile action bar -->
+<div class="ah-mobile-bar">
+    <a class="ah-btn ah-btn-primary" href="tel:+919363429797"><i class="fas fa-phone-alt"></i> Call</a>
+    <a class="ah-btn ah-btn-wa" href="<?php echo htmlspecialchars($pd_wa); ?>" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    <a class="ah-btn ah-btn-gold" href="#enquire"><i class="fas fa-envelope"></i> Enquire</a>
+</div>
+
+<!-- lightbox -->
+<div class="ah-lb" id="ahLightbox" aria-hidden="true">
+    <button type="button" class="ah-lb-close" aria-label="Close">&times;</button>
+    <button type="button" class="ah-lb-prev" aria-label="Previous photo">&#8249;</button>
+    <img src="" alt="">
+    <button type="button" class="ah-lb-next" aria-label="Next photo">&#8250;</button>
+    <span class="ah-lb-count"></span>
+</div>
 
 <!-- Video Modal -->
 <?php if($property->video): ?>
@@ -385,122 +340,68 @@
 </div>
 <?php endif; ?>
 
+
 <script>
-// Wait for jQuery to be loaded
 (function() {
+    document.body.classList.add('ah-has-bar');
+
+    // Lightbox for the gallery
+    var gallery = document.getElementById('ahGallery');
+    var lb = document.getElementById('ahLightbox');
+    if (gallery && lb) {
+        var links = Array.prototype.slice.call(gallery.querySelectorAll('a'));
+        var img = lb.querySelector('img');
+        var count = lb.querySelector('.ah-lb-count');
+        var current = 0;
+        function show(i) {
+            current = (i + links.length) % links.length;
+            img.src = links[current].getAttribute('href');
+            img.alt = links[current].getAttribute('title') || '';
+            count.textContent = (current + 1) + ' / ' + links.length;
+        }
+        function open(i) { show(i); lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; }
+        function close() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+        links.forEach(function(a, i) { a.addEventListener('click', function(e) { e.preventDefault(); open(i); }); });
+        lb.querySelector('.ah-lb-close').addEventListener('click', close);
+        lb.querySelector('.ah-lb-prev').addEventListener('click', function() { show(current - 1); });
+        lb.querySelector('.ah-lb-next').addEventListener('click', function() { show(current + 1); });
+        lb.addEventListener('click', function(e) { if (e.target === lb) close(); });
+        document.addEventListener('keydown', function(e) {
+            if (!lb.classList.contains('open')) return;
+            if (e.key === 'Escape') close();
+            if (e.key === 'ArrowLeft') show(current - 1);
+            if (e.key === 'ArrowRight') show(current + 1);
+        });
+        if (links.length < 2) { lb.querySelector('.ah-lb-prev').style.display = 'none'; lb.querySelector('.ah-lb-next').style.display = 'none'; }
+    }
+
+    // Read more for long descriptions
+    var desc = document.getElementById('ahDesc');
+    var more = document.getElementById('ahReadMore');
+    if (desc && more && desc.scrollHeight > 340) {
+        desc.classList.add('is-clamped');
+        more.hidden = false;
+        more.addEventListener('click', function() {
+            desc.classList.remove('is-clamped');
+            more.hidden = true;
+        });
+    }
+
     function initPropertyDetailScript() {
         if (typeof jQuery === 'undefined') {
             setTimeout(initPropertyDetailScript, 100);
             return;
         }
-        
         jQuery(document).ready(function($) {
-            // Initialize gallery slider
-            function initGallerySlider() {
-                if (typeof $.fn.slick === 'undefined') {
-                    setTimeout(initGallerySlider, 100);
-                    return;
-                }
-                
-                var $galleryFor = $('.gallery-for');
-                var $galleryNav = $('.gallery-nav');
-                
-                if ($galleryFor.length) {
-                    // Check if already initialized
-                    if ($galleryFor.hasClass('slick-initialized')) {
-                        $galleryFor.slick('unslick');
-                    }
-                    
-                    if ($galleryNav.length && $galleryFor.find('div').length > 1) {
-                        // Initialize with navigation
-                        $galleryFor.slick({
-                            slidesToShow: 1,
-                            slidesToScroll: 1,
-                            arrows: true,
-                            fade: true,
-                            asNavFor: '.gallery-nav',
-                            prevArrow: '<button type="button" class="slick-prev"><i data-feather="chevron-left"></i></button>',
-                            nextArrow: '<button type="button" class="slick-next"><i data-feather="chevron-right"></i></button>'
-                        });
-                        
-                        if ($galleryNav.hasClass('slick-initialized')) {
-                            $galleryNav.slick('unslick');
-                        }
-                        
-                        $galleryNav.slick({
-                            slidesToShow: Math.min(4, $galleryNav.find('div').length),
-                            slidesToScroll: 1,
-                            asNavFor: '.gallery-for',
-                            dots: false,
-                            arrows: true,
-                            centerMode: false,
-                            focusOnSelect: true,
-                            prevArrow: '<button type="button" class="slick-prev"><i data-feather="chevron-left"></i></button>',
-                            nextArrow: '<button type="button" class="slick-next"><i data-feather="chevron-right"></i></button>',
-                            responsive: [
-                                {
-                                    breakpoint: 768,
-                                    settings: {
-                                        slidesToShow: Math.min(3, $galleryNav.find('div').length)
-                                    }
-                                },
-                                {
-                                    breakpoint: 480,
-                                    settings: {
-                                        slidesToShow: Math.min(2, $galleryNav.find('div').length)
-                                    }
-                                }
-                            ]
-                        });
-                    } else {
-                        // Single image or no navigation - simple slider
-                        if ($galleryFor.find('div').length > 1) {
-                            $galleryFor.slick({
-                                slidesToShow: 1,
-                                slidesToScroll: 1,
-                                arrows: true,
-                                fade: true,
-                                dots: true,
-                                prevArrow: '<button type="button" class="slick-prev"><i data-feather="chevron-left"></i></button>',
-                                nextArrow: '<button type="button" class="slick-next"><i data-feather="chevron-right"></i></button>'
-                            });
-                        }
-                    }
-                    
-                    // Reinitialize feather icons after slider
-                    setTimeout(function() {
-                        if (typeof feather !== 'undefined') {
-                            feather.replace();
-                        }
-                    }, 200);
-                }
-            }
-            
-            // Initialize gallery slider when tab is clicked
-            $('a[href="#gallery"]').on('shown.bs.tab', function() {
-                setTimeout(function() {
-                    initGallerySlider();
-                }, 300);
-            });
-            
-            // Also initialize on page load if gallery tab is active
-            setTimeout(function() {
-                if ($('#gallery').hasClass('active')) {
-                    initGallerySlider();
-                } else {
-                    // Initialize anyway for when user clicks the tab
-                    // But only if gallery elements exist
-                    if ($('.gallery-for').length > 0) {
-                        // Don't initialize until tab is shown
-                    }
-                }
-            }, 500);
-            
-            // Enquiry form submission
+            // Enquiry form submission (same endpoint and fields as before)
             $('#propertyEnquiryForm').on('submit', function(e) {
                 e.preventDefault();
-                var formData = $(this).serialize();
-                
+                var $form = $(this);
+                var $btn = $form.find('button[type="submit"]');
+                var $msg = $('#propertyEnquiryMsg');
+                var formData = $form.serialize();
+                $btn.prop('disabled', true).text('Sending...');
+                $msg.html('');
                 $.ajax({
                     url: '<?php echo base_url("enquiry/save"); ?>',
                     type: 'POST',
@@ -508,130 +409,24 @@
                     dataType: 'json',
                     success: function(response) {
                         if (response.success) {
-                            alert('Enquiry sent successfully!');
-                            $('#propertyEnquiryForm')[0].reset();
+                            $msg.html('<div class="alert alert-success mb-0">Thank you. Your enquiry has been sent. We will call you soon.</div>');
+                            $form[0].reset();
                         } else {
-                            alert('Error: ' + (response.message || 'Failed to send enquiry'));
+                            var errs = [];
+                            if (response.errors) { $.each(response.errors, function(k, v) { errs.push(v); }); }
+                            $msg.html('<div class="alert alert-danger mb-0">' + (errs.length ? errs.join('<br>') : (response.message || 'Failed to send enquiry')) + '</div>');
                         }
                     },
                     error: function() {
-                        alert('Error sending enquiry. Please try again.');
+                        $msg.html('<div class="alert alert-danger mb-0">Error sending enquiry. Please try again, or call us.</div>');
+                    },
+                    complete: function() {
+                        $btn.prop('disabled', false).text('Submit Enquiry');
                     }
                 });
             });
-            
-            // Reinitialize feather icons
-            setTimeout(function() {
-                if (typeof feather !== 'undefined') {
-                    feather.replace();
-                }
-            }, 300);
         });
     }
     initPropertyDetailScript();
 })();
-</script>
-
-<style>
-.feature-card-box {
-    background: #fff;
-    border: 1px solid #e8e8e8;
-    border-radius: 10px;
-    padding: 20px;
-    text-align: center;
-    transition: all 0.3s ease;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-}
-
-.feature-card-box:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-    border-color: #055a57;
-}
-
-.feature-icon {
-    width: 60px;
-    height: 60px;
-    background: linear-gradient(135deg, #055a57 0%, #055a57 100%);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 15px;
-    box-shadow: 0 4px 15px rgba(100, 50, 184, 0.3);
-}
-
-.feature-icon i {
-    font-size: 24px;
-    color: #fff;
-}
-
-.feature-content {
-    width: 100%;
-}
-
-.feature-title {
-    font-size: 16px;
-    font-weight: 600;
-    color: #2c2c2c;
-    margin-bottom: 10px;
-    line-height: 1.4;
-}
-
-.feature-distance {
-    margin-top: 8px;
-}
-
-.distance-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-    padding: 8px 16px;
-    border-radius: 20px;
-    font-size: 14px;
-    color: #055a57;
-    border: 1px solid #e0e0e0;
-    font-weight: 500;
-}
-
-.distance-badge i {
-    font-size: 12px;
-    color: #055a57;
-}
-
-.distance-badge strong {
-    font-weight: 700;
-    color: #055a57;
-    font-size: 15px;
-}
-
-@media (max-width: 768px) {
-    .feature-card-box {
-        padding: 15px;
-    }
-    
-    .feature-icon {
-        width: 50px;
-        height: 50px;
-    }
-    
-    .feature-icon i {
-        font-size: 20px;
-    }
-    
-    .feature-title {
-        font-size: 14px;
-    }
-    
-    .distance-badge {
-        padding: 6px 12px;
-        font-size: 12px;
-    }
-}
-</style>
+<\/script>

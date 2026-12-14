@@ -18,69 +18,69 @@
     <!-- breadcrumb end -->
     
     <!-- Get in touch section start -->
-    <section class="small-section get-in-touch">
-        <div class="container"> 
-            <div class="row">
-                <div class="col-lg-6 contact-img">
-                    <img src="<?php echo base_url('assets/images/inner-pages/1.png'); ?>" class="img-fluid" alt="Get in touch with Ananya Homes" width="600" height="610" loading="lazy">
-                </div>
-                <div class="col-lg-6">
-                    <div class="log-in">
-                        <div class="mb-4 text-start">
-                            <h2>Let's Get In Touch</h2>
+    <section class="ah-contact" style="background: var(--ah-cream);">
+        <div class="container">
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-5">
+                    <div class="ah-info">
+                        <span class="ah-eyebrow" style="background: rgba(255,255,255,.14); color: #ffd58a;">Ananya Homes</span>
+                        <h2>Visit or call us</h2>
+                        <p>Ask for today's price, the papers for a plot, or a site visit. Call, WhatsApp or send the form and we will get back to you.</p>
+                        <div class="ah-info-item">
+                            <span class="ah-ico"><i class="fas fa-map-marker-alt"></i></span>
+                            <div>
+                                <h3>Our address</h3>
+                                <p>No: 1/359D, Dheeran Arcade,<br>Sathy Road (Opp to LGB),<br>Ganesapuram, Coimbatore - 641107</p>
+                            </div>
                         </div>
-                        <form id="contactForm" class="row gx-3">
-                            <div class="form-group col-md-12">
-                                <div class="input-group">
-                                    <div class="input-group-prepend">
-                                        <div class="input-group-text">
-                                            <i data-feather="user"></i>
-                                        </div>
-                                    </div>
-                                    <input type="text" class="form-control" name="name" id="contact_name" placeholder="Enter your name" required>
-                                </div>
+                        <div class="ah-info-item">
+                            <span class="ah-ico"><i class="fas fa-phone-alt"></i></span>
+                            <div>
+                                <h3>Phone</h3>
+                                <p><?php $this->load->view('layouts/phone_links'); ?></p>
                             </div>
-                            <div class="form-group col-md-6">
-                                <div class="input-group">
-                                    <div class="input-group-prepend">
-                                        <div class="input-group-text">
-                                            <i data-feather="phone"></i>
-                                        </div>
-                                    </div>
-                                    <input 
-                                            placeholder="phone number"
-                                            class="form-control" 
-                                            name="phone" 
-                                            id="tbNumbers" 
-                                            type="tel"
-                                            maxlength="20">
-                                </div>
+                        </div>
+                        <div class="ah-info-item">
+                            <span class="ah-ico"><i class="fas fa-envelope"></i></span>
+                            <div>
+                                <h3>Email</h3>
+                                <p><a href="mailto:ananyahomes112@gmail.com">ananyahomes112@gmail.com</a></p>
                             </div>
-                            <div class="form-group col-md-6">
-                                <div class="input-group">
-                                    <div class="input-group-prepend">
-                                        <div class="input-group-text">
-                                            <i data-feather="mail"></i>
-                                        </div>
-                                    </div>
-                                    <input type="email" class="form-control" name="email" id="contact_email" placeholder="email address" required>
-                                </div>
+                        </div>
+                        <div class="ah-btn-row">
+                            <a class="ah-btn ah-btn-gold" href="tel:+919363429797"><i class="fas fa-phone-alt"></i> Call now</a>
+                            <a class="ah-btn ah-btn-wa" href="https://wa.me/919944336364" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                            <a class="ah-btn ah-btn-outline" href="https://www.google.com/maps/search/<?php echo urlencode('Dheeran Arcade, Sathy Road, Ganesapuram, Coimbatore 641107'); ?>" target="_blank" rel="noopener"><i class="fas fa-directions"></i> Directions</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="ah-form-card">
+                        <h2>Let's Get In Touch</h2>
+                        <p class="ah-form-intro">Fill in the form and our team will reply soon. Fields marked <span class="text-danger">*</span> are required.</p>
+                        <form id="contactForm" class="ah-form row gx-3">
+                            <div class="ah-field col-md-12">
+                                <label for="contact_name">Your name <span class="req">*</span></label>
+                                <input type="text" class="form-control" name="name" id="contact_name" placeholder="Enter your name" autocomplete="name" required>
                             </div>
-                            <div class="form-group col-md-12">
-                                <div class="input-group">
-                                    <div class="input-group-prepend">
-                                        <div class="input-group-text">
-                                            <i data-feather="file-text"></i>
-                                        </div>
-                                    </div>
-                                    <input type="text" class="form-control" name="subject" id="contact_subject" placeholder="Subject (optional)">
-                                </div>
+                            <div class="ah-field col-md-6">
+                                <label for="tbNumbers">Phone number</label>
+                                <input placeholder="Phone number" class="form-control" name="phone" id="tbNumbers" type="tel" maxlength="20" autocomplete="tel">
                             </div>
-                            <div class="form-group col-md-12">
-                                <textarea class="form-control" name="message" id="contact_message" rows="6" placeholder="Write your message here" required></textarea>
+                            <div class="ah-field col-md-6">
+                                <label for="contact_email">Email address <span class="req">*</span></label>
+                                <input type="email" class="form-control" name="email" id="contact_email" placeholder="you@example.com" autocomplete="email" required>
+                            </div>
+                            <div class="ah-field col-md-12">
+                                <label for="contact_subject">Subject <span style="font-weight:400;color:#5b6b69;">(optional)</span></label>
+                                <input type="text" class="form-control" name="subject" id="contact_subject" placeholder="For example: site visit, plot price">
+                            </div>
+                            <div class="ah-field col-md-12">
+                                <label for="contact_message">Message <span class="req">*</span></label>
+                                <textarea class="form-control" name="message" id="contact_message" rows="5" placeholder="Write your message here" required></textarea>
                             </div>
                             <div class="col-md-12 submit-btn">
-                                <button class="btn btn-gradient color-2 btn-pill" type="submit">Send Your Message</button>
+                                <button class="ah-submit" type="submit">Send Your Message</button>
                             </div>
                         </form>
                         <div id="contactFormMessage" class="mt-3"></div>
@@ -91,41 +91,6 @@
     </section>
     <!-- Get in touch section end -->
 
-    <!-- contact details section start -->
-    <section class="small-section contact_section pt-0 contact_bottom">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-4 col-sm-6">
-                    <div class="contact_wrap">
-                        <i data-feather="map-pin"></i>
-                        <h4>Our Address</h4>
-                        <p class="font-roboto">No: 1/359D, Dheeran Arcade <br>
-                            Sathy Road (Opp to LGB) <br>
-                            Ganesapuram <br>
-                            Coimbatore - 641107
-                        </p>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-sm-6">
-                    <div class="contact_wrap">
-                        <i data-feather="phone"></i>
-                        <h4>Phone Number</h4>
-                        <p class="font-roboto"><?php $this->load->view('layouts/phone_links'); ?></p>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-sm-6">
-                    <div class="contact_wrap">
-                        <i data-feather="mail"></i>
-                        <h4>Email Address</h4>
-                        <ul>
-                            <li>ananyahomes112@gmail.com</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- contact details section end -->
 
 <script>
 // Wait for jQuery to be loaded

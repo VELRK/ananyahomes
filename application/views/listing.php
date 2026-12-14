@@ -537,16 +537,24 @@
     <!-- property grid start -->
     <section class="property-section">
         <div class="container">
-            <p class="font-roboto pt-4 mb-2">Looking for a plot in Coimbatore? These are the layouts we are showing now, including land for sale in Coimbatore and <a href="<?php echo base_url('villa-plots-coimbatore'); ?>">villa plots in Coimbatore</a>. Come and walk them with us, or call +91 93634 29797 or +91 99443 36364 and we will tell you today's price on the one you like. If you want a little context first, read <a href="<?php echo base_url('blog/plot-prices-in-coimbatore'); ?>">how prices vary by area</a> and <a href="<?php echo base_url('blog/low-budget-plots-in-coimbatore'); ?>">low budget plots in Coimbatore</a>. Still deciding between a layout plot and open land? Our guide to <a href="<?php echo base_url('blog/buying-land-in-coimbatore'); ?>">buying land in Coimbatore</a> compares the two. If you are abroad, see how <a href="<?php echo base_url('blog/buying-a-plot-in-coimbatore-as-an-nri'); ?>">NRIs can buy a plot in Coimbatore</a>.</p>
-            <h2 lang="ta" class="font-roboto" style="font-size: 1.35rem; margin-top: 0.5rem;">கோயம்புத்தூரில் மனைகள் விற்பனைக்கு</h2>
-            <p lang="ta" class="font-roboto">கோயம்புத்தூரில் மனை தேடுகிறீர்களா? இங்கே எங்கள் திட்டங்கள் இருக்கின்றன. இன்றைய விலையை அறிய +91 93634 29797 அல்லது +91 99443 36364 எண்ணில் அழையுங்கள், அல்லது நேரில் வாருங்கள். <a href="<?php echo base_url('plots-in-kovilpalayam'); ?>">கோவில்பாளையம்</a>, <a href="<?php echo base_url('plots-in-kariyampalayam'); ?>">காரியம்பாளையம்</a>, <a href="<?php echo base_url('plots-in-kurumbapalayam'); ?>">குரும்பப்பாளையம்</a> பக்கங்களையும் பாருங்கள்.</p>
-            <h2>Before you visit</h2>
-            <h3>Are these plots for sale in Coimbatore?</h3>
-            <p class="font-roboto">Yes. These are the plots and villas we are showing now, including land for sale in Coimbatore and villa plots in Coimbatore. Come and walk them with us.</p>
-            <h3>How do I get today's price?</h3>
-            <p class="font-roboto">Call +91 93634 29797 or +91 99443 36364 and tell us which layout you like. We will share today's price for that plot.</p>
-            <h3>What should I ask before I pay a token?</h3>
-            <p class="font-roboto">Ask us for the layout plan, the patta and chitta, and the encumbrance certificate your lawyer wants to see. If a layout is approved, we will show you the approval for that layout.</p>
+            <div class="ah-intro">
+                <div class="row g-4 align-items-center position-relative" style="z-index:1;">
+                    <div class="col-lg-8">
+                        <span class="ah-eyebrow">Plots for sale in Coimbatore</span>
+                        <h2 class="ah-h2">Looking for a plot in Coimbatore?</h2>
+                        <p>These are the layouts we are showing now, including land for sale in Coimbatore and <a href="<?php echo base_url('villa-plots-coimbatore'); ?>">villa plots in Coimbatore</a>. Come and walk them with us.</p>
+                        <p class="mb-0">Call us and we will tell you today's price on the one you like. Want some context first? See the <a href="#buying-guide">buying guides and questions</a> below the listings.</p>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="ah-callbox">
+                            <h3>Get today's price</h3>
+                            <p>Tell us which layout you like.</p>
+                            <a class="ah-btn ah-btn-gold" href="tel:+919363429797"><i class="fas fa-phone-alt"></i> +91 93634 29797</a>
+                            <a class="ah-btn ah-btn-outline" href="tel:+919944336364"><i class="fas fa-phone-alt"></i> +91 99443 36364</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
             <div class="row ratio_55">
                 <div class="col-12 property-grid-3">
                     <div class="filter-panel tab-top-panel">
@@ -768,6 +776,60 @@
         </div>
     </section>
     <!-- property grid end -->
+    <!-- buying guide and FAQ start -->
+    <section class="ah-section is-cream" id="buying-guide">
+        <div class="container">
+            <div class="row g-4 g-lg-5">
+                <div class="col-lg-6">
+                    <span class="ah-eyebrow">Read before you buy</span>
+                    <h2 class="ah-h2">Guides for buying a plot in Coimbatore</h2>
+                    <div class="ah-copy">
+                        <p>If you want a little context first, read how prices vary by area and our notes on low budget plots in Coimbatore. Still deciding between a layout plot and open land? Our guide to buying land in Coimbatore compares the two. If you are abroad, see how NRIs can buy a plot in Coimbatore.</p>
+                    </div>
+                    <ul class="ah-link-grid mt-3">
+                        <li><a class="ah-link-card" href="<?php echo base_url('villa-plots-coimbatore'); ?>"><span class="ah-ico"><i class="fas fa-home"></i></span><span><strong>Villa plots in Coimbatore</strong><span class="ah-sub">How a villa plot differs from a ready villa</span></span></a></li>
+                        <li><a class="ah-link-card" href="<?php echo base_url('blog/plot-prices-in-coimbatore'); ?>"><span class="ah-ico"><i class="fas fa-chart-line"></i></span><span><strong>How prices vary by area</strong><span class="ah-sub">Plot prices in Coimbatore</span></span></a></li>
+                        <li><a class="ah-link-card" href="<?php echo base_url('blog/low-budget-plots-in-coimbatore'); ?>"><span class="ah-ico"><i class="fas fa-wallet"></i></span><span><strong>Low budget plots in Coimbatore</strong><span class="ah-sub">Where to start on a smaller budget</span></span></a></li>
+                        <li><a class="ah-link-card" href="<?php echo base_url('blog/buying-land-in-coimbatore'); ?>"><span class="ah-ico"><i class="fas fa-balance-scale"></i></span><span><strong>Buying land in Coimbatore</strong><span class="ah-sub">Layout plot or open land, compared</span></span></a></li>
+                        <li><a class="ah-link-card" href="<?php echo base_url('blog/buying-a-plot-in-coimbatore-as-an-nri'); ?>"><span class="ah-ico"><i class="fas fa-globe-asia"></i></span><span><strong>NRIs can buy a plot in Coimbatore</strong><span class="ah-sub">Buying from abroad, step by step</span></span></a></li>
+                    </ul>
+                    <h3 class="ah-h3 mt-4">Plots by area</h3>
+                    <ul class="ah-chips">
+                        <li><a class="ah-chip" href="<?php echo base_url('plots-in-kovilpalayam'); ?>"><i class="fas fa-map-marker-alt"></i> Plots in Kovilpalayam</a></li>
+                        <li><a class="ah-chip" href="<?php echo base_url('plots-in-kariyampalayam'); ?>"><i class="fas fa-map-marker-alt"></i> Plots in Kariyampalayam</a></li>
+                        <li><a class="ah-chip" href="<?php echo base_url('plots-in-kurumbapalayam'); ?>"><i class="fas fa-map-marker-alt"></i> Plots in Kurumbapalayam</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-6">
+                    <span class="ah-eyebrow">Questions</span>
+                    <h2 class="ah-h2">Before you visit</h2>
+                    <div class="ah-faq">
+                        <details open>
+                            <summary><span class="ah-q">Q</span><h3>Are these plots for sale in Coimbatore?</h3></summary>
+                            <div class="ah-a"><p>Yes. These are the plots and villas we are showing now, including land for sale in Coimbatore and villa plots in Coimbatore. Come and walk them with us.</p></div>
+                        </details>
+                        <details>
+                            <summary><span class="ah-q">Q</span><h3>How do I get today's price?</h3></summary>
+                            <div class="ah-a"><p>Call <a href="tel:+919363429797">+91 93634 29797</a> or <a href="tel:+919944336364">+91 99443 36364</a> and tell us which layout you like. We will share today's price for that plot.</p></div>
+                        </details>
+                        <details>
+                            <summary><span class="ah-q">Q</span><h3>What should I ask before I pay a token?</h3></summary>
+                            <div class="ah-a"><p>Ask us for the layout plan, the patta and chitta, and the encumbrance certificate your lawyer wants to see. If a layout is approved, we will show you the approval for that layout.</p></div>
+                        </details>
+                    </div>
+                    <div class="ah-side-card mt-4">
+                        <h3 class="ah-h3 mb-2">Want to walk a layout with us?</h3>
+                        <p class="ah-lead mb-3">Call either number and we will fix a site visit.</p>
+                        <div class="ah-btn-row">
+                            <a class="ah-btn ah-btn-primary" href="tel:+919363429797"><i class="fas fa-phone-alt"></i> +91 93634 29797</a>
+                            <a class="ah-btn ah-btn-outline" href="tel:+919944336364"><i class="fas fa-phone-alt"></i> +91 99443 36364</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- buying guide and FAQ end -->
 <?php $this->load->view('areas/links', array('areas_links_context' => 'page')); ?>
 
 <script>
@@ -1196,7 +1258,7 @@
 </script>
 
 <!-- Enquiry Modal -->
-<div class="modal fade" id="enquiryModal" tabindex="-1" aria-labelledby="enquiryModalLabel" aria-hidden="true">
+<div class="modal fade ah-modal" id="enquiryModal" tabindex="-1" aria-labelledby="enquiryModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
@@ -1204,18 +1266,18 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form id="listingEnquiryForm">
+                <form id="listingEnquiryForm" class="ah-form">
                     <input type="hidden" name="property_id" id="modal_property_id" value="">
                     <div class="form-group mb-3">
                         <label class="form-label">Property Name</label>
                         <input type="text" class="form-control" id="modal_property_name" readonly>
                     </div>
                     <div class="form-group mb-3">
-                        <label class="form-label">Your Name <span class="text-danger">*</span></label>
+                        <label class="form-label">Your Name <span class="req">*</span></label>
                         <input type="text" class="form-control" name="name" placeholder="Enter your name" required>
                     </div>
                     <div class="form-group mb-3">
-                        <label class="form-label">Email Address <span class="text-danger">*</span></label>
+                        <label class="form-label">Email Address <span class="req">*</span></label>
                         <input type="email" class="form-control" name="email" placeholder="Enter your email" required>
                     </div>
                     <div class="form-group mb-3">
@@ -1223,13 +1285,14 @@
                         <input type="tel" class="form-control" name="phone" placeholder="Enter your phone number">
                     </div>
                     <div class="form-group mb-3">
-                        <label class="form-label">Message <span class="text-danger">*</span></label>
+                        <label class="form-label">Message <span class="req">*</span></label>
                         <textarea class="form-control" name="message" rows="4" placeholder="Enter your message" required></textarea>
                     </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-gradient color-2 btn-pill">Submit Enquiry</button>
+                    <div class="ah-modal-actions">
+                        <button type="button" class="ah-cancel" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="ah-submit">Submit Enquiry</button>
                     </div>
+                    <p class="ah-form-note">Or call <a href="tel:+919363429797">+91 93634 29797</a> / <a href="tel:+919944336364">+91 99443 36364</a></p>
                 </form>
             </div>
         </div>

@@ -1039,20 +1039,55 @@ header.header-1 .sidebar-bar {
 
 
 
-    <section class="small-section">
+    <!-- questions before you visit start -->
+    <section class="ah-section is-cream">
         <div class="container">
-            <div class="title-2">
-                <h2>Questions before you visit</h2>
+            <div class="row g-4 g-lg-5 align-items-start">
+                <div class="col-lg-5">
+                    <span class="ah-eyebrow">Plan your visit</span>
+                    <h2 class="ah-h2">Questions before you visit</h2>
+                    <p class="ah-lead">Come and see the plots with us. Here is where to find us and how to reach us.</p>
+                    <div class="ah-side-card">
+                        <ul class="ah-contact-lines">
+                            <li><i class="fas fa-map-marker-alt"></i><span>No. 1/359D, Dheeran Arcade, Sathy Road (opposite LGB), Ganesapuram, Coimbatore 641107</span></li>
+                            <li><i class="fas fa-phone-alt"></i><span><a href="tel:+919363429797">+91 93634 29797</a><br><a href="tel:+919944336364">+91 99443 36364</a></span></li>
+                        </ul>
+                        <div class="ah-btn-row">
+                            <a class="ah-btn ah-btn-primary" href="tel:+919363429797"><i class="fas fa-phone-alt"></i> Call now</a>
+                            <a class="ah-btn ah-btn-wa" href="https://wa.me/919944336364" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="ah-faq">
+                        <details open>
+                            <summary><span class="ah-q">Q</span><h3>Where is Ananya Homes?</h3></summary>
+                            <div class="ah-a"><p>The office is at No. 1/359D, Dheeran Arcade, Sathy Road (opposite LGB), Ganesapuram, Coimbatore 641107. The map in the footer opens the same place.</p></div>
+                        </details>
+                        <details>
+                            <summary><span class="ah-q">Q</span><h3>Which numbers can I call?</h3></summary>
+                            <div class="ah-a"><p>Call <a href="tel:+919363429797">+91 93634 29797</a> or <a href="tel:+919944336364">+91 99443 36364</a>. Both numbers are also on the <a href="<?php echo base_url('contact'); ?>">contact page</a> and in the footer.</p></div>
+                        </details>
+                        <details>
+                            <summary><span class="ah-q">Q</span><h3>Where do I see the plots that are published now?</h3></summary>
+                            <div class="ah-a"><p>Open the listings page for the current projects, then the area pages for Kovilpalayam, Kariyampalayam and Kurumbapalayam if you want the locality notes beside them.</p></div>
+                        </details>
+                    </div>
+                </div>
             </div>
-            <h3>Where is Ananya Homes?</h3>
-            <p class="font-roboto">The office is at No. 1/359D, Dheeran Arcade, Sathy Road (opposite LGB), Ganesapuram, Coimbatore 641107. The map in the footer opens the same place.</p>
-            <h3>Which numbers can I call?</h3>
-            <p class="font-roboto">Call +91 93634 29797 or +91 99443 36364. Both numbers are also on the contact page and in the footer.</p>
-            <h3>Where do I see the plots that are published now?</h3>
-            <p class="font-roboto">Open the listings page for the current projects, then the area pages for Kovilpalayam, Kariyampalayam and Kurumbapalayam if you want the locality notes beside them.</p>
-            <p class="font-roboto">Start with the <a href="<?php echo base_url('listing'); ?>">Coimbatore listings</a>, then <a href="<?php echo base_url('plots-in-kovilpalayam'); ?>">plots in Kovilpalayam</a>, <a href="<?php echo base_url('plots-in-kariyampalayam'); ?>">plots in Kariyampalayam</a> and <a href="<?php echo base_url('plots-in-kurumbapalayam'); ?>">plots in Kurumbapalayam</a>. The guides on <a href="<?php echo base_url('blog/plot-prices-in-coimbatore'); ?>">how plot prices vary by area</a>, <a href="<?php echo base_url('blog/low-budget-plots-in-coimbatore'); ?>">low budget plots in Coimbatore</a> and <a href="<?php echo base_url('blog/steps-to-book-a-plot-in-coimbatore'); ?>">the steps to book a plot</a> stay with the records we publish.</p>
+            <h3 class="ah-h3 mt-5">Start with the Coimbatore listings</h3>
+            <ul class="ah-link-grid">
+                <li><a class="ah-link-card" href="<?php echo base_url('listing'); ?>"><span class="ah-ico"><i class="fas fa-th-large"></i></span><span><strong>Coimbatore listings</strong><span class="ah-sub">Current projects we are showing</span></span></a></li>
+                <li><a class="ah-link-card" href="<?php echo base_url('plots-in-kovilpalayam'); ?>"><span class="ah-ico"><i class="fas fa-map-marker-alt"></i></span><span><strong>Plots in Kovilpalayam</strong><span class="ah-sub">Projects and locality notes</span></span></a></li>
+                <li><a class="ah-link-card" href="<?php echo base_url('plots-in-kariyampalayam'); ?>"><span class="ah-ico"><i class="fas fa-map-marker-alt"></i></span><span><strong>Plots in Kariyampalayam</strong><span class="ah-sub">Projects and locality notes</span></span></a></li>
+                <li><a class="ah-link-card" href="<?php echo base_url('plots-in-kurumbapalayam'); ?>"><span class="ah-ico"><i class="fas fa-map-marker-alt"></i></span><span><strong>Plots in Kurumbapalayam</strong><span class="ah-sub">Projects and locality notes</span></span></a></li>
+                <li><a class="ah-link-card" href="<?php echo base_url('blog/plot-prices-in-coimbatore'); ?>"><span class="ah-ico"><i class="fas fa-chart-line"></i></span><span><strong>How plot prices vary by area</strong><span class="ah-sub">Guide</span></span></a></li>
+                <li><a class="ah-link-card" href="<?php echo base_url('blog/low-budget-plots-in-coimbatore'); ?>"><span class="ah-ico"><i class="fas fa-wallet"></i></span><span><strong>Low budget plots in Coimbatore</strong><span class="ah-sub">Guide</span></span></a></li>
+                <li><a class="ah-link-card" href="<?php echo base_url('blog/steps-to-book-a-plot-in-coimbatore'); ?>"><span class="ah-ico"><i class="fas fa-clipboard-check"></i></span><span><strong>The steps to book a plot</strong><span class="ah-sub">Guide</span></span></a></li>
+            </ul>
         </div>
     </section>
+    <!-- questions before you visit end -->
 
     <!--our new offer section start -->
     <section class="offer-section banner-section layout1-bg slick-between ">
@@ -1131,7 +1166,7 @@ header.header-1 .sidebar-bar {
     <!-- brand 2 end -->
 
 <!-- Enquiry Modal -->
-<div class="modal fade" id="enquiryModal" tabindex="-1" aria-labelledby="enquiryModalLabel" aria-hidden="true">
+<div class="modal fade ah-modal" id="enquiryModal" tabindex="-1" aria-labelledby="enquiryModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
@@ -1139,18 +1174,18 @@ header.header-1 .sidebar-bar {
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form id="homeEnquiryForm">
+                <form id="homeEnquiryForm" class="ah-form">
                     <input type="hidden" name="property_id" id="modal_property_id" value="">
                     <div class="form-group mb-3">
                         <label class="form-label">Property Name</label>
                         <input type="text" class="form-control" id="modal_property_name" readonly>
                     </div>
                     <div class="form-group mb-3">
-                        <label class="form-label">Your Name <span class="text-danger">*</span></label>
+                        <label class="form-label">Your Name <span class="req">*</span></label>
                         <input type="text" class="form-control" name="name" placeholder="Enter your name" required>
                     </div>
                     <div class="form-group mb-3">
-                        <label class="form-label">Email Address <span class="text-danger">*</span></label>
+                        <label class="form-label">Email Address <span class="req">*</span></label>
                         <input type="email" class="form-control" name="email" placeholder="Enter your email" required>
                     </div>
                     <div class="form-group mb-3">
@@ -1158,13 +1193,14 @@ header.header-1 .sidebar-bar {
                         <input type="tel" class="form-control" name="phone" placeholder="Enter your phone number">
                     </div>
                     <div class="form-group mb-3">
-                        <label class="form-label">Message <span class="text-danger">*</span></label>
+                        <label class="form-label">Message <span class="req">*</span></label>
                         <textarea class="form-control" name="message" rows="4" placeholder="Enter your message" required></textarea>
                     </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-gradient color-2 btn-pill">Submit Enquiry</button>
+                    <div class="ah-modal-actions">
+                        <button type="button" class="ah-cancel" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="ah-submit">Submit Enquiry</button>
                     </div>
+                    <p class="ah-form-note">Or call <a href="tel:+919363429797">+91 93634 29797</a> / <a href="tel:+919944336364">+91 99443 36364</a></p>
                 </form>
             </div>
         </div>

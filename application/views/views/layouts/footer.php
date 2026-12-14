@@ -10,7 +10,7 @@
                             </h5>
                             <div class="footer-content">
                                 <a href="<?php echo base_url(); ?>">
-                                    <img src="<?php echo base_url('assets/images/logo/1.png'); ?>" alt="">
+                                    <img src="<?php echo base_url('assets/images/logo/ananya-homes-logo-white.png'); ?>" alt="">
                                 </a>
                                 <p>This home provides entertaining spaces with a kitchen opening...</p>
                                 <div class="footer-contact">

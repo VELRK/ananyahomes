@@ -7,7 +7,7 @@
     <meta name="description" content="Sheltos - enterprise home page">
     <meta name="keywords" content="sheltos">
     <meta name="author" content="sheltos">
-    <link rel="icon" href="<?php echo base_url('assets/images/favicon.png'); ?>" type="image/x-icon" />
+    <link rel="icon" href="<?php echo base_url('favicon.ico'); ?>" type="image/x-icon" />
     <title><?php echo isset($title) ? $title : 'Sheltos - Real Estate'; ?></title>
 
     <!--Google font-->
@@ -54,7 +54,7 @@
                     <div class="menu">
                         <div class="brand-logo">
                             <a href="<?php echo base_url(); ?>">
-                                <img src="<?php echo base_url('assets/images/logo/1.png'); ?>" alt="" class="img-fluid">
+                                <img src="<?php echo base_url('assets/images/logo/ananya-homes-logo-white.png'); ?>" alt="" class="img-fluid">
                             </a>
                         </div>
                         <nav>

@@ -10,7 +10,7 @@
                             </h5>
                             <div class="footer-content">
                                 <a href="<?php echo base_url(); ?>">
-                                    <img src="<?php echo base_url('assets/images/logo/1.png'); ?>" alt="Ananya Homes">
+                                    <img src="<?php echo base_url('assets/images/logo/ananya-homes-logo-white.png'); ?>" alt="Ananya Homes" class="ah-logo ah-logo-footer" width="517" height="128" loading="lazy">
                                 </a>
                                 <p> </p>
                                 <div class="footer-contact">

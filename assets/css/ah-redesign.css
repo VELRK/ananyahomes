@@ -212,3 +212,18 @@
 .ah-intro-wrap{background:var(--ah-cream);padding:48px 0 0}
 .ah-intro-wrap .ah-intro{margin:0}
 @media (max-width:991px){.ah-intro-wrap{padding-top:32px}}
+
+/* New Ananya Homes logo (horizontal). Header and footer backgrounds are dark, so both use the white-wordmark file. */
+header .menu .brand-logo img.ah-logo-header{width:auto!important;height:58px!important;max-width:100%;display:block}
+header .menu .brand-logo a{display:inline-flex;align-items:center}
+footer.footer-brown .footer-details img.ah-logo-footer{width:auto!important;height:64px!important;max-width:100%;margin:0 0 22px!important;display:block}
+@media (max-width:991px){
+ header .menu .brand-logo img.ah-logo-header{height:52px!important}
+}
+@media (max-width:575px){
+ header .menu .brand-logo img.ah-logo-header{height:44px!important}
+ footer.footer-brown .footer-details img.ah-logo-footer{height:56px!important;margin:4px 0 18px!important}
+}
+@media (max-width:360px){
+ header .menu .brand-logo img.ah-logo-header{height:40px!important}
+}

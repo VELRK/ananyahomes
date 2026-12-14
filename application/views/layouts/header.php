@@ -20,7 +20,7 @@
     }
     $seo_path = trim($seo_path, '/');
     $seo_canonical = 'https://ananyahomes.com/' . ($seo_path === '' ? '' : $seo_path);
-    $seo_image = (isset($og_image) && $og_image !== '') ? $og_image : 'https://ananyahomes.com/assets/images/logo/1.png';
+    $seo_image = (isset($og_image) && $og_image !== '') ? $og_image : 'https://ananyahomes.com/assets/images/og-image.png';
     $seo_type = (isset($og_type) && $og_type !== '') ? $og_type : 'website';
     $seo_robots = (isset($robots_meta) && $robots_meta !== '') ? $robots_meta : 'index, follow';
     $area_served = array(array('@type' => 'City', 'name' => 'Coimbatore'));
@@ -44,7 +44,13 @@
         '@type' => array('RealEstateAgent', 'LocalBusiness', 'Organization'),
         'name' => 'Ananya Homes',
         'url' => 'https://ananyahomes.com/',
-        'image' => 'https://ananyahomes.com/assets/images/logo/1.png',
+        'image' => 'https://ananyahomes.com/assets/images/og-image.png',
+        'logo' => array(
+            '@type' => 'ImageObject',
+            'url' => 'https://ananyahomes.com/assets/images/logo/ananya-homes-logo-schema.png',
+            'width' => 600,
+            'height' => 600,
+        ),
         'email' => 'ananyahomes112@gmail.com',
         'telephone' => '+91-9363429797',
         'contactPoint' => array(
@@ -132,7 +138,12 @@
     <?php if (!empty($faq_jsonld) && is_array($faq_jsonld)): ?>
     <script type="application/ld+json"><?php echo json_encode($faq_jsonld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG); ?></script>
     <?php endif; ?>
-    <link rel="icon" href="<?php echo base_url('assets/images/favicon.png'); ?>" type="image/x-icon" />
+    <link rel="icon" href="<?php echo base_url('favicon.ico'); ?>" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="<?php echo base_url('assets/images/icons/favicon-32x32.png'); ?>" />
+    <link rel="icon" type="image/png" sizes="16x16" href="<?php echo base_url('assets/images/icons/favicon-16x16.png'); ?>" />
+    <link rel="apple-touch-icon" sizes="180x180" href="<?php echo base_url('assets/images/icons/apple-touch-icon.png'); ?>" />
+    <link rel="manifest" href="<?php echo base_url('site.webmanifest'); ?>" />
+    <meta name="theme-color" content="#055f5c" />
     <title><?php echo htmlspecialchars($seo_title, ENT_QUOTES, 'UTF-8'); ?></title>
 
     <!--Google font-->
@@ -155,7 +166,7 @@
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" type="text/css" href="<?php echo base_url('assets/css/ah-redesign.css?v=4'); ?>">
+    <link rel="stylesheet" type="text/css" href="<?php echo base_url('assets/css/ah-redesign.css?v=5'); ?>">
 
     <style>
         /* Match the previous breadcrumb h2 so the single page h1 does not change the banner. */
@@ -323,7 +334,7 @@
                     <div class="menu">
                         <div class="brand-logo">
                             <a href="<?php echo base_url(); ?>">
-                                <img src="<?php echo base_url('assets/images/logo/1.png'); ?>" alt="Ananya Homes" class="img-fluid" width="162" height="80">
+                                <img src="<?php echo base_url('assets/images/logo/ananya-homes-logo-white.png'); ?>" alt="Ananya Homes" class="img-fluid ah-logo ah-logo-header" width="517" height="128">
                             </a>
                         </div>
                         <nav>

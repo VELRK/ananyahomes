@@ -197,7 +197,7 @@ class Areas extends CI_Controller {
         if (!empty($page['image'])) {
             return $this->absolute_url($page['image']);
         }
-        return 'https://ananyahomes.com/assets/images/logo/1.png';
+        return 'https://ananyahomes.com/assets/images/og-image.png';
     }
 
     private function absolute_url($path)

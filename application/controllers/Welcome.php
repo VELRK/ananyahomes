@@ -209,7 +209,7 @@ class Welcome extends CI_Controller {
 				'url' => 'https://ananyahomes.com/',
 				'logo' => array(
 					'@type' => 'ImageObject',
-					'url' => 'https://ananyahomes.com/assets/images/logo/1.png',
+					'url' => 'https://ananyahomes.com/assets/images/logo/ananya-homes-logo-schema.png',
 				),
 			),
 			'mainEntityOfPage' => array(
@@ -305,7 +305,7 @@ class Welcome extends CI_Controller {
 			array('name' => 'Property Listing', 'url' => 'https://ananyahomes.com/listing'),
 			array('name' => $property->name, 'url' => 'https://ananyahomes.com/property/' . $canonical_slug),
 		));
-		$data['og_image'] = !empty($property->main_image) ? $this->absolute_site_url($property->main_image) : 'https://ananyahomes.com/assets/images/logo/1.png';
+		$data['og_image'] = !empty($property->main_image) ? $this->absolute_site_url($property->main_image) : 'https://ananyahomes.com/assets/images/og-image.png';
 		$data['property_faqs'] = $this->property_faqs($property);
 		$data['faq_jsonld'] = $this->faq_jsonld($data['property_faqs']);
 		$data['extra_jsonld'] = $this->property_listing_jsonld($property);
@@ -449,7 +449,7 @@ class Welcome extends CI_Controller {
 			'@type' => 'RealEstateListing',
 			'name' => $property->name,
 			'url' => $url,
-			'image' => !empty($property->main_image) ? $this->absolute_site_url($property->main_image) : 'https://ananyahomes.com/assets/images/logo/1.png',
+			'image' => !empty($property->main_image) ? $this->absolute_site_url($property->main_image) : 'https://ananyahomes.com/assets/images/og-image.png',
 		);
 		$locality = place_label(isset($property->location) ? $property->location : '');
 		$city = trim((string) (isset($property->city) ? $property->city : ''));
@@ -567,6 +567,6 @@ class Welcome extends CI_Controller {
 				return $this->absolute_site_url($gallery[0]);
 			}
 		}
-		return 'https://ananyahomes.com/assets/images/logo/1.png';
+		return 'https://ananyahomes.com/assets/images/og-image.png';
 	}
 }

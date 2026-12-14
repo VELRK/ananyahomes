@@ -429,4 +429,4 @@ $pd_map_ok = $pd_location_url !== '' && preg_match('#^https://(www\.)?google\.[a
     }
     initPropertyDetailScript();
 })();
-<\/script>
+</script>

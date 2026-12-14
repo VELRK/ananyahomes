@@ -227,3 +227,8 @@ footer.footer-brown .footer-details img.ah-logo-footer{width:auto!important;heig
 @media (max-width:360px){
  header .menu .brand-logo img.ah-logo-header{height:40px!important}
 }
+
+/* Mobile/tablet slide-in menu: start it below the header so the full logo stays visible while the menu is open. Desktop (>=1200px) is unchanged. */
+@media (max-width:1199px){
+ header .main-navbar .nav-menu{position:absolute;top:100%;height:calc(100vh - 100%);height:calc(100dvh - 100%)}
+}

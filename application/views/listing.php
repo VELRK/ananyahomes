@@ -537,24 +537,6 @@
     <!-- property grid start -->
     <section class="property-section">
         <div class="container">
-            <div class="ah-intro">
-                <div class="row g-4 align-items-center position-relative" style="z-index:1;">
-                    <div class="col-lg-8">
-                        <span class="ah-eyebrow">Plots for sale in Coimbatore</span>
-                        <h2 class="ah-h2">Looking for a plot in Coimbatore?</h2>
-                        <p>These are the layouts we are showing now, including land for sale in Coimbatore and <a href="<?php echo base_url('villa-plots-coimbatore'); ?>">villa plots in Coimbatore</a>. Come and walk them with us.</p>
-                        <p class="mb-0">Call us and we will tell you today's price on the one you like. Want some context first? See the <a href="#buying-guide">buying guides and questions</a> below the listings.</p>
-                    </div>
-                    <div class="col-lg-4">
-                        <div class="ah-callbox">
-                            <h3>Get today's price</h3>
-                            <p>Tell us which layout you like.</p>
-                            <a class="ah-btn ah-btn-gold" href="tel:+919363429797"><i class="fas fa-phone-alt"></i> +91 93634 29797</a>
-                            <a class="ah-btn ah-btn-outline" href="tel:+919944336364"><i class="fas fa-phone-alt"></i> +91 99443 36364</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
             <div class="row ratio_55">
                 <div class="col-12 property-grid-3">
                     <div class="filter-panel tab-top-panel">
@@ -776,6 +758,29 @@
         </div>
     </section>
     <!-- property grid end -->
+    <!-- listing intro (moved below the listings) -->
+    <section class="ah-intro-wrap">
+        <div class="container">
+            <div class="ah-intro">
+                <div class="row g-4 align-items-center position-relative" style="z-index:1;">
+                    <div class="col-lg-8">
+                        <span class="ah-eyebrow">Plots for sale in Coimbatore</span>
+                        <h2 class="ah-h2">Looking for a plot in Coimbatore?</h2>
+                        <p>These are the layouts we are showing now, including land for sale in Coimbatore and <a href="<?php echo base_url('villa-plots-coimbatore'); ?>">villa plots in Coimbatore</a>. Come and walk them with us.</p>
+                        <p class="mb-0">Call us and we will tell you today's price on the one you like. Want some context first? See the <a href="#buying-guide">buying guides and questions</a> below.</p>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="ah-callbox">
+                            <h3>Get today's price</h3>
+                            <p>Tell us which layout you like.</p>
+                            <a class="ah-btn ah-btn-gold" href="tel:+919363429797"><i class="fas fa-phone-alt"></i> +91 93634 29797</a>
+                            <a class="ah-btn ah-btn-outline" href="tel:+919944336364"><i class="fas fa-phone-alt"></i> +91 99443 36364</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
     <!-- buying guide and FAQ start -->
     <section class="ah-section is-cream" id="buying-guide">
         <div class="container">

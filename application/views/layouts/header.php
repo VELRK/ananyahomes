@@ -155,7 +155,7 @@
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" type="text/css" href="<?php echo base_url('assets/css/ah-redesign.css?v=3'); ?>">
+    <link rel="stylesheet" type="text/css" href="<?php echo base_url('assets/css/ah-redesign.css?v=4'); ?>">
 
     <style>
         /* Match the previous breadcrumb h2 so the single page h1 does not change the banner. */

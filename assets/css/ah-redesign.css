@@ -209,3 +209,6 @@
 .ah-form .form-control{text-transform:none!important}
 .ah-form .form-control::placeholder{text-transform:none!important;color:#9aa5a3;opacity:1}
 @media (max-width:991px){.ah-price .ah-btn-row{display:none}}
+.ah-intro-wrap{background:var(--ah-cream);padding:48px 0 0}
+.ah-intro-wrap .ah-intro{margin:0}
+@media (max-width:991px){.ah-intro-wrap{padding-top:32px}}

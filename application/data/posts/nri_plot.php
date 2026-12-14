@@ -1,0 +1,85 @@
+<?php
+defined('BASEPATH') OR exit('No direct script access allowed');
+
+return array(
+    'slug' => 'buying-a-plot-in-coimbatore-as-an-nri',
+    'override_id' => null,
+    'date' => '2026-12-14',
+    'name' => 'Buying a Plot in Coimbatore as an NRI: A Step-by-Step Guide',
+    'meta_title' => 'Buying a Plot in Coimbatore as an NRI: A Step-by-Step Guide',
+    'meta_description' => 'Can an NRI buy a plot in Coimbatore? Who can buy, how to pay, power of attorney, papers, loans and resale, explained step by step for buyers abroad.',
+    'short_notes' => 'A step-by-step guide for NRIs and OCIs buying a residential plot in Coimbatore from abroad: eligibility, payment, power of attorney, papers, loans and resale.',
+    'lang' => 'en',
+    'og_locale' => 'en_IN',
+    'image' => 'assets/images/blog/buying-a-plot-in-coimbatore-as-an-nri.webp',
+    'image_alt' => 'A five-step diagram for NRIs buying a plot in Coimbatore: check eligibility, check the papers, sign a power of attorney if needed, pay through bank channels, register. An illustration, not legal advice.',
+    'blocks' => array(
+        array('p' => 'You may be living in Dubai, Singapore, London or Toronto and still want a piece of Coimbatore of your own. A plot is a simple thing to hold from far away, as long as the papers and the payment are handled the right way. This guide walks you through the order of things.'),
+        array('p' => 'It is general information, not legal, tax or foreign-exchange advice. Rules change, so please have a chartered accountant and a property lawyer confirm each step for your case. Ananya Homes introduces plots and houses in and around Coimbatore. Start from the [[home|Ananya Homes homepage]], see the [[listing|plots for sale in Coimbatore]], or write through the [[contact|contact page]].'),
+        array('h2' => 'Can an NRI buy a plot in Coimbatore?'),
+        array('p' => 'In general, yes. The Reserve Bank of India\'s FAQ on buying immovable property says a Non-Resident Indian (NRI) or Overseas Citizen of India (OCI) can buy property other than agricultural land, a farmhouse or a plantation. That covers residential plots and commercial property. Agricultural land, farmhouses and plantations are different, and the RBI\'s FAQ lists them as outside that general permission. We read that page on 14 December 2026.'),
+        array('p' => 'So when you look at residential plots for sale in Coimbatore, check that the land is a residential layout and not farmland. If a seller calls a piece of land a plot but the records show agricultural use, stop and ask your lawyer before anything else. Your CA can also tell you how your own status (NRI or OCI) applies.'),
+        array('h2' => 'Paying for the plot'),
+        array('p' => 'The same RBI page says payment must come through normal banking channels. Money can be sent from abroad, or paid from your NRE, NRO or FCNR(B) account. Travellers\' cheques and foreign currency notes are not accepted, and cash is a bad idea in any property deal.'),
+        array('ul' => array(
+            'Pay by bank transfer or cheque, and keep every receipt and the bank\'s remittance advice.',
+            'Make each payment to the seller\'s account named in the agreement, not to a third person.',
+            'Tell your bank what the money is for, so the paper trail is clean when you sell or send money back later.',
+        )),
+        array('h2' => 'Buying from abroad with a power of attorney'),
+        array('p' => 'If you cannot fly in for the registration, you can give a trusted person in India a power of attorney (PoA). That person can then act for you on the matters the document names. A relative or a close friend is common. Keep it narrow: name the plot, list the exact acts (for example, signing the agreement and appearing at the registration office), and avoid handing over wider powers than you need.'),
+        array('p' => 'A PoA signed abroad usually needs to be verified so Indian offices accept it. Often that means signing before a notary and getting an apostille, where your country is part of the Hague Apostille Convention. Otherwise it can mean attestation at the Indian embassy or consulate. The right route depends on the country where you sign, and Tamil Nadu offices may have their own stamp and registration needs once it arrives. Ask your lawyer what the sub-registrar will accept before you sign.'),
+        array(
+            'figure' => 'assets/images/blog/buying-a-plot-in-coimbatore-as-an-nri.webp',
+            'alt' => 'A five-step diagram for NRIs buying a plot in Coimbatore: check eligibility, check the papers, sign a power of attorney if needed, pay through bank channels, register. An illustration, not legal advice.',
+            'width' => 1200,
+            'height' => 600,
+        ),
+        array('h2' => 'Papers to check before you send any money'),
+        array('p' => 'Distance makes paperwork more important, because you cannot walk the site yourself. Ask your lawyer or your attorney to see these, in this order:'),
+        array('ul' => array(
+            'The [[post:patta-chitta-explained|patta, chitta and A-register]] for the survey number, matched with the sale deed.',
+            'The [[post:encumbrance-certificate-explained|encumbrance certificate]] for the period your lawyer asks for.',
+            'The [[post:dtcp-approved-vs-non-approved-plots|DTCP approval status]] of the layout, if the seller claims one, with the approval number on paper.',
+            'The parent deeds, and a clear draft sale deed with the same survey number and extent.',
+        )),
+        array('p' => 'Never pay a token on a phone call alone. If you want a person on the ground, your attorney or lawyer can stand on the plot and compare it with the sketch.'),
+        array('h2' => 'Choosing an area from far away'),
+        array('p' => 'Start with how you will use the plot: a home for your return, a house for your parents, or a long hold. Our guide to the [[post:best-areas-to-buy-plots-in-coimbatore|best areas to buy plots in Coimbatore]] compares the main parts of the city. If a managed layout appeals to you, read about [[area:gated-community-plots-coimbatore|gated community plots in Coimbatore]]. You can also look at our pages for [[area:plots-in-kovilpalayam|Kovilpalayam]] and [[area:plots-in-saravanampatti|Saravanampatti]], and the [[listing|current Coimbatore plot listings]].'),
+        array('h2' => 'Home loan for a plot as an NRI'),
+        array('p' => 'Some banks lend to NRIs against a plot, but policies differ by lender, by the type of plot and by your income and papers. Read [[post:home-loan-for-a-plot-vs-a-house|home loan for a plot versus a house]] to see how plot finance differs, and [[post:home-loan-process-in-india-2026|the home loan process in India]] for the steps and documents. Ask each bank what it needs from a borrower who lives abroad. We are not quoting rates here, because they change.'),
+        array('h2' => 'Booking, agreement and registration'),
+        array('p' => 'Once the papers look right, follow the order in our [[post:steps-to-book-a-plot-in-coimbatore|steps to book a plot in Coimbatore]]: a small recorded token, a written agreement, then registration of the sale deed. Ask your lawyer whether you or your attorney will sign at registration, and who will apply to move the patta into your name afterwards. Keep scans of everything in one shared folder, so family back home and your CA see the same set.'),
+        array('h2' => 'Selling or sending the money back later'),
+        array('p' => 'Residential and commercial plots can generally be sold to a resident, or to another NRI or OCI. Whether and how the sale money can be sent abroad depends on how you bought it, the account it lands in and the conditions in force then. Tax is usually deducted at source when a non-resident sells property, and there may be a route to ask the tax office for a lower deduction. We do not give figures here. Keep your purchase records, and plan the sale with your CA before you list.'),
+        array('h2' => 'Talk to us about plots in Coimbatore'),
+        array('p' => 'If you are comparing layouts from abroad, write to us on the [[contact|contact page]] or see what we are showing on the [[listing|listing page]]. You can also call +91 93634 29797 or +91 99443 36364. Tell us the areas you like and your timeline. We will say which layouts we are showing today.'),
+        array('note' => 'This page is not legal, tax or foreign-exchange advice. Have a property lawyer and a chartered accountant check your papers, your status and your payment route before you pay a token or sign.'),
+    ),
+    'faqs' => array(
+        array(
+            'q' => 'Can an NRI buy land in India?',
+            'a' => 'In general, an NRI or OCI can buy residential and commercial property in India. Agricultural land, farmhouses and plantations are treated differently, so check the land\'s classification and ask a CA or lawyer about your case.',
+        ),
+        array(
+            'q' => 'Can an NRI buy a plot in Tamil Nadu or Coimbatore?',
+            'a' => 'Yes, in general, if it is a residential or commercial plot and not agricultural land, a farmhouse or a plantation. Check the patta, chitta and layout approval, and have a lawyer read the papers.',
+        ),
+        array(
+            'q' => 'How can an NRI pay for a plot?',
+            'a' => 'Through banking channels, from funds sent from abroad or from an NRE, NRO or FCNR(B) account. Travellers\' cheques and foreign currency notes are not accepted. Keep every receipt.',
+        ),
+        array(
+            'q' => 'Can I buy a plot in Coimbatore from abroad without travelling?',
+            'a' => 'Many NRIs do it with a power of attorney given to a trusted person in India. It usually has to be notarised and apostilled, or attested at an Indian embassy or consulate. Ask your lawyer what the registration office will accept.',
+        ),
+        array(
+            'q' => 'Can an NRI get a home loan for a plot?',
+            'a' => 'Some banks lend to NRIs for plots, but their rules differ. Ask each lender what it needs and what it allows for the type of plot you want.',
+        ),
+        array(
+            'q' => 'Can I send the money back after selling the plot?',
+            'a' => 'It can be possible, subject to the conditions in force and to the tax paperwork. Speak to your bank and a CA before you sell, and keep all your purchase and payment records.',
+        ),
+    ),
+);

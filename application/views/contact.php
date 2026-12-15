@@ -31,6 +31,7 @@
                             <div>
                                 <h3>Our address</h3>
                                 <p>No: 1/359D, Dheeran Arcade,<br>Sathy Road (Opp to LGB),<br>Ganesapuram, Coimbatore - 641107</p>
+                                <p>Looking for land nearby? See our <a href="<?php echo base_url('plots-sathy-road-coimbatore'); ?>">plots along Sathy Road</a>.</p>
                             </div>
                         </div>
                         <div class="ah-info-item">

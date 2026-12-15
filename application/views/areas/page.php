@@ -161,7 +161,7 @@ if ($hero_src === '' && !empty($page['image'])) {
                 <h2>Questions to ask us</h2>
                 <?php foreach ($page['faqs'] as $faq): ?>
                     <h3><?php echo htmlspecialchars($faq['q'], ENT_QUOTES, 'UTF-8'); ?></h3>
-                    <p><?php echo htmlspecialchars($faq['a'], ENT_QUOTES, 'UTF-8'); ?></p>
+                    <p><?php echo preg_replace('~(https://www\.google\.com/maps/[^\s<"]+)~', '<a href="$1" target="_blank" rel="noopener">Google Maps</a>', htmlspecialchars($faq['a'], ENT_QUOTES, 'UTF-8')); ?></p>
                 <?php endforeach; ?>
             <?php endif; ?>
 

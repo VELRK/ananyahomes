@@ -6,7 +6,7 @@ return array(
     'override_id' => null,
     'date' => '2026-12-09',
     'name' => 'How to Check a Plot\'s Encumbrance Certificate in Tamil Nadu',
-    'meta_title' => 'How to Check a Plot EC in Tamil Nadu | Ananya',
+    'meta_title' => 'Encumbrance Certificate (EC) in Tamil Nadu: How to Check | Ananya Homes',
     'meta_description' => 'How to read an encumbrance certificate before you buy a plot in Coimbatore, what a nil result covers, and where to search on tnreginet.gov.in.',
     'short_notes' => 'How to read an encumbrance certificate before you buy a plot in Coimbatore, what a nil result covers, and where to search on tnreginet.gov.in.',
     'lang' => 'en',

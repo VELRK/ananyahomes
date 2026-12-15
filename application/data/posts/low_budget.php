@@ -9,7 +9,7 @@ return array(
     'updated_label' => 'Updated December 2026',
     'name' => 'Low Budget Plots in Coimbatore',
     'meta_title' => 'Low Budget Plots in Coimbatore (2026) | Under ₹10 Lakh',
-    'meta_description' => 'Low budget plots in Coimbatore: three of our records are under ten lakh. Compare the table, then call +91 93634 29797 to confirm today\'s price.',
+    'meta_description' => 'Low budget plots and land for sale in Coimbatore: three records are under ten lakh. Compare the table, then call +91 93634 29797 to confirm today\'s price.',
     'short_notes' => 'Low budget plots in Coimbatore: three of our records are under ten lakh. Compare the table, then call +91 93634 29797 to confirm today\'s price.',
     'lang' => 'en',
     'og_locale' => 'en_IN',

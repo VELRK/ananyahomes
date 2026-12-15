@@ -323,7 +323,7 @@ class Blog_catalog {
     {
         $safe = htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
         return preg_replace_callback(
-            '/\[\[(home|listing|contact|portal|reginet|post:[A-Za-z0-9-]+|area:[a-z0-9-]+|property:[0-9]+)\|([^\]]+)\]\]/',
+            '/\[\[(home|listing|contact|portal|reginet|tnrera|reraact|rerafaq|post:[A-Za-z0-9-]+|area:[a-z0-9-]+|property:[0-9]+)\|([^\]]+)\]\]/',
             array('Blog_catalog', 'replace_link'),
             $safe
         );
@@ -351,6 +351,15 @@ class Blog_catalog {
         }
         if ($target === 'reginet') {
             return 'https://tnreginet.gov.in/';
+        }
+        if ($target === 'tnrera') {
+            return 'https://rera.tn.gov.in/';
+        }
+        if ($target === 'reraact') {
+            return 'https://rera.tn.gov.in/homePageFiles/Real_Estate_Act.pdf';
+        }
+        if ($target === 'rerafaq') {
+            return 'https://rera.tn.gov.in/homePageFiles/RERA-FAQs.pdf';
         }
         if (strpos($target, 'post:') === 0) {
             return 'https://ananyahomes.com/blog/' . substr($target, 5);

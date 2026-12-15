@@ -40,7 +40,7 @@ return array(
         array('ul' => array(
             'The [[post:patta-chitta-explained|patta, chitta and A-register]] for the survey number, matched with the sale deed.',
             'The [[post:encumbrance-certificate-explained|encumbrance certificate]] for the period your lawyer asks for.',
-            'The [[post:dtcp-approved-vs-non-approved-plots|DTCP approval status]] of the layout, if the seller claims one, with the approval number on paper.',
+            'The [[post:dtcp-approved-vs-non-approved-plots|DTCP approval status]] of the layout, if the seller claims one, with the approval number on paper. If the layout is sold as a project, also [[post:tnrera-registration-for-plots|check its TNRERA registration]] online, which you can do from abroad.',
             'The parent deeds, and a clear draft sale deed with the same survey number and extent.',
         )),
         array('p' => 'Never pay a token on a phone call alone. If you want a person on the ground, your attorney or lawyer can stand on the plot and compare it with the sketch.'),

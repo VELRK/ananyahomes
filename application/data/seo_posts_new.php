@@ -15,6 +15,7 @@ $files = array(
     'encumbrance_certificate.php',
     'buying_land.php',
     'nri_plot.php',
+    'tnrera.php',
 );
 $posts = array();
 foreach ($files as $file) {

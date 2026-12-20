@@ -113,6 +113,12 @@ if ($hero_src === '' && !empty($page['image'])) {
     .area-guide { padding-top: 32px; }
     .area-guide .area-read, .area-guide .area-read p { font-size: 16.5px; }
     .area-guide .area-read h2 { font-size: 1.4rem; }
+    /* Phones: keep the guide text clear of the floating WhatsApp and call buttons on the right. */
+    .area-guide .area-read p,
+    .area-guide .area-read h2,
+    .area-guide .area-read h3,
+    .area-guide .area-read ul,
+    .area-guide .area-read ol { padding-right: 72px; }
 }
 </style>
 <section class="breadcrumb-section p-0 area-banner">

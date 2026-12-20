@@ -767,7 +767,7 @@
                         <span class="ah-eyebrow">Plots for sale in Coimbatore</span>
                         <h2 class="ah-h2">Looking for a plot in Coimbatore?</h2>
                         <p>These are the layouts we are showing now, including land for sale in Coimbatore and <a href="<?php echo base_url('villa-plots-coimbatore'); ?>">villa plots in Coimbatore</a>. Come and walk them with us.</p>
-                        <p class="mb-0">Call us and we will tell you today's price on the one you like. Want some context first? See the <a href="#buying-guide">buying guides and questions</a> below.</p>
+                        <p class="mb-0">Call us and we will tell you today's price on the one you like. Want some context first? See the <a href="#buying-guide">buying guides and questions</a> below. If you plan to design the house yourself, read how <a href="<?php echo base_url('villa-plots-coimbatore'); ?>">a site for your own villa</a> differs from buying a ready villa.</p>
                     </div>
                     <div class="col-lg-4">
                         <div class="ah-callbox">

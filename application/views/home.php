@@ -1047,6 +1047,7 @@ header.header-1 .sidebar-bar {
                     <span class="ah-eyebrow">Plan your visit</span>
                     <h2 class="ah-h2">Questions before you visit</h2>
                     <p class="ah-lead">Come and see the plots with us. Here is where to find us and how to reach us.</p>
+                    <p class="ah-lead">Planning to build your own house? Our guide to <a href="<?php echo base_url('villa-plots-coimbatore'); ?>">villa plot sites in Coimbatore</a> explains how a plot for a villa differs from a ready-built villa, and shows Royal Village in Kovilpalayam, the layout you can walk with us.</p>
                     <div class="ah-side-card">
                         <ul class="ah-contact-lines">
                             <li><i class="fas fa-map-marker-alt"></i><span>No. 1/359D, Dheeran Arcade, Sathy Road (opposite LGB), Ganesapuram, Coimbatore 641107</span></li>

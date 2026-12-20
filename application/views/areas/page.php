@@ -60,6 +60,12 @@ if ($hero_src === '' && !empty($page['image'])) {
 .area-hero { margin: 0 0 1.75rem; }
 .area-hero img { width: 100%; height: auto; max-height: 460px; object-fit: cover; border-radius: 14px; display: block; }
 .area-guide .area-cards { margin: 0.4rem 0 0.6rem; }
+.area-guide .area-read ul.area-facts { list-style: disc; }
+.area-guide .area-table-wrap { overflow-x: auto; margin: 0 0 1.2rem; -webkit-overflow-scrolling: touch; }
+.area-guide table.area-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 15.5px; line-height: 1.45; }
+.area-guide table.area-table th, .area-guide table.area-table td { border: 1px solid #d9e3dd; padding: 9px 11px; text-align: left; vertical-align: top; }
+.area-guide table.area-table thead th { background: #eef5f1; color: #1a1a1a; font-weight: 650; }
+.area-guide table.area-table tbody th { font-weight: 650; }
 @media (max-width: 767px) {
     .area-guide { padding-top: 32px; }
     .area-guide .area-read, .area-guide .area-read p { font-size: 16.5px; }

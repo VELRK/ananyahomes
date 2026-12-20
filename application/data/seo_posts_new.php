@@ -16,6 +16,7 @@ $files = array(
     'buying_land.php',
     'nri_plot.php',
     'tnrera.php',
+    'villa_vs_plot.php',
 );
 $posts = array();
 foreach ($files as $file) {

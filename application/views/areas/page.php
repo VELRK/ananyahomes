@@ -66,6 +66,49 @@ if ($hero_src === '' && !empty($page['image'])) {
 .area-guide table.area-table th, .area-guide table.area-table td { border: 1px solid #d9e3dd; padding: 9px 11px; text-align: left; vertical-align: top; }
 .area-guide table.area-table thead th { background: #eef5f1; color: #1a1a1a; font-weight: 650; }
 .area-guide table.area-table tbody th { font-weight: 650; }
+/* Phones: the comparison table becomes one stacked card per layout, with a label on every value, so nothing needs sideways scrolling. */
+@media (max-width: 767px) {
+    .area-guide .area-table-wrap { overflow-x: visible; }
+    .area-guide table.area-table,
+    .area-guide table.area-table tbody { display: block; width: 100%; min-width: 0; }
+    .area-guide table.area-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+    .area-guide table.area-table tbody tr {
+        display: block;
+        border: 1px solid #d9e3dd;
+        border-radius: 12px;
+        margin: 0 0 14px;
+        overflow: hidden;
+        background: #fff;
+    }
+    .area-guide table.area-table tbody th,
+    .area-guide table.area-table tbody td {
+        display: block;
+        border: 0;
+        border-bottom: 1px solid #e6eeea;
+        /* Right padding keeps every value clear of the floating WhatsApp and call buttons. */
+        padding: 9px 84px 9px 12px;
+        overflow-wrap: anywhere;
+    }
+    .area-guide table.area-table tbody tr > :last-child { border-bottom: 0; }
+    .area-guide table.area-table tbody th { background: #eef5f1; font-size: 16.5px; }
+    .area-guide table.area-table tbody th::before,
+    .area-guide table.area-table tbody td::before {
+        content: attr(data-label);
+        display: block;
+        margin: 0 0 1px;
+        font-size: 13px;
+        font-weight: 650;
+        letter-spacing: 0.01em;
+        color: #4b6a5c;
+    }
+}
 @media (max-width: 767px) {
     .area-guide { padding-top: 32px; }
     .area-guide .area-read, .area-guide .area-read p { font-size: 16.5px; }

@@ -196,6 +196,24 @@ class Blog_catalog {
             . '.details-property table.blog-compare th{background:#f6f3ee;font-weight:600;}'
             . '.details-property table.blog-compare caption{caption-side:bottom;text-align:left;font-size:14px;color:#3d4a55;padding-top:0.45rem;}'
             . '</style>';
+        // Phones only, villa vs plot guide: the comparison table becomes one stacked card per question,
+        // and the article text keeps clear of the floating WhatsApp and call buttons. Desktop is unchanged.
+        $phone_stack = (!empty($definition['slug']) && $definition['slug'] === 'villa-vs-plot-in-coimbatore');
+        if ($phone_stack) {
+            $html .= '<style>'
+                . '@media (max-width: 767px){'
+                . '.details-property .blog-phone-clear{padding-right:72px;}'
+                . '.details-property .blog-table-wrap.blog-stack{overflow-x:visible;}'
+                . '.details-property table.blog-compare.blog-compare-stack,.details-property table.blog-compare.blog-compare-stack tbody{display:block;width:100%;}'
+                . '.details-property table.blog-compare.blog-compare-stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}'
+                . '.details-property table.blog-compare.blog-compare-stack tbody tr{display:block;border:1px solid #e4ddd2;border-radius:12px;margin:0 0 14px;overflow:hidden;background:#fff;}'
+                . '.details-property table.blog-compare.blog-compare-stack tbody td{display:block;border:0;border-bottom:1px solid #efe9e0;padding:9px 12px;overflow-wrap:anywhere;}'
+                . '.details-property table.blog-compare.blog-compare-stack tbody tr > :last-child{border-bottom:0;}'
+                . '.details-property table.blog-compare.blog-compare-stack tbody td:first-child{background:#f6f3ee;font-weight:600;font-size:16.5px;}'
+                . '.details-property table.blog-compare.blog-compare-stack tbody td[data-label]::before{content:attr(data-label);display:block;margin:0 0 1px;font-size:13px;font-weight:600;color:#5d6b63;}'
+                . '}'
+                . '</style>';
+        }
         foreach ($definition['blocks'] as $block) {
             $lang = !empty($block['lang']) ? $block['lang'] : '';
             $open = ($lang !== '') ? '<div lang="' . htmlspecialchars($lang, ENT_QUOTES, 'UTF-8') . '">' : '';
@@ -223,7 +241,7 @@ class Blog_catalog {
             } elseif (!empty($block['figure'])) {
                 $html .= self::figure($block);
             } elseif (!empty($block['table']) && is_array($block['table'])) {
-                $html .= self::table($block);
+                $html .= self::table($block, $phone_stack);
             }
         }
         if (!empty($definition['faqs']) && is_array($definition['faqs'])) {
@@ -237,6 +255,9 @@ class Blog_catalog {
             }
         }
         $html .= self::area_links_block();
+        if ($phone_stack) {
+            $html = '<div class="blog-phone-clear">' . $html . '</div>';
+        }
         return $html;
     }
 
@@ -257,11 +278,13 @@ class Blog_catalog {
             . '></figure>';
     }
 
-    private static function table($block)
+    private static function table($block, $stack = false)
     {
         $headers = (!empty($block['headers']) && is_array($block['headers'])) ? $block['headers'] : array();
         $caption = !empty($block['caption']) ? (string) $block['caption'] : '';
-        $html = '<div class="blog-table-wrap"><table class="blog-compare">';
+        $html = $stack
+            ? '<div class="blog-table-wrap blog-stack"><table class="blog-compare blog-compare-stack">'
+            : '<div class="blog-table-wrap"><table class="blog-compare">';
         if ($caption !== '') {
             $html .= '<caption>' . self::inline($caption) . '</caption>';
         }
@@ -278,8 +301,14 @@ class Blog_catalog {
                 continue;
             }
             $html .= '<tr>';
+            $col = 0;
             foreach ($row as $cell) {
-                $html .= '<td>' . self::inline($cell) . '</td>';
+                // On phones the header row is hidden, so each value carries its column heading as a label.
+                $label = ($stack && $col > 0 && isset($headers[$col]))
+                    ? ' data-label="' . htmlspecialchars(strip_tags(self::inline($headers[$col])), ENT_QUOTES, 'UTF-8') . '"'
+                    : '';
+                $html .= '<td' . $label . '>' . self::inline($cell) . '</td>';
+                $col++;
             }
             $html .= '</tr>';
         }

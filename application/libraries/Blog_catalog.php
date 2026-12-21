@@ -196,13 +196,18 @@ class Blog_catalog {
             . '.details-property table.blog-compare th{background:#f6f3ee;font-weight:600;}'
             . '.details-property table.blog-compare caption{caption-side:bottom;text-align:left;font-size:14px;color:#3d4a55;padding-top:0.45rem;}'
             . '</style>';
-        // Phones only, villa vs plot guide: the comparison table becomes one stacked card per question,
-        // and the article text keeps clear of the floating WhatsApp and call buttons. Desktop is unchanged.
+        // Phones only, villa vs plot guide: the comparison table becomes one stacked card per question.
         $phone_stack = (!empty($definition['slug']) && $definition['slug'] === 'villa-vs-plot-in-coimbatore');
+        // Phones only, every guide: the article text keeps clear of the floating WhatsApp and call buttons.
+        // Desktop is unchanged.
+        $html .= '<style>'
+            . '@media (max-width: 767px){'
+            . '.details-property .blog-phone-clear{padding-right:72px;}'
+            . '}'
+            . '</style>';
         if ($phone_stack) {
             $html .= '<style>'
                 . '@media (max-width: 767px){'
-                . '.details-property .blog-phone-clear{padding-right:72px;}'
                 . '.details-property .blog-table-wrap.blog-stack{overflow-x:visible;}'
                 . '.details-property table.blog-compare.blog-compare-stack,.details-property table.blog-compare.blog-compare-stack tbody{display:block;width:100%;}'
                 . '.details-property table.blog-compare.blog-compare-stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}'
@@ -255,9 +260,7 @@ class Blog_catalog {
             }
         }
         $html .= self::area_links_block();
-        if ($phone_stack) {
-            $html = '<div class="blog-phone-clear">' . $html . '</div>';
-        }
+        $html = '<div class="blog-phone-clear">' . $html . '</div>';
         return $html;
     }
 

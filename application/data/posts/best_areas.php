@@ -6,8 +6,8 @@ return array(
     'override_id' => null,
     'date' => '2026-12-05',
     'name' => 'Best Areas to Buy Plots in Coimbatore',
-    'meta_title' => 'Best Plot Areas in Coimbatore | Ananya Homes',
-    'meta_description' => 'How to compare Coimbatore areas such as Saravanampatti, Kalapatti, Vadavalli, Kovaipudur, Thudiyalur and Sulur before you buy a plot.',
+    'meta_title' => 'Best Areas to Buy Plots & Land in Coimbatore (2026) | Ananya',
+    'meta_description' => 'Compare plots and land in north, east, west and south-west Coimbatore by roads, water and DTCP checks, and see the Ananya Homes layouts you can visit.',
     'short_notes' => 'How to compare Coimbatore areas such as Saravanampatti, Kalapatti, Vadavalli, Kovaipudur, Thudiyalur and Sulur before you buy a plot.',
     'lang' => 'en',
     'og_locale' => 'en_IN',
@@ -41,5 +41,23 @@ return array(
         array('p' => 'Pick two areas that match your weekly trip, not five areas that sound familiar. In each area, visit two plots. For each plot, keep one page of notes: approach road, water, power, what you heard at night, and which papers the seller handed over. If the seller will not share patta, chitta and the encumbrance certificate, take that plot off the list before you discuss money.'),
         array('p' => 'When you are ready to see what is being offered now, go through the [[listing|Coimbatore listings]] on this site. The [[post:how-to-buy-a-plot-in-coimbatore|Tamil buying guide]] walks through the same steps in Tamil. Questions about a particular visit can go through the [[contact|contact page]]. Ananya Homes will explain the papers for a property it is marketing. Ask a lawyer to read any survey number you found on your own.'),
         array('note' => 'Use these notes to plan your visits. Confirm the location, the approval and the title for the plot you are shown, and ask us which of our current projects fits the same drive.'),
+    ),
+    'faqs' => array(
+        array(
+            'q' => 'Which is the best place to buy land in Coimbatore?',
+            'a' => 'There is no single best place. The right area is the one that fits the trips you make most weeks, for work, school and family. Choose two areas on the side of the city that suits that routine, visit two plots in each, and compare the approach road, the water supply, the papers and the drive at the hour you would actually travel.',
+        ),
+        array(
+            'q' => 'How do I compare plots in the north, east, west and south-west of Coimbatore?',
+            'a' => 'Judge each area by the same points: whether the approach is a public road a car can use, how drinking water arrives, what happens to the plot after rain, and whether a layout the seller offers has DTCP approval. Saravanampatti and Thudiyalur are on the north side, [[area:plots-in-kalapatti|Kalapatti on the airport side]] and [[area:plots-in-sulur|Sulur further east on Trichy Road]] are east, Vadavalli is west and Kovaipudur is south-west. Drive the areas on your shortlist at the same hour of the day.',
+        ),
+        array(
+            'q' => 'Should I buy a layout plot or open land?',
+            'a' => 'A layout plot is one numbered plot inside land divided with roads, ideally under a sanctioned plan, while open land is sold by its survey number without a layout plan. Both need a title check. If land is what you are searching for, our guide on [[post:buying-land-in-coimbatore|buying land in Coimbatore]] compares a layout plot with open land.',
+        ),
+        array(
+            'q' => 'Where are the Ananya Homes layouts?',
+            'a' => 'Our published layouts are in Kovilpalayam, Kariyampalayam and Kurumbapalayam. You can see them in the [[listing|property listings]], and if you tell us which area you are considering, we will help you compare it with a layout we are showing.',
+        ),
     ),
 );

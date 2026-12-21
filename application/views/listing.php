@@ -789,7 +789,7 @@
                     <span class="ah-eyebrow">Read before you buy</span>
                     <h2 class="ah-h2">Guides for buying a plot in Coimbatore</h2>
                     <div class="ah-copy">
-                        <p>If you want a little context first, read how prices vary by area and our notes on low budget plots in Coimbatore. Still deciding between a layout plot and open land? Our guide to buying land in Coimbatore compares the two. If you are abroad, see how NRIs can buy a plot in Coimbatore.</p>
+                        <p>If you want a little context first, read how prices vary by area and our notes on low budget plots in Coimbatore. Still deciding between a layout plot and open land? Our <a href="<?php echo base_url('blog/buying-land-in-coimbatore'); ?>">guide to buying land in Coimbatore</a> compares the two. If you are abroad, see how NRIs can buy a plot in Coimbatore.</p>
                     </div>
                     <ul class="ah-link-grid mt-3">
                         <li><a class="ah-link-card" href="<?php echo base_url('villa-plots-coimbatore'); ?>"><span class="ah-ico"><i class="fas fa-home"></i></span><span><strong>Villa plots in Coimbatore</strong><span class="ah-sub">How a villa plot differs from a ready villa</span></span></a></li>

@@ -69,7 +69,7 @@ class Welcome extends CI_Controller {
 		$this->load->model('Location_model');
 		
 		$data['title'] = 'Plots for Sale in Coimbatore | DTCP Approved Plots & Villas';
-		$data['meta_description'] = 'Plots for sale in Coimbatore: Gem Field and Royal Castle in Kovilpalayam, Royal Gateway in Kariyampalayam, and Royal Varishtaa in Kurumbapalayam.';
+		$data['meta_description'] = 'Plots for sale in Coimbatore across Kovilpalayam, Kariyampalayam and Kurumbapalayam: six Ananya Homes layouts, five DTCP-approved. Call for today\'s price.';
 		$data['canonical_path'] = 'listing';
 		$data['og_type'] = 'website';
 		$data['breadcrumbs'] = $this->breadcrumb_trail(array(
@@ -411,6 +411,14 @@ class Welcome extends CI_Controller {
 			array(
 				'q' => 'What should I ask before I pay a token?',
 				'a' => 'Ask us for the layout plan, the patta and chitta, and the encumbrance certificate your lawyer wants to see. If a layout is approved, we will show you the approval for that layout.',
+			),
+			array(
+				'q' => 'Which layouts on this page state DTCP approval?',
+				'a' => 'Five of the six layouts state DTCP approval on their project pages: Grand Town, Royal Village and Royal Castle in Kovilpalayam, Royal Gateway in Kariyampalayam, and Royal Varishtaa in Kurumbapalayam. Grand Town and Royal Varishtaa also state RERA. Gem Field in Kovilpalayam does not state DTCP approval on its page, so ask for its papers separately. Always check the approval order for the exact plot you are shown.',
+			),
+			array(
+				'q' => 'Which areas in Coimbatore do your published plots cover?',
+				'a' => 'Our published plots are in Kovilpalayam, in Kariyampalayam on Karamadai Road, and in Kurumbapalayam. Our office is at Dheeran Arcade, Sathy Road, Ganesapuram. Call +91 93634 29797 or +91 99443 36364 to arrange a site visit.',
 			),
 		);
 	}

@@ -766,8 +766,10 @@
                     <div class="col-lg-8">
                         <span class="ah-eyebrow">Plots for sale in Coimbatore</span>
                         <h2 class="ah-h2">Looking for a plot in Coimbatore?</h2>
-                        <p>These are the layouts we are showing now, including land for sale in Coimbatore and <a href="<?php echo base_url('villa-plots-coimbatore'); ?>">villa plots in Coimbatore</a>. Come and walk them with us.</p>
-                        <p class="mb-0">Call us and we will tell you today's price on the one you like. Want some context first? See the <a href="#buying-guide">buying guides and questions</a> below. If you plan to design the house yourself, read how <a href="<?php echo base_url('villa-plots-coimbatore'); ?>">a site for your own villa</a> differs from buying a ready villa.</p>
+                        <p>These are the six layouts we are showing now, grouped below by area and by the approval each project page states. They include land for sale in Coimbatore and <a href="<?php echo base_url('villa-plots-coimbatore'); ?>">villa plots in Coimbatore</a>. Come and walk them with us.</p>
+                        <p>In <a href="<?php echo base_url('plots-in-kovilpalayam'); ?>">Kovilpalayam</a> we have four layouts: Grand Town on Thennampalayam Road, which states DTCP and RERA approval; Royal Village, a 45-acre DTCP-approved gated community of villa plots; Royal Castle, a DTCP-approved gated community; and Gem Field. The Gem Field project page does not name DTCP approval, so ask us for its papers separately.</p>
+                        <p>In <a href="<?php echo base_url('plots-in-kariyampalayam'); ?>">Kariyampalayam</a>, on Karamadai Road, Royal Gateway is a DTCP-approved gated community of 17 acres with 255 residential plots. In <a href="<?php echo base_url('plots-in-kurumbapalayam'); ?>">Kurumbapalayam</a>, Royal Varishtaa is a gated community of 7 acres with 118+ plots, and its page states DTCP and RERA approval.</p>
+                        <p class="mb-0">Call us and we will tell you today's price on the one you like. Want some context first? See the <a href="#buying-guide">buying guides and questions</a> below. If you plan to design the house yourself, read how <a href="<?php echo base_url('villa-plots-coimbatore'); ?>">a site for your own villa</a> differs from buying a ready villa. To compare entrances and amenities, see our <a href="<?php echo base_url('gated-community-plots-coimbatore'); ?>">four gated community layouts in Coimbatore</a>.</p>
                     </div>
                     <div class="col-lg-4">
                         <div class="ah-callbox">
@@ -789,7 +791,7 @@
                     <span class="ah-eyebrow">Read before you buy</span>
                     <h2 class="ah-h2">Guides for buying a plot in Coimbatore</h2>
                     <div class="ah-copy">
-                        <p>If you want a little context first, read how prices vary by area and our notes on low budget plots in Coimbatore. Still deciding between a layout plot and open land? Our <a href="<?php echo base_url('blog/buying-land-in-coimbatore'); ?>">guide to buying land in Coimbatore</a> compares the two. If you are abroad, see how NRIs can buy a plot in Coimbatore.</p>
+                        <p>If you want a little context first, read how prices vary by area and our notes on low budget plots in Coimbatore. Still deciding between a layout plot and open land? Our <a href="<?php echo base_url('blog/buying-land-in-coimbatore'); ?>">guide to buying land in Coimbatore</a> compares the two. If you are abroad, see how NRIs can buy a plot in Coimbatore. Before you choose a layout, read <a href="<?php echo base_url('blog/dtcp-approved-vs-non-approved-plots'); ?>">what DTCP approval covers before you buy</a>.</p>
                     </div>
                     <ul class="ah-link-grid mt-3">
                         <li><a class="ah-link-card" href="<?php echo base_url('villa-plots-coimbatore'); ?>"><span class="ah-ico"><i class="fas fa-home"></i></span><span><strong>Villa plots in Coimbatore</strong><span class="ah-sub">How a villa plot differs from a ready villa</span></span></a></li>
@@ -797,6 +799,7 @@
                         <li><a class="ah-link-card" href="<?php echo base_url('blog/low-budget-plots-in-coimbatore'); ?>"><span class="ah-ico"><i class="fas fa-wallet"></i></span><span><strong>Low budget plots in Coimbatore</strong><span class="ah-sub">Where to start on a smaller budget</span></span></a></li>
                         <li><a class="ah-link-card" href="<?php echo base_url('blog/buying-land-in-coimbatore'); ?>"><span class="ah-ico"><i class="fas fa-balance-scale"></i></span><span><strong>Buying land in Coimbatore</strong><span class="ah-sub">Layout plot or open land, compared</span></span></a></li>
                         <li><a class="ah-link-card" href="<?php echo base_url('blog/buying-a-plot-in-coimbatore-as-an-nri'); ?>"><span class="ah-ico"><i class="fas fa-globe-asia"></i></span><span><strong>NRIs can buy a plot in Coimbatore</strong><span class="ah-sub">Buying from abroad, step by step</span></span></a></li>
+                        <li><a class="ah-link-card" href="<?php echo base_url('blog/dtcp-approved-vs-non-approved-plots'); ?>"><span class="ah-ico"><i class="fas fa-file-signature"></i></span><span><strong>DTCP approved vs non-approved plots</strong><span class="ah-sub">What layout approval means and how to check it</span></span></a></li>
                     </ul>
                     <h3 class="ah-h3 mt-4">Plots by area</h3>
                     <ul class="ah-chips">
@@ -820,6 +823,14 @@
                         <details>
                             <summary><span class="ah-q">Q</span><h3>What should I ask before I pay a token?</h3></summary>
                             <div class="ah-a"><p>Ask us for the layout plan, the patta and chitta, and the encumbrance certificate your lawyer wants to see. If a layout is approved, we will show you the approval for that layout.</p></div>
+                        </details>
+                        <details>
+                            <summary><span class="ah-q">Q</span><h3>Which layouts on this page state DTCP approval?</h3></summary>
+                            <div class="ah-a"><p>Five of the six layouts state DTCP approval on their project pages: Grand Town, Royal Village and Royal Castle in Kovilpalayam, Royal Gateway in Kariyampalayam, and Royal Varishtaa in Kurumbapalayam. Grand Town and Royal Varishtaa also state RERA. Gem Field in Kovilpalayam does not state DTCP approval on its page, so ask for its papers separately. Always check the approval order for the exact plot you are shown. Our guide explains <a href="<?php echo base_url('blog/dtcp-approved-vs-non-approved-plots'); ?>">how to check DTCP approval on a layout</a>.</p></div>
+                        </details>
+                        <details>
+                            <summary><span class="ah-q">Q</span><h3>Which areas in Coimbatore do your published plots cover?</h3></summary>
+                            <div class="ah-a"><p>Our published plots are in Kovilpalayam, in Kariyampalayam on Karamadai Road, and in Kurumbapalayam. Our office is at Dheeran Arcade, Sathy Road, Ganesapuram. Call <a href="tel:+919363429797">+91 93634 29797</a> or <a href="tel:+919944336364">+91 99443 36364</a> to arrange a site visit.</p></div>
                         </details>
                     </div>
                     <div class="ah-side-card mt-4">

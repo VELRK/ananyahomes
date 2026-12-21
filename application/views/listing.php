@@ -429,6 +429,19 @@
     }
 }
 
+@media (max-width: 767px) {
+    /* Phones: keep the intro, guide and FAQ text clear of the floating WhatsApp and call buttons on the right. */
+    .ah-intro p,
+    .ah-intro .ah-h2,
+    #buying-guide .ah-copy p,
+    #buying-guide .ah-h2,
+    #buying-guide .ah-h3,
+    #buying-guide .ah-faq summary,
+    #buying-guide .ah-faq .ah-a,
+    #buying-guide .ah-side-card p { padding-right: 72px; }
+    #buying-guide .ah-link-card { padding-right: 64px; }
+}
+
 @media (max-width: 575px) {
     /* Very small mobile fixes */
     .filter-bottom-content {

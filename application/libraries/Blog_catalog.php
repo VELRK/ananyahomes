@@ -217,6 +217,7 @@ class Blog_catalog {
                 . '.details-property table.blog-compare.blog-compare-stack tbody tr > :last-child{border-bottom:0;}'
                 . '.details-property table.blog-compare.blog-compare-stack tbody td:first-child{background:#f6f3ee;font-weight:600;font-size:16.5px;}'
                 . '.details-property table.blog-compare.blog-compare-stack tbody td[data-label]::before{content:attr(data-label);display:block;margin:0 0 1px;font-size:13px;font-weight:600;color:#5d6b63;}'
+                . '.details-property table.blog-compare.blog-compare-stack caption{display:block;width:100%;box-sizing:border-box;}'
                 . '}'
                 . '</style>';
         }

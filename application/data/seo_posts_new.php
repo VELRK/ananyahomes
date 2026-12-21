@@ -17,6 +17,7 @@ $files = array(
     'nri_plot.php',
     'tnrera.php',
     'villa_vs_plot.php',
+    'stamp_duty.php',
 );
 $posts = array();
 foreach ($files as $file) {

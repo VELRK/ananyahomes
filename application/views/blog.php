@@ -20,7 +20,7 @@
     <!-- blog section start-->
     <section class="ratio2_1">
         <div class="container">
-            <p class="font-roboto pt-4">New here? If you are weighing land for sale in Coimbatore, start with <a href="<?php echo base_url('blog/buying-land-in-coimbatore'); ?>">layout plot or open land</a>, then browse the guides below. Still choosing between land and a finished house? Read <a href="<?php echo base_url('blog/villa-vs-plot-in-coimbatore'); ?>">villa or plot: which suits you</a>.</p>
+            <p class="font-roboto pt-4">New here? If you are weighing land for sale in Coimbatore, start with <a href="<?php echo base_url('blog/buying-land-in-coimbatore'); ?>">layout plot or open land</a>, then browse the guides below. Still choosing between land and a finished house? Read <a href="<?php echo base_url('blog/villa-vs-plot-in-coimbatore'); ?>">villa or plot: which suits you</a>. Planning your budget up to registration? See <a href="<?php echo base_url('blog/stamp-duty-and-registration-charges-for-plots-in-coimbatore'); ?>">stamp duty and registration charges for plots</a>.</p>
             <div class="row">
                 <div class="col-lg-12">
                     <div class="blog-grid row mt-0">

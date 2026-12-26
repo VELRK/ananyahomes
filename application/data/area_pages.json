@@ -119,7 +119,7 @@
     "slug": "plots-in-kariyampalayam",
     "nav": "Kariyampalayam",
     "title": "Plots in Kariyampalayam, Coimbatore | DTCP Gated Layout",
-    "meta_description": "Plots for sale in Kariyampalayam, Coimbatore: Royal Gateway, a 17-acre DTCP-approved gated layout of 255 plots on Karamadai Road with 40-ft blacktop roads.",
+    "meta_description": "Plots for sale in Kariyampalayam, Coimbatore: Royal Gateway, a DTCP-approved gated layout on Karamadai Road. Karamadai Railway Station is about 6.2 km away.",
     "h1": "Plots in Kariyampalayam, Coimbatore",
     "crumb": "Kariyampalayam",
     "image": "assets/images/areas/kariyampalayam.webp",
@@ -810,7 +810,7 @@
       {
         "h2": "A simple visit list",
         "paragraphs": [
-          "Patta in the seller's name, encumbrance certificate, and a survey number that matches the stones on the ground. If the street is an approved layout, the sketch will show your plot. If it is a single site on an old residential road, the title and the public approach are what matter. Before you settle on a price, look up the guideline value for the street or survey number on TNREGINET, and read about <a href=\"/blog/stamp-duty-and-registration-charges-for-plots-in-coimbatore\">stamp duty, registration fees and guideline value</a> so the registration cost is part of your budget.",
+          "Patta in the seller's name, encumbrance certificate, and a survey number that matches the stones on the ground. If the street is an approved layout, the sketch will show your plot. If it is a single site on an old residential road, the title and the public approach are what matter. Before you settle on a price, look up the guideline value for the street or survey number on TNREGINET, and read about <a href=\"/blog/stamp-duty-and-registration-charges-for-plots-in-coimbatore\">stamp duty, registration fees and guideline value</a> so the registration cost is part of your budget. If the Vadavalli site you like is open land rather than a plot in a layout, our guide on <a href=\"/blog/buying-land-in-coimbatore\">choosing between a layout plot and open land</a> lists the extra questions to ask about access and classification.",
           "<a href=\"{{contact}}\">Talk to Ananya Homes</a> and tell us which lane you liked. Email ananyahomes112@gmail.com. We will help you prepare the questions for the seller."
         ]
       }
@@ -844,7 +844,8 @@
     "blog_slugs": [
       "best-areas-to-buy-plots-in-coimbatore",
       "how-to-buy-a-plot-in-coimbatore",
-      "stamp-duty-and-registration-charges-for-plots-in-coimbatore"
+      "stamp-duty-and-registration-charges-for-plots-in-coimbatore",
+      "buying-land-in-coimbatore"
     ]
   },
   "kovaipudur": {
@@ -1263,6 +1264,12 @@
     ],
     "sections": [
       {
+        "paragraphs": [
+          "If you are looking for plots and land for sale in Sulur, Coimbatore, begin with the road the plot faces and the papers that come with it. Sulur is on the Trichy Road side, east of the city, and the air force station is the landmark most people use. The six layouts Ananya Homes is showing now are in Kovilpalayam, Kariyampalayam and Kurumbapalayam, none of them in Sulur. If you have found land in Sulur, send us its survey number and we will help you read the patta, the encumbrance certificate and the approach road. If you would rather compare it with a planned layout, you can <a href=\"{{listing}}\">see the layouts we are showing now</a>.",
+          "Land sold in Sulur may be a plot inside a layout or an open parcel sold by its survey number, and the checks differ. Our guide to <a href=\"/blog/buying-land-in-coimbatore\">buying land in Coimbatore, whether a layout plot or open land</a>, explains what to ask in each case before you pay a token."
+        ]
+      },
+      {
         "h2": "East, toward Trichy Road",
         "paragraphs": [
           "Sulur lies east of Coimbatore on the way to Tiruchirappalli. The air force station is the landmark everyone uses, and Singanallur is the city-side name on the same approach. The land feels more open than the older wards.",
@@ -1303,13 +1310,18 @@
         "a": "This page does not publish a Sulur rate. Look up the government guideline value for the village and survey number on TNREGINET, the Tamil Nadu registration department's portal, and compare it with the asking price for plots on the same road. If you would like help reading it, talk to Ananya Homes."
       },
       {
+        "q": "Do you have plots for sale in Sulur right now?",
+        "a": "Not in Sulur. The six layouts Ananya Homes is showing now are in Kovilpalayam, Kariyampalayam and Kurumbapalayam. If you have found land for sale in Sulur, share its survey number and we will help you check the approach road, the patta and, if it is a layout, the approval. You can also visit the layouts we are showing now."
+      },
+      {
         "q": "சூலூர் மனை யாருக்கு நல்லது?",
         "a": "அதிக இடம் வேண்டும், திருச்சி சாலைப் பயணம் பழகியவர்களுக்கு. சாலையையும் பட்டாவையும் பார்த்து முடிவு செய்யுங்கள்."
       }
     ],
     "blog_slugs": [
       "best-areas-to-buy-plots-in-coimbatore",
-      "how-to-buy-a-plot-in-coimbatore"
+      "how-to-buy-a-plot-in-coimbatore",
+      "buying-land-in-coimbatore"
     ]
   },
   "karamadai": {

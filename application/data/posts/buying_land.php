@@ -5,9 +5,11 @@ return array(
     'slug' => 'buying-land-in-coimbatore',
     'override_id' => null,
     'date' => '2026-12-13',
+    'date_modified' => '2026-12-26',
+    'updated_label' => 'Updated 26 December 2026',
     'name' => 'Buying Land in Coimbatore: Layout Plot or Open Land?',
     'meta_title' => 'Buying Land in Coimbatore: Layout Plot or Open Land?',
-    'meta_description' => 'Comparing a DTCP-approved layout plot with open land when you look at land for sale in Coimbatore, and the questions to ask before you pay.',
+    'meta_description' => 'Land for sale in Coimbatore: layout plot or open land? Compare papers, access and approval, then see the layout plots Ananya Homes is showing now.',
     'short_notes' => 'How a plot inside an approved layout differs from open or unapproved land around Coimbatore, and what to check before you choose either one.',
     'lang' => 'en',
     'og_locale' => 'en_IN',
@@ -78,6 +80,10 @@ return array(
         array('h2' => 'See layout plots we are showing'),
         array('p' => 'If a layout plot is what you want, the [[listing|Coimbatore listings]] show the layouts Ananya Homes is publishing now, in [[area:plots-in-kovilpalayam|Kovilpalayam]], [[area:plots-in-kariyampalayam|Kariyampalayam]] and [[area:plots-in-kurumbapalayam|Kurumbapalayam]]. Ask us for the layout plan and approval, and walk the roads and corners yourself. When you are ready to hold a plot, the [[post:steps-to-book-a-plot-in-coimbatore|booking steps]] show what the token receipt should say. Abroad? See [[post:buying-a-plot-in-coimbatore-as-an-nri|NRI plot buying]].'),
 
+        array('h2' => 'Land for sale in Coimbatore: where to start'),
+        array('p' => 'Once you know which kind of land suits you, it helps to walk a real example. The [[listing|plots for sale in Coimbatore]] that Ananya Homes is showing now are layout plots in [[area:plots-in-kovilpalayam|Kovilpalayam]], [[area:plots-in-kariyampalayam|Kariyampalayam]] and [[area:plots-in-kurumbapalayam|Kurumbapalayam]]. On a visit we can show you the layout plan, the roads and the plot corners, so you can compare them with any open land on your list.'),
+        array('p' => 'If your search is tied to one part of the city, the area guides cover what to check there. On the east, read about [[area:plots-in-sulur|land for sale in Sulur]] on the Trichy Road side. On the west, the [[area:plots-in-vadavalli|Vadavalli plot guide]] covers foothill plots below Marudhamalai. For the north, see [[area:plots-in-thudiyalur|plots and land in Thudiyalur]] on Mettupalayam Road. Whichever area you choose, ask the seller to show you the papers for that survey number before you discuss a token.'),
+
         array('h2' => 'தமிழில் சுருக்கம்'),
         array('lang' => 'ta', 'p' => 'கோயம்புத்தூரில் நிலம் வாங்கும்போது இரண்டு வகைகளைப் பிரித்துப் பாருங்கள். ஒன்று layout plot. அங்கீகரிக்கப்பட்ட layout என்றால் அந்த layout-க்கான அனுமதி, வரைபடம், plot எண் இருக்கும். மற்றொன்று திறந்த நிலம். அதற்கு பொதுச் சாலை அணுகல் உள்ளதா, வருவாய்ப் பதிவில் நிலத்தின் வகைப்பாடு என்ன, எல்லைகள் சரியாக உள்ளனவா என்று கேளுங்கள். இரண்டுக்கும் பட்டா, சிட்டா, வில்லங்கச் சான்று ஒப்பிட்டுப் பார்க்க வேண்டும். Token கொடுப்பதற்கு முன் வழக்கறிஞர் ஆவணங்களைப் படிக்கட்டும்.'),
         array('note' => 'This is general guidance, not legal advice. Have a property lawyer read the documents for the survey number you are considering, and confirm planning questions with the local office, before you pay a token.'),
@@ -102,6 +108,10 @@ return array(
         array(
             'q' => 'Which papers should I check before buying land in Coimbatore?',
             'a' => 'The patta and chitta, the parent deeds, the encumbrance certificate for the period your lawyer asks for, and, for a layout, the approval and sanctioned plan. Your lawyer decides what else is needed.',
+        ),
+        array(
+            'q' => 'Where can I see land for sale in Coimbatore with Ananya Homes?',
+            'a' => 'The listings page shows the layout plots Ananya Homes is publishing now, in Kovilpalayam, Kariyampalayam and Kurumbapalayam. Call +91 93634 29797 or +91 99443 36364 to arrange a visit, and ask for the layout plan and approval for the plot you like.',
         ),
     ),
 );

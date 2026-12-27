@@ -69,7 +69,7 @@ return array(
             'What does the encumbrance certificate show for the period your lawyer asks for? See the [[post:encumbrance-certificate-explained|encumbrance certificate guide]].',
             'If it is a layout, can the seller show the approval and the sanctioned plan for this layout?',
             'If it is open land, how do you reach it, and what does the revenue record say about its classification?',
-            'Do the boundaries on the ground match the sketch?',
+            'Do the boundaries on the ground match the sketch? If the extent is quoted in cents, our [[post:cent-to-square-feet-plot-measurement|plot measurement guide]] shows how many square feet that is.',
             'If you need a loan, what does the lender require for this kind of land? The [[post:home-loan-for-a-plot-vs-a-house|plot loan versus house loan note]] explains why lenders treat vacant land differently.',
         )),
 

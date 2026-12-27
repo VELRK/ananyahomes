@@ -18,6 +18,7 @@ $files = array(
     'tnrera.php',
     'villa_vs_plot.php',
     'stamp_duty.php',
+    'cent_to_sqft.php',
 );
 $posts = array();
 foreach ($files as $file) {

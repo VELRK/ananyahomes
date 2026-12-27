@@ -295,10 +295,7 @@ class Welcome extends CI_Controller {
 		
 		$property_seo = $this->property_search_text($property);
 		$data['title'] = $property_seo['title'];
-		$data['meta_description'] = $this->seo_description(
-			$property_seo['lead'] . ' ' . (isset($property->description) ? $property->description : ''),
-			$property_seo['lead']
-		);
+		$data['meta_description'] = $this->property_meta_description($property);
 		$data['canonical_path'] = 'property/' . $canonical_slug;
 		$data['og_type'] = 'website';
 		$data['breadcrumbs'] = $this->breadcrumb_trail(array(
@@ -539,6 +536,39 @@ class Welcome extends CI_Controller {
 			return $full;
 		}
 		return rtrim(substr($name, 0, 52)) . '... | Ananya Homes';
+	}
+
+
+	private function property_meta_description($property)
+	{
+		$name = trim(preg_replace('/\s+/', ' ', strip_tags((string) $property->name)));
+		$locality = place_label(isset($property->location) ? $property->location : '');
+		$type = strtolower(trim((string) (isset($property->type) ? $property->type : '')));
+		$description = strtolower(strip_tags((string) (isset($property->description) ? $property->description : '')));
+		$haystack = strtolower($name . ' ' . $type . ' ' . (isset($property->category) ? $property->category : '') . ' ' . $description);
+		$is_villa = strpos($type, 'villa') !== false || strpos($haystack, 'villa') !== false;
+		$kind = $is_villa ? 'villa plots' : 'residential plots';
+		$dtcp = strpos($description, 'dtcp') !== false;
+		$rera = (bool) preg_match('/\brera\b/', $description);
+		$place = $name . ($locality !== '' ? ' in ' . $locality : '');
+		if ($dtcp && $rera) {
+			$approval = ' is a DTCP and RERA approved layout of ' . $kind;
+		} elseif ($dtcp) {
+			$approval = ' is a DTCP-approved layout of ' . $kind;
+		} elseif ($rera) {
+			$approval = ' is a RERA approved layout of ' . $kind;
+		} else {
+			$approval = ' offers ' . $kind;
+		}
+		$text = $place . $approval . ' listed by Ananya Homes. Call us to plan a site visit.';
+		if (strlen($text) <= 155) {
+			return $text;
+		}
+		$short = $place . $approval . ' listed by Ananya Homes. Plan a site visit.';
+		if (strlen($short) <= 155) {
+			return $short;
+		}
+		return $place . ' listed by Ananya Homes. Call us to plan a site visit.';
 	}
 
 	private function seo_description($text, $fallback)

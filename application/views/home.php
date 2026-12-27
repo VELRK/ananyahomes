@@ -455,11 +455,11 @@ header.header-1 .sidebar-bar {
                             <div>
                                 
                                 <h6>LOOKING FOR THE RIGHT PROPERTY ? </h6>
-                                <h1>Plots and Villas in Coimbatore</h1>
+                                <h1>Real Estate in Coimbatore by Ananya Homes</h1>
                                 <p class="hero-typed" aria-hidden="true">Prime <span class="typed"></span></p>
                                 <div class="row">
                                     <div class="col-xl-8">
-                                        <p>Ananya Homes offers real estate in Coimbatore: premium plots, villas, and investment properties in prime locations, with complete transparency, expert guidance, and end-to-end support. <a href="<?php echo base_url('blog'); ?>">Read the Ananya Homes blog</a>.</p>
+                                        <p>Ananya Homes is a real estate company in Coimbatore, with its office at Dheeran Arcade on Sathy Road, Ganesapuram. We introduce DTCP-approved layouts and residential projects in Kovilpalayam, Kariyampalayam and Kurumbapalayam. <a href="<?php echo base_url('listing'); ?>">See the plots we're showing now</a>.</p>
                                 </div>
                                 </div>
                                 <a href="<?php echo base_url('listing'); ?>" type="button" class="btn btn-lg btn-gradient btn-pill color-2">Explore Properties  </a>

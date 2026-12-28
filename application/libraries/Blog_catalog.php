@@ -198,7 +198,7 @@ class Blog_catalog {
             . '</style>';
         // Phones only, villa vs plot guide: the comparison table becomes one stacked card per question.
         // Phones only, DTCP guide too: the layouts table becomes one stacked card per layout.
-        $phone_stack = (!empty($definition['slug']) && in_array($definition['slug'], array('villa-vs-plot-in-coimbatore', 'dtcp-approved-vs-non-approved-plots'), true));
+        $phone_stack = (!empty($definition['slug']) && in_array($definition['slug'], array('villa-vs-plot-in-coimbatore', 'dtcp-approved-vs-non-approved-plots', 'home-loan-for-a-plot-vs-a-house'), true));
         // Phones only, every guide: the article text keeps clear of the floating WhatsApp and call buttons.
         // Desktop is unchanged.
         $html .= '<style>'

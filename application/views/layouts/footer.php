@@ -261,5 +261,8 @@
         });
     </script>
 
+    <!-- Lead / CTA event tracking with traffic-source attribution (call, WhatsApp, email, directions, enquiry forms) -->
+    <script src="<?php echo base_url('assets/js/lead-tracking.js'); ?>?v=20261228" defer></script>
+
 </body>
 </html>

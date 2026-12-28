@@ -397,6 +397,7 @@
     }
 
     var lastSubmit = null;
+    var lastLeadAt = 0;
     var recentLeads = {};
 
     document.addEventListener('submit', function (e) {
@@ -419,6 +420,8 @@
             try { json = typeof responseText === 'string' ? JSON.parse(responseText) : responseText; } catch (e) { json = null; }
             if (!json || json.success !== true) { return; }
             var form = lastSubmit && (Date.now() - lastSubmit.at < 120000) ? lastSubmit.form : null;
+            // A success response with no matching submit (e.g. a repeated request) must not count a second lead.
+            if (!form && lastLeadAt && Date.now() - lastLeadAt < 5000) { return; }
             var formId = form ? form.id : (/contact\/save/.test(url) ? 'contactForm' : 'enquiryForm');
             var key = formId + '|' + (json.id || '') + '|' + Math.floor(Date.now() / 3000);
             if (recentLeads[key]) { return; }
@@ -438,6 +441,7 @@
             if (form) { params.project_name = formProject(form) || params.project_name; }
             send('form_submit', params, null);
             send('generate_lead', params, 'Lead');
+            lastLeadAt = Date.now();
             lastSubmit = null;
         } catch (e) { /* ignore */ }
     }

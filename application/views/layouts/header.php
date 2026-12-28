@@ -8,6 +8,7 @@
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <?php $ga4_part = 'head'; include __DIR__ . '/ga4.php'; ?>
 <?php
     $seo_title = (isset($title) && $title !== '') ? $title : 'Ananya Homes | Plots and Villas in Coimbatore';
     $seo_description = (isset($meta_description) && $meta_description !== '')
@@ -89,7 +90,6 @@
     <meta name="author" content="Ananya Homes">
     <meta name="robots" content="<?php echo htmlspecialchars($seo_robots, ENT_QUOTES, 'UTF-8'); ?>">
     <meta name="google-site-verification" content="Z1ijGTej4bS_p9mObCZprTA1inIoGcc8BhS38kSUbNU" />
-    <?php include __DIR__ . '/ga4.php'; ?>
     <link rel="canonical" href="<?php echo htmlspecialchars($seo_canonical, ENT_QUOTES, 'UTF-8'); ?>">
     <?php $hreflang = (isset($html_lang) && $html_lang === 'ta') ? 'ta' : 'en'; ?>
     <link rel="alternate" hreflang="<?php echo $hreflang; ?>" href="<?php echo htmlspecialchars($seo_canonical, ENT_QUOTES, 'UTF-8'); ?>">
@@ -320,6 +320,7 @@
 </head>
 
 <body>
+    <?php $ga4_part = 'noscript'; include __DIR__ . '/ga4.php'; ?>
     <!-- Loader start -->
     <div class="loader-wrapper">
         <div class="loader-spinner" role="status" aria-label="Loading"></div>

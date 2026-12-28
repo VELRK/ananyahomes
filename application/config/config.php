@@ -543,3 +543,18 @@ $config['proxy_ips'] = '';
 |
 */
 $config['ga4_measurement_id'] = 'G-V9HXLXP8K8';
+
+/*
+|--------------------------------------------------------------------------
+| Google Tag Manager container ID
+|--------------------------------------------------------------------------
+|
+| Public pages include the GTM <head> snippet and <noscript> iframe when this
+| is a real container ID such as GTM-XXXXXXX. While GTM is set, the direct GA4
+| gtag.js snippet is not loaded, because the GTM container already fires the
+| GA4 tag (G-V9HXLXP8K8); loading both would count every page view twice.
+| Only the gtag()/dataLayer helper stays, so lead-tracking.js events still
+| reach GA4 through GTM.
+|
+*/
+$config['gtm_container_id'] = 'GTM-KBCQGKWL';

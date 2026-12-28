@@ -779,7 +779,7 @@
                     <div class="col-lg-8">
                         <span class="ah-eyebrow">Plots for sale in Coimbatore</span>
                         <h2 class="ah-h2">Looking for a plot in Coimbatore?</h2>
-                        <p>These are the six layouts we are showing now, grouped below by area and by the approval each project page states. They include land for sale in Coimbatore and <a href="<?php echo base_url('villa-plots-coimbatore'); ?>">villa plots in Coimbatore</a>. Come and walk them with us.</p>
+                        <p>These are the six layouts we are showing now, grouped below by area and by the approval each project page states. Whether you want land to build on or a <a href="<?php echo base_url('villa-plots-coimbatore'); ?>">villa plot in Coimbatore</a> inside a gated community, start with these. Come and walk them with us.</p>
                         <p>In <a href="<?php echo base_url('plots-in-kovilpalayam'); ?>">Kovilpalayam</a> we have four layouts: Grand Town on Thennampalayam Road, which states DTCP and RERA approval; Royal Village, a 45-acre DTCP-approved gated community of villa plots; Royal Castle, a DTCP-approved gated community; and Gem Field. The Gem Field project page does not name DTCP approval, so ask us for its papers separately.</p>
                         <p>In <a href="<?php echo base_url('plots-in-kariyampalayam'); ?>">Kariyampalayam</a>, on Karamadai Road, Royal Gateway is a DTCP-approved gated community of 17 acres with 255 residential plots. In <a href="<?php echo base_url('plots-in-kurumbapalayam'); ?>">Kurumbapalayam</a>, Royal Varishtaa is a gated community of 7 acres with 118+ plots, and its page states DTCP and RERA approval.</p>
                         <p class="mb-0">Call us and we will tell you today's price on the one you like. Want some context first? See the <a href="#buying-guide">buying guides and questions</a> below. If you plan to design the house yourself, read how <a href="<?php echo base_url('villa-plots-coimbatore'); ?>">a site for your own villa</a> differs from buying a ready villa. To compare entrances and amenities, see our <a href="<?php echo base_url('gated-community-plots-coimbatore'); ?>">four gated community layouts in Coimbatore</a>.</p>
@@ -844,6 +844,14 @@
                         <details>
                             <summary><span class="ah-q">Q</span><h3>Which areas in Coimbatore do your published plots cover?</h3></summary>
                             <div class="ah-a"><p>Our published plots are in Kovilpalayam, in Kariyampalayam on Karamadai Road, and in Kurumbapalayam. Our office is at Dheeran Arcade, Sathy Road, Ganesapuram. Call <a href="tel:+919363429797">+91 93634 29797</a> or <a href="tel:+919944336364">+91 99443 36364</a> to arrange a site visit.</p></div>
+                        </details>
+                        <details>
+                            <summary><span class="ah-q">Q</span><h3>What kind of land is listed here?</h3></summary>
+                            <div class="ah-a"><p>Every record on this page is a residential plot in one of our named projects: Grand Town, Royal Village, Royal Castle and Gem Field in Kovilpalayam, Royal Gateway in Kariyampalayam, and Royal Varishtaa in Kurumbapalayam. We do not list open land sold by survey number here. If you are weighing a layout plot against open land, our <a href="<?php echo base_url('blog/buying-land-in-coimbatore'); ?>">guide to buying land in Coimbatore</a> compares the two.</p></div>
+                        </details>
+                        <details>
+                            <summary><span class="ah-q">Q</span><h3>What do plots on this page cost?</h3></summary>
+                            <div class="ah-a"><p>The prices stored on these six records run from ₹5.90 Lakhs for Grand Town to ₹65.00 Lakhs for Royal Castle. Call <a href="tel:+919363429797">+91 93634 29797</a> or <a href="tel:+919944336364">+91 99443 36364</a> and we will confirm today's price for the plot you like.</p></div>
                         </details>
                     </div>
                     <div class="ah-side-card mt-4">

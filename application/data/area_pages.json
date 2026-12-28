@@ -130,7 +130,7 @@
     "sort": 20,
     "slug": "plots-in-kariyampalayam",
     "nav": "Kariyampalayam",
-    "title": "Plots in Kariyampalayam, Coimbatore | DTCP Gated Layout",
+    "title": "Plots in Kariyampalayam, Coimbatore: Location & DTCP Layout",
     "meta_description": "Plots for sale in Kariyampalayam, Coimbatore: Royal Gateway, a DTCP-approved gated layout on Karamadai Road. Karamadai Railway Station is about 6.2 km away.",
     "h1": "Plots in Kariyampalayam, Coimbatore",
     "crumb": "Kariyampalayam",
@@ -170,6 +170,15 @@
         ]
       },
       {
+        "h2": "Where is Kariyampalayam?",
+        "paragraphs": [
+          "Kariyampalayam is on Karamadai Road in Coimbatore. The Royal Gateway project page describes Karamadai Road as the main connecting road between Sathy Road and the Mettupalayam highway, so the layout can be reached from either side.",
+          "These are the nearby places and distances listed on the Royal Gateway project page:",
+          "<div class=\"area-table-wrap\"><table class=\"area-table\"><thead><tr><th scope=\"col\">Nearby place</th><th scope=\"col\">Distance listed on the Royal Gateway project page</th></tr></thead><tbody><tr><th data-label=\"Nearby place\" scope=\"row\">Karamadai Railway Station</th><td data-label=\"Distance listed on the Royal Gateway project page\">about 6.2 km</td></tr><tr><th data-label=\"Nearby place\" scope=\"row\">Annur town</th><td data-label=\"Distance listed on the Royal Gateway project page\">about 8.4 km</td></tr><tr><th data-label=\"Nearby place\" scope=\"row\">KG Hospital</th><td data-label=\"Distance listed on the Royal Gateway project page\">about 21.5 km</td></tr><tr><th data-label=\"Nearby place\" scope=\"row\">Airport</th><td data-label=\"Distance listed on the Royal Gateway project page\">about 23.9 km</td></tr></tbody></table></div>",
+          "Drive the route once at the hour you would actually travel before you book a visit."
+        ]
+      },
+      {
         "h2": "On the road between two highways",
         "paragraphs": [
           "Royal Gateway is our Kariyampalayam layout, on Karamadai Road. The project page calls that road the link between Sathy Road and the Mettupalayam highway. If your week uses either road, this gate is an easy one to reach.",
@@ -195,8 +204,7 @@
       {
         "h2": "Getting there, and what is nearby",
         "paragraphs": [
-          "The Royal Gateway project page lists Karamadai Railway Station at about 6.2 km, Annur town at about 8.4 km, KG Hospital at about 21.5 km and the airport at about 23.9 km. Those are the distances given on the project page. Drive them once at your own travel hour before you book.",
-          "Because Karamadai Road joins the Mettupalayam highway and Sathy Road, the gate is reachable from either side. If your family already lives along the Mettupalayam highway, for example around <a href=\"/plots-in-thudiyalur\">Thudiyalur</a>, this is the link road you would use."
+          "If your family already lives along the Mettupalayam highway, for example around <a href=\"/plots-in-thudiyalur\">Thudiyalur</a>, this is the link road you would use."
         ]
       },
       {
@@ -231,6 +239,10 @@
       {
         "q": "காரியம்பாளையம் மனை எங்கே?",
         "a": "Karamadai Road-ல், சத்தி ரோடுக்கும் மேட்டுப்பாளையம் நெடுஞ்சாலைக்கும் இடையில். Royal Gateway. வந்து பாருங்கள்."
+      },
+      {
+        "q": "How do I reach Kariyampalayam from Sathy Road or the Mettupalayam highway?",
+        "a": "Kariyampalayam is on Karamadai Road, which the Royal Gateway project page describes as the main connecting road between Sathy Road and the Mettupalayam highway, so you can come from either road. We will meet you at Dheeran Arcade, Sathy Road, Ganesapuram, or directly at the site."
       }
     ],
     "blog_slugs": [
@@ -1408,7 +1420,7 @@
         "paragraphs": [
           "Royal Gateway is a DTCP-approved gated community of 17 acres and 255 plots, with a grand entrance, wide internal roads, solar lights, water, drainage and a children's park. It is a wonderful visit if you want a planned layout on that link road.",
           "A plot in the town is a different pleasure: East Car Street, the temple, and a highway town that already has a life of its own. Tell us which picture you had in mind and we will take you to the right gate.",
-          "The other northern layouts are in <a href=\"/plots-in-kovilpalayam\">Kovilpalayam</a> and <a href=\"/plots-in-kurumbapalayam\">Kurumbapalayam</a>."
+          "The other northern layouts are in <a href=\"/plots-in-kovilpalayam\">Kovilpalayam</a> and <a href=\"/plots-in-kurumbapalayam\">Kurumbapalayam</a>. For the locality notes on the link-road layout itself, see our guide to <a href=\"/plots-in-kariyampalayam\">Royal Gateway and its surroundings in Kariyampalayam</a>."
         ]
       },
       {

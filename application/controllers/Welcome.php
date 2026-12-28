@@ -68,8 +68,8 @@ class Welcome extends CI_Controller {
 		$this->load->model('City_model');
 		$this->load->model('Location_model');
 		
-		$data['title'] = 'Plots for Sale in Coimbatore | DTCP Approved Plots & Villas';
-		$data['meta_description'] = 'Plots for sale in Coimbatore across Kovilpalayam, Kariyampalayam and Kurumbapalayam: six Ananya Homes layouts, five DTCP-approved. Call for today\'s price.';
+		$data['title'] = 'Plots & Land for Sale in Coimbatore | DTCP Approved Layouts';
+		$data['meta_description'] = 'Plots and land for sale in Coimbatore: six Ananya Homes layouts in Kovilpalayam, Kariyampalayam and Kurumbapalayam, five DTCP-approved. Call for today\'s price.';
 		$data['canonical_path'] = 'listing';
 		$data['og_type'] = 'website';
 		$data['breadcrumbs'] = $this->breadcrumb_trail(array(
@@ -416,6 +416,14 @@ class Welcome extends CI_Controller {
 			array(
 				'q' => 'Which areas in Coimbatore do your published plots cover?',
 				'a' => 'Our published plots are in Kovilpalayam, in Kariyampalayam on Karamadai Road, and in Kurumbapalayam. Our office is at Dheeran Arcade, Sathy Road, Ganesapuram. Call +91 93634 29797 or +91 99443 36364 to arrange a site visit.',
+			),
+			array(
+				'q' => 'What kind of land is listed here?',
+				'a' => 'Every record on this page is a residential plot in one of our named projects: Grand Town, Royal Village, Royal Castle and Gem Field in Kovilpalayam, Royal Gateway in Kariyampalayam, and Royal Varishtaa in Kurumbapalayam. We do not list open land sold by survey number here. If you are weighing a layout plot against open land, our guide to buying land in Coimbatore compares the two.',
+			),
+			array(
+				'q' => 'What do plots on this page cost?',
+				'a' => 'The prices stored on these six records run from ₹5.90 Lakhs for Grand Town to ₹65.00 Lakhs for Royal Castle. Call +91 93634 29797 or +91 99443 36364 and we will confirm today\'s price for the plot you like.',
 			),
 		);
 	}

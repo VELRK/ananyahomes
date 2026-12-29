@@ -1,9 +1,16 @@
 RewriteEngine On
 
-# HTTP already redirects to HTTPS in front of the site. Keep one host: the apex.
+# Send every www or plain HTTP request straight to the HTTPS apex in one hop.
+# The original path and query string are kept.
 # Property URLs are excluded so PHP can 301 /property/26 and www/property/26
 # straight to the slug, without a second hop through the apex numeric URL.
-RewriteCond %{HTTP_HOST} ^www\.ananyahomes\.com$ [NC]
+RewriteCond %{REQUEST_URI} !^/property(?:-detail)?(?:/|\?|$) [NC]
+RewriteCond %{HTTP_HOST} ^www\.ananyahomes\.com(?::[0-9]+)?$ [NC]
+RewriteRule ^ https://ananyahomes.com%{REQUEST_URI} [L,R=301]
+
+RewriteCond %{HTTP_HOST} ^ananyahomes\.com(?::[0-9]+)?$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
 RewriteCond %{REQUEST_URI} !^/property(?:-detail)?(?:/|\?|$) [NC]
 RewriteRule ^ https://ananyahomes.com%{REQUEST_URI} [L,R=301]
 

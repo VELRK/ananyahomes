@@ -6,7 +6,7 @@ return array(
     'override_id' => null,
     'date' => '2026-12-05',
     'name' => 'Best Areas to Buy Plots in Coimbatore',
-    'meta_title' => 'Best Areas to Buy Plots & Land in Coimbatore (2026) | Ananya',
+    'meta_title' => 'Best Areas to Buy Plots & Land in Coimbatore | Ananya Homes',
     'meta_description' => 'Compare plots and land in north, east, west and south-west Coimbatore by roads, water and DTCP checks, and see the Ananya Homes layouts you can visit.',
     'short_notes' => 'How to compare Coimbatore areas such as Saravanampatti, Kalapatti, Vadavalli, Kovaipudur, Thudiyalur and Sulur before you buy a plot.',
     'lang' => 'en',
@@ -14,7 +14,7 @@ return array(
     'image' => 'assets/images/blog/best-areas-to-buy-plots-in-coimbatore.jpg',
     'image_alt' => 'Generic view of houses, internal roads and open plots near wooded hills. Not a photograph of any particular development.',
     'blocks' => array(
-        array('p' => 'The right plot in Coimbatore is the one that fits your week. A site that suits a family building a house next year can be a poor fit for someone who only visits at weekends. This guide walks through the places buyers often shortlist, so you can choose where to spend a morning.'),
+        array('p' => 'The right plot in Coimbatore is the one that fits your week. A site that suits a family building a house next year can be a poor fit for someone who only visits at weekends. This guide walks through the places buyers often shortlist, so you can choose where to spend a morning. The best place to buy land in Coimbatore is an area close to the places you go to most often, on a plot whose water supply and approvals you have checked.'),
         array('p' => 'Ananya Homes is based in Coimbatore and publishes residential plots and villas. Start at the [[home|Ananya Homes homepage]], then open the [[listing|property listings]] and filter by the locations you can actually live with. If you want help narrowing a visit list, use the [[contact|contact page]] or email ananyahomes112@gmail.com.'),
         array('h2' => 'How to compare an area before you compare plots'),
         array('p' => 'Write down the trip you will make most weeks. Work, school, parents, a hospital you already use, and the market where you buy food. Drive that trip on a weekday morning and again after dusk. A map makes two neighbourhoods look close when a junction makes them feel far apart.'),

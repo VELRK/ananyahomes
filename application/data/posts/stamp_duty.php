@@ -7,7 +7,7 @@ return array(
     'date' => '2026-12-21',
     'name' => 'Stamp Duty, Registration Charges and Guideline Value for Plots in Coimbatore',
     'meta_title' => 'Stamp Duty and Registration Charges for Plots in Coimbatore',
-    'meta_description' => 'Stamp duty and registration charges for a plot sale deed in Coimbatore, how the TNREGINET guideline value affects them, and what to carry to the SRO.',
+    'meta_description' => '7% stamp duty and 2% registration fee for Coimbatore plot sale deeds (TN Single Window Portal). See how the guideline value affects these charges.',
     'short_notes' => 'How stamp duty and registration fees are worked out on a plot sale deed in Tamil Nadu, why the TNREGINET guideline value matters, how to check it, and what to carry to the Sub-Registrar office.',
     'lang' => 'en',
     'og_locale' => 'en_IN',

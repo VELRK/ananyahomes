@@ -19,6 +19,7 @@ $files = array(
     'villa_vs_plot.php',
     'stamp_duty.php',
     'cent_to_sqft.php',
+    'building_approval.php',
 );
 $posts = array();
 foreach ($files as $file) {

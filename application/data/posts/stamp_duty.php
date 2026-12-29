@@ -60,7 +60,7 @@ return array(
             'Patta transfer: after registration, the patta should move into your name at the revenue office. If the plot is part of a larger survey number, a subdivision may be needed as well. Ask the taluk office what applies and what it costs.',
             'Legal scrutiny: a property lawyer\'s fee for reading the deeds, the EC and the revenue records before you pay.',
             'Document writing and certified copies, if you use them.',
-            'Later costs, such as fencing, filling or levelling the plot, and the building permission when you build.',
+            'Later costs, such as fencing, filling or levelling the plot, and the building permission when you build. Our guide to [[post:building-approval-for-plots-in-coimbatore|getting building approval for a house on your plot]] explains that later step.',
         )),
         array('p' => 'We do not put figures on these items here, because they depend on the plot, the office and the professional you choose. Ask each office or person for their figure in writing. If you are choosing between a layout plot and open land, our guide on [[post:buying-land-in-coimbatore|buying land in Coimbatore]] explains the extra costs that open land can bring.'),
 

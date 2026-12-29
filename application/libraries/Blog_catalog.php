@@ -357,7 +357,7 @@ class Blog_catalog {
     {
         $safe = htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
         return preg_replace_callback(
-            '/\[\[(home|listing|contact|portal|reginet|tnrera|reraact|rerafaq|post:[A-Za-z0-9-]+|area:[a-z0-9-]+|property:[0-9]+)\|([^\]]+)\]\]/',
+            '/\[\[(home|listing|contact|portal|reginet|tnrera|reraact|rerafaq|onlineppa|tnpdcl|post:[A-Za-z0-9-]+|area:[a-z0-9-]+|property:[0-9]+)\|([^\]]+)\]\]/',
             array('Blog_catalog', 'replace_link'),
             $safe
         );
@@ -382,6 +382,12 @@ class Blog_catalog {
         }
         if ($target === 'portal') {
             return 'https://eservices.tn.gov.in/';
+        }
+        if ($target === 'onlineppa') {
+            return 'https://onlineppa.tn.gov.in/';
+        }
+        if ($target === 'tnpdcl') {
+            return 'https://app1.tangedco.org/nsconline/';
         }
         if ($target === 'reginet') {
             return 'https://tnreginet.gov.in/';

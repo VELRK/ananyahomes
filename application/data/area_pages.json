@@ -894,7 +894,7 @@
     "nav": "Kovaipudur",
     "title": "Plots & Land for Sale in Kovaipudur, Coimbatore | Ananya",
     "meta_description": "Plots and land for sale in Kovaipudur, south-west Coimbatore, near Sri Krishna College of Technology: what to check on water, road and papers first.",
-    "h1": "Plots in Kovaipudur, Coimbatore",
+    "h1": "Plots & Land for Sale in Kovaipudur, Coimbatore",
     "crumb": "Kovaipudur",
     "image": "assets/images/areas/kovaipudur.webp",
     "image_alt": "Coconut groves and a quiet road on the edge of a South Indian residential suburb.",
@@ -951,6 +951,7 @@
         "h2": "Papers that make the visit useful",
         "paragraphs": [
           "Read the patta and see whether it already describes a house site. If it still shows agricultural land, ask for the conversion paper and read it with the sketch. The encumbrance certificate and the deed chain should tell one clear story for that survey number.",
+          "Layout approval and permission to build are two different questions for a house plot on this side. Ask the seller who approved the layout, and ask to see that approval along with the sketch that shows your plot. Later, when you are ready to build, the local body decides the building permission for the house, so check its rules before you finalise a plan. If you want the background, read <a href=\"/blog/dtcp-approved-vs-non-approved-plots\">how approved and unapproved layouts differ</a>, and keep <a href=\"/blog/building-approval-for-plots-in-coimbatore\">the steps for building permission on a plot</a> for the construction stage.",
           "<a href=\"{{contact}}\">Talk to Ananya Homes</a> when you are ready. Email ananyahomes112@gmail.com. If you want a layout we can open the gate on this week, <a href=\"/gated-community-plots-coimbatore\">our gated community plots</a> are the place to start."
         ]
       }
@@ -973,6 +974,10 @@
         "a": "The patta, any conversion order, the encumbrance certificate, and the approach road as it is today. We can sit with you and go through them."
       },
       {
+        "q": "Are there approved plots in Kovaipudur?",
+        "a": "Approved layouts do exist in many parts of Coimbatore, but each layout has to be checked on its own papers. Ananya Homes does not list a layout in Kovaipudur, so we cannot point you to one of ours here. For a Kovaipudur layout you are considering, ask the seller for the layout approval, find your plot number on the approved plan, and confirm with the local body if anything is unclear."
+      },
+      {
         "q": "கோவைப்புதூர் மனை யாருக்குப் பொருந்தும்?",
         "a": "தென்மேற்குப் பக்கம் வேலை அல்லது கல்லூரி இருந்தால், சொந்த வீடு கட்ட விரும்புபவர்களுக்குப் பொருந்தும். பட்டா, சாலை, தண்ணீர் ஏற்பாட்டை பார்த்து முடிவு செய்யுங்கள்."
       }
@@ -987,8 +992,8 @@
     "slug": "plots-in-thudiyalur",
     "nav": "Thudiyalur",
     "title": "Plots & Land for Sale in Thudiyalur, Coimbatore | Ananya",
-    "meta_description": "Buying a plot or land in Thudiyalur on Mettupalayam Road? What to check on the road, the papers and the street, and the nearest Ananya layout to visit.",
-    "h1": "Plots in Thudiyalur, Coimbatore",
+    "meta_description": "Plots and land for sale in Thudiyalur on Mettupalayam Road, north Coimbatore: what to check on the street, patta and approval, and the nearest layout to visit.",
+    "h1": "Plots & Land for Sale in Thudiyalur, Coimbatore",
     "crumb": "Thudiyalur",
     "image": "assets/images/areas/thudiyalur.webp",
     "image_alt": "A tree-lined residential street in a Tamil Nadu town, with houses set back from the road.",
@@ -1048,6 +1053,12 @@
           "Notice the neighbour. A quiet house street and a workshop yard can be a short walk apart, and only you know which you want next door.",
           "<a href=\"{{contact}}\">Talk to Ananya Homes</a> and we will help you line up the visit. ananyahomes112@gmail.com."
         ]
+      },
+      {
+        "h2": "Check the layout approval before you pay a token",
+        "paragraphs": [
+          "Before any token changes hands, ask the seller for the approved layout plan and look for the plot number on it. The number on the plan should be the same plot you walked, with the same road in front of it. If the layout has no approval, ask whether it can be regularised and what that process would ask of the owner, and get the answer in writing before you commit. Our comparison of <a href=\"/blog/dtcp-approved-vs-non-approved-plots\">DTCP approved and non-approved plots</a> explains what each situation means for a buyer. The <a href=\"/blog/patta-chitta-explained\">patta and chitta explained</a> guide helps you match the land records to the plot, and once you plan to build, the guide to <a href=\"/blog/building-approval-for-plots-in-coimbatore\">building approval for a house on your plot</a> covers the separate permission for the house itself."
+        ]
       }
     ],
     "faqs": [
@@ -1066,6 +1077,10 @@
       {
         "q": "Can I see an Ananya layout near this road?",
         "a": "Yes. Royal Gateway is on Karamadai Road, the link between Sathy Road and the Mettupalayam highway, and it is listed in Kariyampalayam. We would love to show it to you."
+      },
+      {
+        "q": "How do I check whether a Thudiyalur plot is approved?",
+        "a": "Ask for the approved layout plan and find the plot number on it. Check that the number matches the plot you saw and that the road in front of it is shown on the plan. If the layout is not approved, ask whether it can be regularised before you pay a token. You can also ask the local body which approval, if any, covers that layout."
       },
       {
         "q": "தூடியலூர் மனை வாங்கும்போது என்ன பார்க்கலாம்?",

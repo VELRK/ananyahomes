@@ -7,7 +7,7 @@ return array(
     'date' => '2026-12-30',
     'name' => 'Plot Site Visit Checklist for Coimbatore: What to Check on the Ground Before You Pay a Token',
     'meta_title' => 'Plot Site Visit Checklist for Coimbatore | Ananya Homes',
-    'meta_description' => 'A plot site visit checklist for Coimbatore: what to prepare, the approach road, boundaries and corners, rainwater, services, papers to match on site and questions to ask before a token.',
+    'meta_description' => 'A plot site visit checklist for Coimbatore: prepare for your visit, check roads, boundaries, water and papers, and know what to ask before paying a token.',
     'short_notes' => 'A practical checklist for visiting a plot in Coimbatore: what to prepare before you go, what to look at on the approach road and on the plot, how to match the ground with the papers, questions to ask, and what to do after the visit and before a token.',
     'lang' => 'en',
     'og_locale' => 'en_IN',
@@ -48,8 +48,13 @@ return array(
         array('h2' => 'Electricity, street lights and the surroundings'),
         array('p' => 'Look for electric poles and street lights along the internal roads, and ask who to contact for a new electricity connection when you build. Walk or drive a little around the layout. Notice nearby shops, schools, bus stops and anything that could affect daily life, such as a noisy or dusty activity close by. Visit once in the evening too, if you can, to see the lighting and how quiet or busy the street is.'),
 
+        array('h2' => 'If the layout is gated'),
+        array('p' => 'If the seller describes the layout as gated, start at the entrance gate. Check whether the gate is in place and ask who controls entry. Then walk the internal roads to see whether they are finished and reach the plot, and look for streetlights along them. Ask which of this work is still to be completed.'),
+        array('p' => 'Find the parks and open spaces marked on the layout plan and go and see them. Check that each one is where the plan shows it and is not being used for something else. Ask who maintains the gate, the roads, the streetlights and the shared spaces now, who will take over later, and what maintenance charges you would pay. Ask for the answer in writing. You can compare the layouts on our page of [[area:gated-community-plots-coimbatore|gated community plots in Coimbatore]].'),
+
         array('h2' => 'Match the ground with the papers'),
         array('p' => 'The most useful part of a site visit is comparing what you see with what the papers say. Keep the layout plan in your hand and check that the plot number, the sides and the road in front of the plot agree with the ground. Ask for the survey number and check that the patta and the other papers refer to the same land.'),
+        array('p' => 'Match the plot number shown on the ground with the plot number on the layout plan. Then compare the frontage, the side facing the road, and the depth from front to back with the dimensions written on the plan. If the layout has several plots on offer, buyers often weigh the direction each plot faces and whether it is a corner plot before choosing.'),
         array('p' => 'If the layout is sold as approved, ask for the approval and find your plot on the approved plan. Layout approval is not the same for every layout, so check the papers of the exact layout and plot you are shown. Our guide to [[post:dtcp-approved-vs-non-approved-plots|DTCP approved and non-approved plots]] explains what to compare. If the layout is a registered project, you can also look it up on the TNRERA website; see [[post:tnrera-registration-for-plots|how to check a layout\'s TNRERA registration]]. If a paper and the ground disagree, pause and ask your lawyer before any money moves.'),
 
         array('h2' => 'Questions to ask during the visit'),
@@ -81,6 +86,7 @@ return array(
         array('q' => 'What should I take to a plot site visit?', 'a' => 'Carry the layout plan with the plot number, a notebook or phone for notes and photos, and a measuring tape if you have one. Ask the seller in advance which papers they can show you, such as the patta, chitta and encumbrance certificate, and the layout approval if the layout is described as approved.'),
         array('q' => 'What should I check on the road to a plot?', 'a' => 'Look at the width and surface of the approach road, how the layout meets the main road, and the internal road to the plot, including street lights and drains. If you can, see the road once after rain.'),
         array('q' => 'How do I check the boundaries of a plot on a site visit?', 'a' => 'Find the corners of the plot and see whether the boundary stones are in place and match the layout plan. Check what lies on each side, and whether any neighbour\'s wall, fence or building seems to cross into the plot. If anything looks unclear, ask for a survey.'),
+        array('q' => 'What should I check in a gated community plot?', 'a' => 'Check the entrance gate, the condition of the internal roads and the streetlights. Locate the parks and open spaces shown on the layout plan and see how they are being used. Ask who maintains these shared areas and what maintenance charges you would pay, and get the answer in writing.'),
         array('q' => 'Should I pay a token on the day of the site visit?', 'a' => 'You do not have to. Take notes, ask for copies of the papers, and let your lawyer check them. When you are ready, make sure the token receipt names the plot, the amount and the next steps.'),
         array('q' => 'Can Ananya Homes arrange a site visit?', 'a' => 'Yes. Call or message us to plan a visit to our layouts in Kovilpalayam, Kariyampalayam or Kurumbapalayam. We will walk the layout with you and show you the papers we hold for the plot you like.'),
     ),

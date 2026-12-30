@@ -254,9 +254,9 @@
     "sort": 30,
     "slug": "plots-in-kurumbapalayam",
     "nav": "Kurumbapalayam",
-    "title": "Plots in Kurumbapalayam, Coimbatore | Royal Varishtaa | Ananya",
+    "title": "Plots for Sale in Kurumbapalayam, Coimbatore | Royal Varishtaa",
     "meta_description": "Plots in Kurumbapalayam, Coimbatore: Royal Varishtaa, a DTCP & RERA approved gated community on Kurumbapalayam Main Road. Visit it with Ananya Homes.",
-    "h1": "Plots in Kurumbapalayam, Coimbatore",
+    "h1": "Plots & Land for Sale in Kurumbapalayam, Coimbatore",
     "crumb": "Kurumbapalayam",
     "image": "assets/images/areas/kurumbapalayam.webp",
     "image_alt": "Green residential plots with internal roads and coconut palms in warm evening light.",
@@ -326,6 +326,14 @@
         ]
       },
       {
+        "h2": "Before you book a plot in Royal Varishtaa",
+        "paragraphs": [
+          "Royal Varishtaa's project page describes it as a DTCP &amp; RERA approved gated community. Before you book, match the number of your chosen plot with the plot number on the DTCP sketch, and check the RERA registration, the patta and the encumbrance certificate (EC) for that plot. Take our <a href=\"/blog/plot-site-visit-checklist-coimbatore\">plot site visit checklist</a> with you so you can note what you see and what the papers say.",
+          "Ask whether the size of your plot is given in cents or in square feet, and compare sizes in the same unit; our guide explains <a href=\"/blog/cent-to-square-feet-plot-measurement\">how to convert cents to square feet</a>. For the registration cost, look at the guideline value as well as the price, and read about <a href=\"/blog/stamp-duty-and-registration-charges-for-plots-in-coimbatore\">working out stamp duty and registration charges</a> before you set your budget.",
+          "These are residential plots for building a home. When you are ready to build your house, you will still need building permission, which is explained in our guide to <a href=\"/blog/building-approval-for-plots-in-coimbatore\">building approval for a house on a plot</a>. Once you are satisfied with the plot and its papers, follow the <a href=\"/blog/steps-to-book-a-plot-in-coimbatore\">steps to book a plot in Coimbatore</a>."
+        ]
+      },
+      {
         "h2": "Come and see the roads",
         "paragraphs": [
           "Walk the internal road to the plot you like. We will have the patta, the encumbrance certificate and the sale papers for that plot. Ask about water, drainage and the gate. The answers are easier when you are standing there.",
@@ -353,6 +361,10 @@
       {
         "q": "Can I see the RERA details?",
         "a": "Yes. Ask us for the registration and we will match the project name with you, alongside the DTCP sketch and the patta for your plot."
+      },
+      {
+        "q": "What papers should I check before booking a Royal Varishtaa plot?",
+        "a": "Check the DTCP sketch and make sure your plot number on it matches the plot you were shown. Then check the RERA registration for Royal Varishtaa, and read the patta and the encumbrance certificate (EC) for that plot. We will go through these papers with you before you book."
       },
       {
         "q": "குரும்பபாளையம் மனை பார்க்கலாமா?",
@@ -1320,7 +1332,7 @@
     "sections": [
       {
         "paragraphs": [
-          "If you are looking for plots and land for sale in Sulur, Coimbatore, begin with the road the plot faces and the papers that come with it. Sulur is on the Trichy Road side, east of the city, and the air force station is the landmark most people use. The six layouts Ananya Homes is showing now are in Kovilpalayam, Kariyampalayam and Kurumbapalayam, none of them in Sulur. If you have found land in Sulur, send us its survey number and we will help you read the patta, the encumbrance certificate and the approach road. If you would rather compare it with a planned layout, you can <a href=\"{{listing}}\">see the layouts we are showing now</a>.",
+          "If you are looking for plots and land for sale in Sulur, Coimbatore, begin with the road the plot faces and the papers that come with it. Sulur is on the Trichy Road side, east of the city, and the air force station is the landmark most people use. The six layouts Ananya Homes is showing now are in Kovilpalayam, Kariyampalayam and Kurumbapalayam, none of them in Sulur. If you have found land in Sulur, send us its survey number and we will help you read the patta, the encumbrance certificate and the approach road. One of our layouts is <a href=\"/plots-in-kurumbapalayam\">the Royal Varishtaa gated community in Kurumbapalayam</a>. If you would rather compare it with a planned layout, you can <a href=\"{{listing}}\">see the layouts we are showing now</a>.",
           "Land sold in Sulur may be a plot inside a layout or an open parcel sold by its survey number, and the checks differ. Our guide to <a href=\"/blog/buying-land-in-coimbatore\">buying land in Coimbatore, whether a layout plot or open land</a>, explains what to ask in each case before you pay a token."
         ]
       },
@@ -1427,7 +1439,7 @@
         "h2": "A town on the Mettupalayam highway",
         "paragraphs": [
           "Karamadai is a town on the Coimbatore–Mettupalayam highway, the road that continues to Mettupalayam and the Nilgiris. The Aranganathar temple on East Car Street, close to the bus stand, is the landmark families use.",
-          "Periyanaickenpalayam is the town on the Coimbatore side. Thudiyalur is closer to the city again. Mettupalayam is beyond Karamadai. If you picture mornings in the town, you are in the right guide.",
+          "Periyanaickenpalayam is the town on the Coimbatore side, and our note on <a href=\"/plots-in-periyanaickenpalayam\">land and residential plots in PNP</a> explains what to read before buying there. Thudiyalur is closer to the city again. Mettupalayam is beyond Karamadai. If you picture mornings in the town, you are in the right guide.",
           "Our office is on Sathy Road at Ganesapuram. The highway is a different radial road, and Royal Gateway's own page describes Karamadai Road as the link between them."
         ]
       },
@@ -1483,8 +1495,8 @@
     "slug": "plots-in-periyanaickenpalayam",
     "nav": "Periyanaickenpalayam",
     "title": "Land for Sale in Periyanaickenpalayam, Coimbatore",
-    "meta_description": "Looking for land for sale in Periyanaickenpalayam (PNP), Coimbatore? It is on Mettupalayam Road between Thudiyalur and Karamadai. Talk to Ananya Homes today.",
-    "h1": "Plots in Periyanaickenpalayam, Coimbatore",
+    "meta_description": "Plots and land for sale in Periyanaickenpalayam (PNP) on Mettupalayam Road, Coimbatore: read the village on the patta, the survey number and the land rate.",
+    "h1": "Plots & Land for Sale in Periyanaickenpalayam, Coimbatore",
     "crumb": "Periyanaickenpalayam",
     "image": "assets/images/areas/periyanaickenpalayam.webp",
     "image_alt": "Residential plots beside a highway, with young trees along an internal road.",
@@ -1536,6 +1548,7 @@
         "h2": "The file and the street",
         "paragraphs": [
           "Confirm the village name on the patta, then read the encumbrance certificate and match the survey number to the boundaries you walked. If the seller offers a DTCP layout, your plot will be on the sketch. If the access runs between workshops, the right of way belongs in the deed.",
+          "At the site, take our <a href=\"/blog/plot-site-visit-checklist-coimbatore\">checklist for visiting a plot</a> and start where you turn off Mettupalayam Road, following the whole way in to the land you were offered. Next, compare the boundary stones at the corners with the survey sketch; to put the recorded size into another unit, see <a href=\"/blog/cent-to-square-feet-plot-measurement\">converting a plot's measurement from cents to square feet</a>. Finish by noting the slope of the ground and asking the seller where rainwater flows during the monsoon.",
           "<a href=\"{{contact}}\">Talk to Ananya Homes</a>. Email ananyahomes112@gmail.com. <a href=\"/plots-in-thudiyalur\">Thudiyalur</a> and <a href=\"/plots-in-karamadai\">Karamadai</a> are the neighbouring guides if you are still choosing the stretch."
         ]
       }
@@ -1560,6 +1573,10 @@
       {
         "q": "What should the patta say?",
         "a": "If you want the plot to be in Periyanaickenpalayam, the patta should say so. We will read it with you before you pay a token."
+      },
+      {
+        "q": "What should I check when I visit a plot in PNP?",
+        "a": "Follow the route from Mettupalayam Road all the way to the plot and see whether the entrance is easy to use. Walk along the boundary stones and compare their positions with the survey sketch. Look at where rainwater collects or drains away, and confirm that the village and survey number match the patta."
       },
       {
         "q": "PNP மனை பார்க்க என்ன முதலில்?",

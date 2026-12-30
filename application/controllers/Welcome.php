@@ -167,7 +167,17 @@ class Welcome extends CI_Controller {
 		$data['og_locale'] = !empty($blog->og_locale) ? $blog->og_locale : 'en_IN';
 		$data['extra_jsonld'] = $this->blog_posting_jsonld($blog);
 		if (!empty($blog->faqs)) {
-			$data['faq_jsonld'] = $this->faq_jsonld($blog->faqs);
+			$schema_faqs = $blog->faqs;
+			foreach ($schema_faqs as $faq_index => $schema_faq) {
+				if (isset($schema_faq['a'])) {
+					$schema_faqs[$faq_index]['a'] = preg_replace(
+						'/\[\[(home|listing|contact|portal|reginet|tnrera|reraact|rerafaq|onlineppa|tnpdcl|post:[A-Za-z0-9-]+|area:[a-z0-9-]+|property:[0-9]+)\|([^\]]+)\]\]/',
+						'$2',
+						$schema_faq['a']
+					);
+				}
+			}
+			$data['faq_jsonld'] = $this->faq_jsonld($schema_faqs);
 		}
 		$data['blog'] = $blog;
 		$data['recent_blogs'] = $recent_blogs;

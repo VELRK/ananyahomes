@@ -55,7 +55,7 @@
         "h2": "Where our northern layouts are",
         "paragraphs": [
           "Kovilpalayam is where you can spend a morning with Ananya Homes and see more than one layout. It is a residential locality north of the city. Our Royal Castle page describes it as a place with houses already, a bus stand, hospitals, schools and colleges nearby.",
-          "Grand Town is on Thennampalayam Road. The other Kovilpalayam projects each have their own gate. When you visit, we will take you to the one that matches the house you want to build, and we will keep the roads straight."
+          "Grand Town is on Thennampalayam Road. The other Kovilpalayam projects each have their own gate. When you visit, we will take you to the one that matches the house you want to build, and we will keep the roads straight. If you are deciding between a main-road plot and a side street further along the northern corridor, read our comparison of <a href=\"/plots-sathy-road-coimbatore\">frontage and side-street land along Sathy Road</a>."
         ]
       },
       {
@@ -806,7 +806,7 @@
     "nav": "Vadavalli",
     "title": "Plots & Land for Sale in Vadavalli, Coimbatore",
     "meta_description": "Plots and land for sale in Vadavalli, Coimbatore, on the Marudhamalai side. A quieter western neighbourhood for a house of your own. Talk to Ananya Homes.",
-    "h1": "Plots in Vadavalli, Coimbatore",
+    "h1": "Plots & Land for Sale in Vadavalli, Coimbatore",
     "crumb": "Vadavalli",
     "image": "assets/images/areas/vadavalli.webp",
     "image_alt": "A leafy residential lane at the foot of green hills, with palms and garden walls.",
@@ -860,9 +860,18 @@
         ]
       },
       {
+        "h2": "Approval and building permission on a Vadavalli plot",
+        "paragraphs": [
+          "<strong>Layout plots:</strong> Ask the seller for the approval of the layout along with its approved sketch. The plot you are offered has to appear on that sketch. If the seller cannot show you both, read <a href=\"/blog/dtcp-approved-vs-non-approved-plots\">what buying an approved or an unapproved plot means for you</a>.",
+          "<strong>Single sites on older roads:</strong> When the land is one site facing an established residential street, find out from the local body, or through an architect or engineer, whether you can get permission to build your house there, and do this before you hand over a token. See <a href=\"/blog/building-approval-for-plots-in-coimbatore\">how to apply for permission to build a house</a> for the papers and the offices involved.",
+          "<strong>Plot size:</strong> Find out whether the seller is quoting the area in cents or in square feet, and put every plot you compare into the same unit with our <a href=\"/blog/cent-to-square-feet-plot-measurement\">guide to converting between cents and square feet</a>."
+        ]
+      },
+      {
         "h2": "A simple visit list",
         "paragraphs": [
           "Patta in the seller's name, encumbrance certificate, and a survey number that matches the stones on the ground. If the street is an approved layout, the sketch will show your plot. If it is a single site on an old residential road, the title and the public approach are what matter. Before you settle on a price, look up the guideline value for the street or survey number on TNREGINET, and read about <a href=\"/blog/stamp-duty-and-registration-charges-for-plots-in-coimbatore\">stamp duty, registration fees and guideline value</a> so the registration cost is part of your budget. If the Vadavalli site you like is open land rather than a plot in a layout, our guide on <a href=\"/blog/buying-land-in-coimbatore\">choosing between a layout plot and open land</a> lists the extra questions to ask about access and classification.",
+          "When you go to see the plot, take along our <a href=\"/blog/plot-site-visit-checklist-coimbatore\">checklist to use during a plot visit</a> and note what you see at the site.",
           "<a href=\"{{contact}}\">Talk to Ananya Homes</a> and tell us which lane you liked. Email ananyahomes112@gmail.com. We will help you prepare the questions for the seller."
         ]
       }
@@ -887,6 +896,10 @@
       {
         "q": "Do you have plots for sale in Vadavalli right now?",
         "a": "No. Ananya Homes does not have a layout of its own inside Vadavalli right now. If you have found a Vadavalli plot, share its survey number and we will help you check the papers and the slope. You can also visit our live layouts in Kovilpalayam, Kariyampalayam and Kurumbapalayam, listed on the listings page."
+      },
+      {
+        "q": "How do I check whether a Vadavalli plot is approved?",
+        "a": "Ask the seller for a copy of the layout approval and the approved sketch, then locate the plot number you were shown on that sketch. If it is a single site on an older road, ask the local body whether that site can receive building permission. Do this before paying a token, and if anything is unclear, confirm the details with the planning office or local body."
       },
       {
         "q": "வடவள்ளிக்கும் கோவைப்புதூருக்கும் என்ன வித்தியாசம்?",
@@ -1110,7 +1123,7 @@
     "nav": "Sathy Road",
     "title": "Plots on Sathy Road, Coimbatore | Ganeshapuram (Ganesapuram)",
     "meta_description": "Plots and land along Sathy Road, Coimbatore. Our office is at Dheeran Arcade, opposite LGB, Ganesapuram (also spelt Ganeshapuram). See Kovilpalayam layouts.",
-    "h1": "Plots on Sathy Road, Coimbatore",
+    "h1": "Plots & Land for Sale on Sathy Road, Coimbatore",
     "crumb": "Sathy Road",
     "image": "assets/images/areas/sathy-road.webp",
     "image_alt": "A wide tree-lined road in northern Coimbatore, with palms along the verge.",
@@ -1163,7 +1176,7 @@
       {
         "h2": "Projects that suit this drive",
         "paragraphs": [
-          "If you live your week on Sathy Road, start with the layouts we can open for you. <a href=\"/plots-in-kovilpalayam\">Kovilpalayam</a> has several, including gated communities and a plot on Thennampalayam Road. <a href=\"/plots-in-kurumbapalayam\">Kurumbapalayam</a> has Royal Varishtaa.",
+          "If you live your week on Sathy Road, start with the layouts we can open for you. <a href=\"/plots-in-kovilpalayam\">Kovilpalayam</a> has several, including <a href=\"/gated-community-plots-coimbatore\">gated communities</a> and a plot on Thennampalayam Road. <a href=\"/plots-in-kurumbapalayam\">Kurumbapalayam</a> has Royal Varishtaa.",
           "Royal Gateway, listed in <a href=\"/plots-in-kariyampalayam\">Kariyampalayam</a>, is for buyers who use both Sathy Road and the Mettupalayam highway. Its page describes Karamadai Road as the link between them. Come and see which gate feels like yours."
         ]
       },
@@ -1171,6 +1184,7 @@
         "h2": "Frontage or a quiet street",
         "paragraphs": [
           "On the main road, look at access, the margin and whether the patta suits a house. On a side street, ignore the highway in the brochure and walk the road you would use every evening.",
+          "Before you compare the price of a main-road frontage with that of a side-street plot, check the guideline value for each survey number; our guide to <a href=\"/blog/stamp-duty-and-registration-charges-for-plots-in-coimbatore\">guideline values and the cost of registering a plot</a> shows why it matters. Then take <a href=\"/blog/plot-site-visit-checklist-coimbatore\">our notes on what to inspect when you visit a site</a> with you to compare both plots on the ground.",
           "Patta, encumbrance certificate and the layout sketch travel with you either way. <a href=\"{{contact}}\">Talk to Ananya Homes</a> and we will bring the file for the project you want to see. ananyahomes112@gmail.com. If you are comparing layouts, our guide explains <a href=\"/blog/dtcp-approved-vs-non-approved-plots\">how DTCP layout approval differs from patta</a>."
         ]
       }
@@ -1187,6 +1201,10 @@
       {
         "q": "Should I buy on the main road or on a side street?",
         "a": "Visit both if you can. Main-road frontage feels commercial. A side street is usually the kinder place for a house. We will help you tell them apart."
+      },
+      {
+        "q": "Are your layouts near Sathy Road DTCP approved?",
+        "a": "Royal Village and Royal Castle in Kovilpalayam and Royal Gateway in Kariyampalayam are DTCP approved, and Royal Varishtaa in Kurumbapalayam is DTCP & RERA approved. Ask us to show you the approval for the specific plot you choose."
       },
       {
         "q": "சத்தி ரோட்டில் அலுவலகம் எங்கே?",

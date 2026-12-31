@@ -43,7 +43,7 @@ return array(
         )),
 
         array('h2' => 'Water, drainage and rain'),
-        array('p' => 'Ask how water will reach the plot when you build: a local body connection, a borewell, or tankers. Ask where the drainage goes, and look at the drains along the road. Then look at the slope of the ground and imagine heavy rain. Does water seem likely to collect on the plot or run across it from a neighbour\'s land? These are questions for the seller and, if needed, for an engineer, not things to guess from one visit.'),
+        array('p' => 'Ask how water will reach the plot when you build: a local body connection, a borewell, or tankers. Ask where the drainage goes, and look at the drains along the road. Then look at the slope of the ground and imagine heavy rain. Does water seem likely to collect on the plot or run across it from a neighbour\'s land? These are questions for the seller and, if needed, for an engineer, not things to guess from one visit. Our guide to [[area:plots-in-vadavalli|plots below Marudhamalai in Vadavalli]] has more on walking a sloping plot and checking it before you buy.'),
 
         array('h2' => 'Electricity, street lights and the surroundings'),
         array('p' => 'Look for electric poles and street lights along the internal roads, and ask who to contact for a new electricity connection when you build. Walk or drive a little around the layout. Notice nearby shops, schools, bus stops and anything that could affect daily life, such as a noisy or dusty activity close by. Visit once in the evening too, if you can, to see the lighting and how quiet or busy the street is.'),

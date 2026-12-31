@@ -232,3 +232,8 @@ footer.footer-brown .footer-details img.ah-logo-footer{width:auto!important;heig
 @media (max-width:1199px){
  header .main-navbar .nav-menu{position:absolute;top:100%;height:calc(100vh - 100%);height:calc(100dvh - 100%)}
 }
+@media (max-width:1199px){
+ header .main-navbar .nav-menu{right:0;transition:opacity .3s,visibility 0s}
+ header .main-navbar .nav-menu:not(.open){opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility 0s linear .3s}
+ header .main-navbar .nav-menu.open{opacity:1;visibility:visible;pointer-events:auto}
+}

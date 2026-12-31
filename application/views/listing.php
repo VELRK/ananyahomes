@@ -547,6 +547,12 @@
 }
 </style>
 
+    <style>
+    /* Clip the listing row's 2px of empty side padding on mobile without moving its content. */
+    @media (max-width:575px){
+      .property-section > .container{overflow-x:clip}
+    }
+    </style>
     <!-- property grid start -->
     <section class="property-section">
         <div class="container">

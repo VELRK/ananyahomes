@@ -21,6 +21,7 @@ $files = array(
     'cent_to_sqft.php',
     'building_approval.php',
     'site_visit.php',
+    'plot_vs_apartment.php',
 );
 $posts = array();
 foreach ($files as $file) {

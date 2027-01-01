@@ -199,13 +199,11 @@ class Blog_catalog {
         // Phones only, villa vs plot guide: the comparison table becomes one stacked card per question.
         // Phones only, DTCP guide too: the layouts table becomes one stacked card per layout.
         $phone_stack = (!empty($definition['slug']) && in_array($definition['slug'], array('villa-vs-plot-in-coimbatore', 'dtcp-approved-vs-non-approved-plots', 'home-loan-for-a-plot-vs-a-house', 'plot-vs-apartment-in-coimbatore', 'choosing-a-plot-facing-corner-road-width'), true));
-        // Phones only: article text and images use the full card width.
-        // Only H2 headings keep a little space from the floating buttons. Desktop is unchanged.
+        // Phones only, every guide: the article text keeps clear of the floating WhatsApp and call buttons.
+        // Desktop is unchanged.
         $html .= '<style>'
             . '@media (max-width: 767px){'
-            . '.details-property .blog-phone-clear{padding-right:0;}'
-            . '.blog-single-detail .details-property .blog-phone-clear h2{padding-right:54px;}'
-            . '.blog-single-detail .details-property img{max-width:100%;height:auto;}'
+            . '.details-property .blog-phone-clear{padding-right:72px;}'
             . '}'
             . '</style>';
         if ($phone_stack) {

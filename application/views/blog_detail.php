@@ -18,7 +18,7 @@
 </section>
 <!-- breadcrumb end -->
 
-<style>@media (max-width: 767px){.blog-single-detail .blog-title h1{padding-right:54px;}}</style>
+<style>@media (max-width: 767px){.blog-single-detail .blog-title h1{padding-right:64px;}}</style>
 <!-- blog details section start-->
 <section class="ratio_40">
     <div class="container">

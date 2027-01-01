@@ -55,7 +55,7 @@ return array(
             'Confirm whether the quote covers the net plot area or includes shared roads. In a layout, part of the land goes to roads and common spaces. Ask whether the extent you are paying for is the plot itself, and match the plot number and its size on the layout plan.',
             'Measure on the ground. Take the layout plan or the FMB sketch to the site and check the side lengths against the stones or markers.',
         )),
-        array('p' => 'If the extent on two papers does not agree, pause and ask your lawyer before you pay. Once the extent is clear, our guide to [[post:stamp-duty-and-registration-charges-for-plots-in-coimbatore|stamp duty and registration charges]] explains the costs that come at registration.'),
+        array('p' => 'If the extent on two papers does not agree, pause and ask your lawyer before you pay. Once the extent is clear, our guide to [[post:stamp-duty-and-registration-charges-for-plots-in-coimbatore|stamp duty and registration charges]] explains the costs that come at registration. If two plots have a similar extent but different shapes, our guide to [[post:choosing-a-plot-facing-corner-road-width|comparing plot shape, frontage and depth]] explains what that means for the house you plan.'),
 
         array('h2' => 'தமிழில் சுருக்கம்'),
         array('lang' => 'ta', 'p' => '1 ஏக்கர் = 100 சென்ட் = 43,560 சதுர அடி. எனவே 1 சென்ட் = 435.6 சதுர அடி, சுமார் 40.47 சதுர மீட்டர். 1 கிரவுண்ட் = 2,400 சதுர அடி, அதாவது சுமார் 5.51 சென்ட். 1 சதுர மீட்டர் = 10.764 சதுர அடி.'),

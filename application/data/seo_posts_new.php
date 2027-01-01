@@ -22,6 +22,7 @@ $files = array(
     'building_approval.php',
     'site_visit.php',
     'plot_vs_apartment.php',
+    'plot_choice.php',
 );
 $posts = array();
 foreach ($files as $file) {

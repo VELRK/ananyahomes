@@ -6,22 +6,22 @@ return array(
     'override_id' => null,
     'date' => '2026-12-06',
     'date_modified' => '2026-12-11',
-    'updated_label' => 'Updated December 2026',
-    'name' => 'Low Budget Plots in Coimbatore',
+    'updated_label' => 'Updated January 2027',
+    'name' => 'Low Budget Plots & Land for Sale in Coimbatore',
     'meta_title' => 'Low Budget Plots & Land in Coimbatore Under ₹10 Lakh',
-    'meta_description' => 'Low budget land and plots for sale in Coimbatore: three records are under ten lakh. Compare the table, then call +91 93634 29797 to confirm today\'s price.',
+    'meta_description' => 'Plots and land for sale in Coimbatore under ₹10 lakh: Grand Town at ₹5.90 Lakhs, Royal Village and Royal Gateway at ₹6.25 Lakhs. Call for today\'s price.',
     'short_notes' => 'Low budget plots in Coimbatore: three of our records are under ten lakh. Compare the table, then call +91 93634 29797 to confirm today\'s price.',
     'lang' => 'en',
     'og_locale' => 'en_IN',
     'image' => 'assets/images/blog/low-budget-plots-in-coimbatore.webp',
     'image_alt' => 'Modest plotted land with a gravel road and palmyra trees. An illustrative scene of unnamed land.',
     'blocks' => array(
-        array('p' => 'Low budget plots in Coimbatore are the question families ask when the house can wait and the land cannot. If you are searching for low budget land for sale in Coimbatore, the table below shows which of our records are under ten lakh. Updated December 2026, this page uses only the prices stored on Ananya Homes records. It does not borrow a rate from another seller, and it does not guess a plot size the project page never wrote down. Call +91 93634 29797 or +91 99443 36364, or use the WhatsApp button on this page, which opens a chat with +91 99443 36364, and we will confirm today\'s price before you travel.'),
+        array('p' => 'Low budget plots in Coimbatore are the question families ask when the house can wait and the land cannot. Three of our six records are under ten lakh: Grand Town at ₹5.90 Lakhs, and Royal Village and Royal Gateway at ₹6.25 Lakhs each. The table below shows all six. Updated January 2027, this page uses only the prices stored on Ananya Homes records. It does not borrow a rate from another seller, and it does not guess a plot size the project page never wrote down. Call +91 93634 29797 or +91 99443 36364, or use the WhatsApp button on this page, which opens a chat with +91 99443 36364, and we will confirm today\'s price before you travel.'),
         array('p' => 'Start at the [[home|Ananya Homes homepage]], then open the [[listing|layouts we are showing now]]. A question about a visit goes through the [[contact|contact page]]. The [[post:plot-prices-in-coimbatore|guide to how prices vary]] explains why two areas can feel different even when the drive is short. A smaller budget is a wise place to start. It means we choose the plot with extra care, so the papers stay as tidy as the price.'),
         array('h2' => 'The prices stored on our records'),
         array('p' => 'Six projects are published on the site. Three of those records are under ten lakh. The other three are higher. Read the table as a list of stored figures, not as a promise that the same figure will be on the board when you arrive. Each name links to that project page.'),
         array(
-            'caption' => 'Figures read from the project pages in December 2026. Call to confirm today\'s price. A blank size means the page did not state one.',
+            'caption' => 'Figures read from the project pages in January 2027. Call to confirm today\'s price. A blank size means the page did not state one.',
             'headers' => array('Project', 'Area', 'Price on the record', 'Size on the page', 'Approval the page names'),
             'table' => array(
                 array('[[property:21|Grand Town]]', 'Kovilpalayam, Thennampalayam Road', '₹5.90 Lakhs', 'Not stated', 'DTCP and RERA'),
@@ -68,7 +68,7 @@ return array(
         array('p' => 'When you are ready, call +91 93634 29797 or +91 99443 36364 and name the project. The WhatsApp button on this page reaches +91 99443 36364. We will confirm today\'s price, and we will meet you at the plot. Your lawyer is welcome before any token. The [[listing|Coimbatore listings]] stay open if you want to compare the six records again after the call.'),
         array('h2' => 'தமிழில் சுருக்கம்'),
         array('lang' => 'ta', 'p' => 'Low budget plots in Coimbatore என்ற தேடலுக்கு இந்தப் பக்கம் எங்கள் பதிவுகளையே காட்டுகிறது. Grand Town ₹5.90 Lakhs, Royal Village ₹6.25 Lakhs, Royal Gateway ₹6.25 Lakhs. இவை பத்து லட்சத்துக்குள் இருக்கும் மூன்று பதிவுகள். Gem Field, Royal Varishtaa, Royal Castle அதிகம். பரப்பைப் பக்கம் சொல்லாத இடத்தில் எண்ணை ஊகிக்காதீர்கள். DTCP அல்லது RERA என்று பக்கம் சொன்னால் மட்டும் அந்த ஆவணத்தைக் கேளுங்கள். இன்றைய விலைக்கு +91 93634 29797 அல்லது +91 99443 36364.'),
-        array('note' => 'Updated December 2026. The table is the prices stored on our project pages. Call +91 93634 29797 or +91 99443 36364, or use the WhatsApp button, and we will confirm today\'s price before you visit.'),
+        array('note' => 'Updated January 2027. The table is the prices stored on our project pages. Call +91 93634 29797 or +91 99443 36364, or use the WhatsApp button, and we will confirm today\'s price before you visit.'),
     ),
     'faqs' => array(
         array(

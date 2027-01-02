@@ -14,6 +14,7 @@ return array(
     'image' => 'assets/images/blog/patta-chitta-explained.webp',
     'image_alt' => 'A labelled diagram comparing patta, chitta, the A-register and an FMB sketch. An illustration for buyers, not a government extract.',
     'blocks' => array(
+        array('p' => 'What is patta chitta? Patta and chitta are two related Tamil Nadu revenue records for land, and the official e-services portal offers them together. The patta names the recorded holder, while the chitta gives the details of each piece of land, such as its survey number, subdivision and extent. They are not the same, so read both and compare them with the sale deed.'),
         array('p' => 'If you are buying a plot in Coimbatore, someone will tell you the patta is clean. Patta, chitta, the A-register and the FMB sketch each answer a different question. You want them to agree with the sale deed before the token is more than a small, recorded holding amount.'),
         array('p' => 'Read this with your family. It is not a legal opinion on your survey number. Ananya Homes introduces plots and houses in and around Coimbatore. Start from the [[home|Ananya Homes homepage]], compare the [[listing|listings]], and write through the [[contact|contact page]]. You can also call +91 93634 29797 or +91 99443 36364, or write to ananyahomes112@gmail.com.'),
         array('h2' => 'What is patta in Tamil Nadu'),
@@ -21,6 +22,31 @@ return array(
         array('h2' => 'Patta vs chitta'),
         array('p' => 'Chitta is the extract for that survey number and subdivision: the extent, the classification and the holder. Patta is centred on the holder and the patta number. Chitta is centred on that piece of land. If the name, the survey number, the subdivision or the extent does not match, stop before you pay.'),
         array('p' => 'On the Tamil Nadu e-services portal the two are offered together, as View Patta / Chitta / FMB, for rural and natham land. Natham is the house-site part of a village, recorded apart from the fields. You will often download one extract. Read the holder, then the extent and the classification, and tick each one against the deed.'),
+        array('h2' => 'Patta number, survey number and subdivision number'),
+        array('ul' => array(
+            'Patta number: identifies the owner\'s holding as it is recorded in the revenue records, under the name of the holder or holders. One holding can include more than one piece of land, so one patta can list several survey numbers or subdivision numbers.',
+            'Survey number: identifies a piece of land on the ground.',
+            'Subdivision number: identifies a smaller part of a survey number. Together, the survey number and subdivision number point to the particular piece of land.',
+        )),
+        array('p' => 'The patta number and the survey number are therefore not the same. The A-register, for example, lists the survey number, the subdivision number and the patta number as separate details. Two pieces of land under the same patta number are still different pieces of land.'),
+        array('h3' => 'How to match the numbers before paying a token'),
+        array('p' => 'Put the current patta, the FMB sketch and the sale deed (or the draft deed) side by side before you pay a token.'),
+        array('ol' => array(
+            'On the patta, note the patta number and the holder\'s name. Find the survey number and subdivision of the plot you are buying, and check which of the land listed there you are buying.',
+            'On the FMB sketch, find that same survey number and subdivision. Compare the piece of land and its boundaries with the plot on the site.',
+            'Compare the patta number on the patta with the patta number in the A-register extract for the same survey number and subdivision.',
+            'In the sale deed, check the village, the survey number and the subdivision against both the patta and the FMB sketch. Compare any patta number written in the deed with the patta number as well; if none is written, ask your lawyer to confirm which patta covers the land.',
+            'If any of the three numbers differs, or the deed covers only part of the land listed, pause and ask the seller and your lawyer to explain it before paying.',
+        )),
+        array('p' => 'If the land is in a town survey area, make the same comparison with the TSLR extract and TSLR sketch.'),
+        array('h3' => 'Rural, natham and town survey records'),
+        array('p' => 'Tamil Nadu keeps its land records in three groups: rural, urban and natham. You can view all three on [[portal|the Tamil Nadu e-services portal]].'),
+        array('ul' => array(
+            'Rural patta records: these cover rural land, with an A-register, chitta and Field Measurement Book kept for each village. Open View Patta / Chitta / FMB (Rural / Natham) to see the holder and the village land details.',
+            'Natham land records: natham is land in a village used for houses and other non-agricultural purposes, and it has its own records. If the site is recorded as natham, use the same View Patta / Chitta / FMB (Rural / Natham) service and follow the options it shows for natham land.',
+            'Town Survey Land Register (TSLR) extracts: this is the land register for urban areas under town survey. It lists each town survey number with the old survey number, extent, owner\'s name, door number, street name and use of the land. Open TSLR Extract to read these details.',
+        )),
+        array('p' => 'An FMB sketch and a TSLR sketch are also separate services on the same portal. FMB Sketch is offered for rural and natham land, while TSLR Sketch is for urban land. Use the sketch that matches the record for the plot.'),
         array('h2' => 'The A-register'),
         array('p' => 'The A-register is the village land register. The portal lists View A-Register Extract on its own, again for rural and natham land. Use it to read that survey number as the register records it: classification, extent, assessment, patta number and pattadar. Assessment means the land-revenue entry, not a price for the plot. Read the extract you download. The department can revise the columns.'),
         array('p' => 'Lay it beside the patta and the chitta. The survey number, the subdivision and the extent should be one story. A different extent, or a different classification, is a question for your lawyer, not a detail to fix after you have paid. If the extent is in hectares and ares and the seller speaks in cents, our [[post:cent-to-square-feet-plot-measurement|guide to converting cents into square feet]] shows how the units compare.'),
@@ -69,6 +95,7 @@ return array(
         array('h2' => 'பட்டா சிட்டா என்றால் என்ன'),
         array('lang' => 'ta', 'p' => 'பட்டா என்பது வருவாய்த் துறை பதிவில் நிலத்தை வைத்திருப்பவராகக் காட்டப்படும் பெயர். அந்த நபர் பட்டாதாரர். சிட்டா அந்த survey number-ன் பரப்பு, வகைப்பாடு, உரிமையாளர் விவரம். பட்டா பெயரை மையமாகக் கொண்டது. சிட்டா அந்த நிலத் துண்டை மையமாகக் கொண்டது. பெயர், எண், உட்பிரிவு, பரப்பு இவை பத்திரத்துடன் ஒன்றாக இருக்க வேண்டும்.'),
         array('lang' => 'ta', 'p' => 'அ-பதிவேடு கிராமப் பதிவேடு. FMB sketch அந்த எண்ணின் வடிவம். தரையில் உள்ள கற்களுடன் ஒப்பிடுங்கள். இணையதளம் [[portal|eservices.tn.gov.in]]. View Patta / Chitta / FMB, A-Register, FMB Sketch தனிப் பட்டியல். நகர நிலத்துக்கு TSLR. கட்டணமும், பெயர் மாற்றத்துக்கு ஆகும் நாட்களும் இங்கே இல்லை. வட்ட அலுவலகத்தில் கேளுங்கள். படிகளை [[post:how-to-buy-a-plot-in-coimbatore|தமிழ் வழிகாட்டியில்]] பாருங்கள்.'),
+        array('lang' => 'ta', 'p' => 'பட்டா எண் என்பது நிலத்தை வைத்திருப்பவரின் பட்டாவைக் குறிக்கும்; ஒரு பட்டாவில் பல புல எண்கள் அல்லது உட்பிரிவுகள் இருக்கலாம். புல எண்ணும் உட்பிரிவும் ஒரு குறிப்பிட்ட நிலத் துண்டைக் குறிக்கும். முன்பணம் கொடுக்கும் முன் பட்டா, FMB, கிரயப் பத்திரம் ஆகியவற்றில் இந்த எண்களை ஒப்பிட்டுப் பாருங்கள்.'),
         array('h2' => 'Before you pay'),
         array('p' => 'If a record is missing, or the name and the extent do not agree, wait. The [[listing|Coimbatore listings]] are there when you want to compare a site you can visit. A question about a file we are showing can come through the [[contact|contact page]].'),
         array('note' => 'Have a property lawyer read these papers before you pay a token or sign. For the online steps, the fee and the transfer time, use the Tamil Nadu e-services portal or the taluk office.'),
@@ -97,6 +124,18 @@ return array(
         array(
             'q' => 'Does a patta mean the layout is DTCP approved?',
             'a' => 'No. Patta and chitta speak to the revenue record. DTCP approval speaks to whether that layout was sanctioned. A plot can have a patta and still sit in a layout the planning authority has not approved.',
+        ),
+        array(
+            'q' => 'Is the patta number the same as the survey number?',
+            'a' => 'No. The patta number identifies the owner\'s holding recorded in the Tamil Nadu revenue records, and one patta can include several pieces of land. The survey number, together with the subdivision number, identifies a particular piece of land. Compare all three numbers before paying a token.',
+        ),
+        array(
+            'q' => 'What is a patta number?',
+            'a' => 'A patta number is the number given to the holding recorded on a patta under the name of its holder or holders. It is different from the survey and subdivision numbers of the land listed on that patta. The A-register extract also shows the patta number alongside the survey and subdivision numbers.',
+        ),
+        array(
+            'q' => 'Is a town survey land register extract the same as a patta?',
+            'a' => 'No. A TSLR extract comes from the Town Survey Land Register, which records land in urban areas under town survey. The Tamil Nadu e-services portal lists TSLR Extract separately from View Patta / Chitta / FMB for rural and natham land. For town-survey land, ask for the TSLR extract and TSLR sketch, and have your lawyer check the patta and title documents as well.',
         ),
     ),
 );
